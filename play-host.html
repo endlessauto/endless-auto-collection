@@ -56,6 +56,7 @@ button[disabled]{opacity:.5}
     <section id="trivia">
       <div class="card" id="sampleWarn" hidden><b>Sample questions are loaded.</b><div class="meta">Replace them in trivia-questions.js with the real photo questions and redeploy before the game.</div></div>
       <div class="stats"><div><b id="sP">0</b><span>Players</span></div><div><b id="sA">0</b><span>Answered</span></div><div><b id="sT">–</b><span>Seconds left</span></div></div>
+      <div class="card" id="setCard"><div class="meta" style="margin-bottom:.4rem">Question set</div><div class="tabs" id="setBtns" role="group"></div></div>
       <h2 id="phaseLabel">Lobby</h2>
       <button class="big" id="main" type="button">Start game</button>
       <div class="card" id="qCard" hidden>
@@ -134,6 +135,8 @@ button[disabled]{opacity:.5}
     $('phaseLabel').textContent=LABEL[s.phase]+(s.phase==='question'||s.phase==='reveal'?' · '+(s.qi+1)+' of '+s.total:'');
     var m=$('main'),acts={lobby:['Start game','start'],question:['Reveal answer','reveal'],reveal:[s.qi+1>=s.total?'Show final results':'Next question','next'],final:['Game over',null]}[s.phase];
     m.textContent=acts[0];m.disabled=!acts[1];m.dataset.act=acts[1]||'';
+    var sb=$('setBtns');clear(sb);
+    (s.sets||[]).forEach(function(x){var b=el('button','',x.name+' ('+x.count+')');b.type='button';b.setAttribute('aria-selected',x.id===s.set);b.disabled=s.phase!=='lobby';b.onclick=function(){call('/trivia/set',{set:x.id}).then(load).catch(function(e){say(e.message)})};sb.appendChild(b)});
     var qc=$('qCard');qc.hidden=!s.q;
     if(s.q){$('qNum').textContent='Question '+(s.qi+1)+' of '+s.total;$('qText').textContent=s.q.prompt;var im=$('qImg');im.hidden=!s.q.image;if(s.q.image)im.src=s.q.image;
       var o=$('qOpts');clear(o);s.q.options.forEach(function(t,i){var d=el('div','opt'+(i===s.answer?' right':''),'ABCD'[i]+'  '+t+(s.dist?'   ('+s.dist[i]+')':''));o.appendChild(d)})}
