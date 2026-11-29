@@ -38,6 +38,9 @@ th{color:#777;font-weight:400}
     <div class="stats"><div><b id="stPeople">0</b><span>People</span></div><div><b id="stPoints">0</b><span>Total points</span></div><div><b id="stIg">0</b><span>Instagram</span></div><div><b id="stYt">0</b><span>YouTube</span></div><div><b id="stGr">0</b><span>Google</span></div></div>
     <h2>Winners <button class="ghost restore" id="resetWin" type="button" style="margin-left:.6rem;text-transform:none;letter-spacing:0">Reset winners</button></h2>
     <div id="prizes"></div>
+    <h2>Scavenger hunt <span class="meta" id="scCount"></span> <button class="ghost restore" id="scEvt" type="button" style="margin-left:.6rem;text-transform:none;letter-spacing:0">Friday</button></h2>
+    <div class="meta" style="margin-bottom:.6rem">Guests who finished all five items. Paid ones got 2 bonus points automatically. For the rest, pick their raffle entry and tap Award.</div>
+    <div id="scList"></div>
     <h2>Entries <span class="meta" id="count"></span></h2>
     <input type="search" id="q" placeholder="Search name, email, or handle" style="min-width:16rem"> <button class="ghost" id="csv" type="button">Download CSV</button> <button class="ghost" id="refresh" type="button">Refresh</button> <button class="ghost" id="trashToggle" type="button" aria-expanded="false"></button>
     <div style="overflow-x:auto;margin-top:.8rem"><table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Instagram</th><th>YouTube</th><th>Google</th><th>Bloggo</th><th>Points</th><th>Bonus</th><th>Flags</th><th>Entered</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -53,6 +56,46 @@ th{color:#777;font-weight:400}
   var key='',data=null,live=[],gone=[];try{key=sessionStorage.getItem('eac.raffle1')||''}catch(e){}
   function call(path,body){
     return fetch('/api/raffle'+path,{method:body?'POST':'GET',headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Request failed');return j})});
+  }
+  var scE=location.search.indexOf('e=sun')>-1?'sun':'fri',sc=null;
+  function scCall(path,body){
+    return fetch('/api/game/host'+path+'?e='+scE,{method:body?'POST':'GET',headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j})});
+  }
+  function nk(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')}
+  function loadSc(){return scCall('/scav/state').then(function(d){sc=d;renderSc()}).catch(function(){})}
+  function renderSc(){
+    if(!sc)return;
+    $('scEvt').textContent=scE==='sun'?'Sunday':'Friday';
+    var box=$('scList');box.textContent='';
+    var done=sc.guests.filter(function(g){return g.complete}),prog=sc.guests.length-done.length;
+    $('scCount').textContent='('+done.length+' finished, '+prog+' still hunting)';
+    if(!done.length){var m=document.createElement('div');m.className='meta';m.textContent=sc.guests.length?'No one has finished yet.':'No one has started the hunt yet.';box.appendChild(m);return}
+    var table=document.createElement('table'),hd=document.createElement('tr');
+    ['Guest','Finished','Status',''].forEach(function(h){var t=document.createElement('th');t.textContent=h;hd.appendChild(t)});table.appendChild(hd);
+    done.sort(function(a,b){return a.finishedAt-b.finishedAt}).forEach(function(g){
+      var tr=document.createElement('tr');td(tr,g.name);td(tr,new Date(g.finishedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}));
+      var how={device:'Paid automatically',name:'Paid, matched by name',host:'Paid by you'};
+      if(g.awarded){td(tr,(how[g.via]||'Paid')+' · +2');td(tr,'')}
+      else{
+        td(tr,g.inRaffle?'Linked, not paid':'Not matched to a raffle entry');
+        var c=document.createElement('td'),sel=document.createElement('select');
+        sel.style.cssText='background:#0f0f0f;border:1px solid #2a2a2a;border-radius:.6rem;color:#fff;font:inherit;padding:.4rem;max-width:12rem';
+        var o0=document.createElement('option');o0.value='';o0.textContent=g.entryId?'Linked entry':'Pick raffle entry';sel.appendChild(o0);
+        var gk=nk(g.name),pre='';
+        live.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(e){var o=document.createElement('option');o.value=e.id;o.textContent=e.name+' · '+e.email;sel.appendChild(o);if(!pre&&(nk(e.name)===gk||nk(e.name.split(' ')[0])===gk))pre=String(e.id)});
+        if(pre)sel.value=pre;
+        var bt=document.createElement('button');bt.type='button';bt.textContent='Award +2';bt.style.marginLeft='.4rem';
+        bt.onclick=function(){
+          var id=sel.value?Number(sel.value):null;
+          if(!id&&!g.entryId&&!g.inRaffle){$('msg').textContent='Pick the raffle entry for '+g.name+'.';return}
+          bt.disabled=true;$('msg').textContent='';
+          scCall('/scav/award',{token:g.token,entryId:id}).then(function(){load();loadSc()}).catch(function(x){$('msg').textContent=x.message;bt.disabled=false});
+        };
+        c.appendChild(sel);c.appendChild(bt);tr.appendChild(c);
+      }
+      table.appendChild(tr);
+    });
+    box.appendChild(table);
   }
   var TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.500A1.500 1.500 0 0 0 8.500 21h7a1.500 1.500 0 0 0 1.500-1.500L18 7M9 7V4.500A.5.5 0 0 1 9.500 4h5a.5.5 0 0 1 .5.5V7"/></svg>';
   function td(tr,text){var c=document.createElement('td');c.textContent=text;tr.appendChild(c)}
@@ -108,10 +151,11 @@ th{color:#777;font-weight:400}
       var c=document.createElement('td');var rb=document.createElement('button');rb.type='button';rb.className='ghost restore';rb.textContent='Restore';rb.onclick=function(){rb.disabled=true;call('/admin/restore',{id:e.id}).then(load).catch(function(x){$('msg').textContent=x.message;rb.disabled=false})};c.appendChild(rb);r.appendChild(c);tr2.appendChild(r);
     });
   }
-  function load(){$('msg').textContent='';return call('/admin/entries').then(function(d){data=d;try{sessionStorage.setItem('eac.raffle1',key)}catch(e){}render()}).catch(function(x){$('msg').textContent=x.message;if(/Wrong password/.test(x.message)){key='';try{sessionStorage.removeItem('eac.raffle1')}catch(e){}$('auth').hidden=false}})}
+  function load(){$('msg').textContent='';return call('/admin/entries').then(function(d){data=d;try{sessionStorage.setItem('eac.raffle1',key)}catch(e){}render();loadSc()}).catch(function(x){$('msg').textContent=x.message;if(/Wrong password/.test(x.message)){key='';try{sessionStorage.removeItem('eac.raffle1')}catch(e){}$('auth').hidden=false}})}
   $('auth').addEventListener('submit',function(e){e.preventDefault();key=$('key').value;load()});
   $('q').addEventListener('input',function(){if(data)render()});
   $('refresh').addEventListener('click',load);
+  $('scEvt').addEventListener('click',function(){scE=scE==='sun'?'fri':'sun';sc=null;loadSc()});
   $('resetWin').addEventListener('click',function(){var b=this;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tap again to clear all winners';setTimeout(function(){b.textContent='Reset winners';delete b.dataset.arm},4000);return}delete b.dataset.arm;b.textContent='Reset winners';call('/admin/reset-winners',{}).then(load).catch(function(x){$('msg').textContent=x.message})});
   $('trashToggle').addEventListener('click',function(){var b=$('trashBox');b.hidden=!b.hidden;this.setAttribute('aria-expanded',String(!b.hidden));this.disabled=!gone.length&&b.hidden;if(!b.hidden)b.scrollIntoView({behavior:'smooth'})});
   setInterval(function(){if(data&&!document.hidden)load()},30000);

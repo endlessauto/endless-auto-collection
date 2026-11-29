@@ -22,6 +22,7 @@ const safeEqual = (a, b) => {
   for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
 };
+const norm = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
 const clean = (v, n) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, n) : "");
 const secs = (q) => (q && q.seconds) || QUESTION_SECONDS;
 
@@ -35,6 +36,9 @@ export class GameState extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS candidates (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, caption TEXT, link_token TEXT, photo BLOB, car BLOB, created_at INTEGER NOT NULL)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS votes (token TEXT PRIMARY KEY, candidate_id INTEGER NOT NULL)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS scav_players (token TEXT PRIMARY KEY, started_at INTEGER NOT NULL, awarded_at INTEGER)");
+    for (const col of ["entry_id INTEGER", "via TEXT"]) {
+      try { this.sql.exec("ALTER TABLE scav_players ADD COLUMN " + col); } catch {}
+    }
     this.sql.exec("CREATE TABLE IF NOT EXISTS scav_found (token TEXT NOT NULL, item INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (token, item))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS admin_fails (ip_hash TEXT PRIMARY KEY, count INTEGER NOT NULL, locked_until INTEGER NOT NULL)");
   }
@@ -177,29 +181,38 @@ export class GameState extends DurableObject {
   scavState(token) {
     const p = this.player(token);
     if (!p) return { error: "Join first." };
-    const row = this.sql.exec("SELECT awarded_at FROM scav_players WHERE token = ?", token).toArray()[0];
+    const row = this.sql.exec("SELECT awarded_at, entry_id FROM scav_players WHERE token = ?", token).toArray()[0];
     const found = this.scavFound(token);
-    return { started: !!row, found, total: SCAV_ITEMS, complete: found.length >= SCAV_ITEMS, awarded: !!(row && row.awarded_at) };
+    return { started: !!row, found, total: SCAV_ITEMS, complete: found.length >= SCAV_ITEMS, awarded: !!(row && row.awarded_at), linked: !!(p.raffle_token || (row && row.entry_id)) };
   }
   scavHost() {
     const rows = this.sql.exec(
-      "SELECT s.token, s.started_at, s.awarded_at, p.name, p.raffle_token FROM scav_players s JOIN players p ON p.token = s.token ORDER BY s.started_at"
+      "SELECT s.token, s.started_at, s.awarded_at, s.entry_id, s.via, p.name, p.raffle_token FROM scav_players s JOIN players p ON p.token = s.token ORDER BY s.started_at"
     ).toArray();
     const guests = rows.map((r) => {
       const found = this.scavFound(r.token);
       const last = this.sql.exec("SELECT MAX(at) AS t FROM scav_found WHERE token = ?", r.token).one().t;
-      return { token: r.token, name: r.name, found, complete: found.length >= SCAV_ITEMS, finishedAt: found.length >= SCAV_ITEMS ? last : null, inRaffle: !!r.raffle_token, awarded: !!r.awarded_at };
+      return { token: r.token, name: r.name, found, complete: found.length >= SCAV_ITEMS, finishedAt: found.length >= SCAV_ITEMS ? last : null, inRaffle: !!(r.raffle_token || r.entry_id), awarded: !!r.awarded_at, via: r.via || null, entryId: r.entry_id || null };
     });
     return { total: SCAV_ITEMS, guests };
   }
   async scavFinish(token, event) {
     const p = this.player(token);
     if (!p || this.scavFound(token).length < SCAV_ITEMS) return false;
-    const row = this.sql.exec("SELECT awarded_at FROM scav_players WHERE token = ?", token).toArray()[0];
-    if (!row || row.awarded_at || !p.raffle_token) return false;
-    const r = await this.award(p.raffle_token, "scav-" + event, SCAV_POINTS);
+    const row = this.sql.exec("SELECT awarded_at, entry_id FROM scav_players WHERE token = ?", token).toArray()[0];
+    if (!row || row.awarded_at) return false;
+    let target = null, via = "device", entryId = row.entry_id || null;
+    if (p.raffle_token) target = p.raffle_token;
+    else if (entryId) { target = entryId; via = "host"; }
+    else {
+      const key = norm(p.name);
+      const hits = (await this.raffleEntries()).filter((e) => norm(e.name) === key || norm(String(e.name).split(" ")[0]) === key);
+      if (hits.length === 1) { target = hits[0].id; entryId = hits[0].id; via = "name"; }
+    }
+    if (target === null) return false;
+    const r = await this.award(target, "scav-" + event, SCAV_POINTS);
     if (!r.ok) return false;
-    this.sql.exec("UPDATE scav_players SET awarded_at = ? WHERE token = ?", Date.now(), token);
+    this.sql.exec("UPDATE scav_players SET awarded_at = ?, via = ?, entry_id = ? WHERE token = ?", Date.now(), via, entryId, token);
     return true;
   }
 
@@ -225,6 +238,20 @@ export class GameState extends DurableObject {
     if (path === "/join") return await this.join(b);
     if (path === "/trivia/answer") return this.answer(b);
     if (path === "/vote/cast") return this.cast(b);
+    if (path === "/scav/claim") {
+      const p = this.player(b.token);
+      if (!p) return reply({ error: "Join first." }, 401);
+      this.sql.exec("INSERT OR IGNORE INTO scav_players (token, started_at) VALUES (?, ?)", b.token, Date.now());
+      if (!p.raffle_token && typeof b.raffleToken === "string" && b.raffleToken.length >= 20) {
+        try {
+          const r = await this.env.RAFFLE_STATE.get(this.env.RAFFLE_STATE.idFromName("main")).fetch(new Request("https://internal/api/raffle/state?token=" + encodeURIComponent(b.raffleToken)));
+          const j = await r.json();
+          if (j && j.me) this.sql.exec("UPDATE players SET raffle_token = ? WHERE token = ?", b.raffleToken, b.token);
+        } catch {}
+      }
+      await this.scavFinish(b.token, url.searchParams.get("e") === "sun" ? "sun" : "fri");
+      return reply(this.scavState(b.token));
+    }
     if (path === "/scav/start" || path === "/scav/found") {
       if (!this.player(b.token)) return reply({ error: "Join first." }, 401);
       this.sql.exec("INSERT OR IGNORE INTO scav_players (token, started_at) VALUES (?, ?)", b.token, Date.now());
@@ -301,15 +328,24 @@ export class GameState extends DurableObject {
     return null;
   }
 
-  async award(token, reason, points) {
+  async award(target, reason, points) {
     const stub = this.env.RAFFLE_STATE.get(this.env.RAFFLE_STATE.idFromName("main"));
     const r = await stub.fetch(new Request("https://internal/api/raffle/admin/bonus", {
       method: "POST",
       headers: { "content-type": "application/json", authorization: "Bearer " + this.env.RAFFLE_ADMIN_KEY },
-      body: JSON.stringify({ token, points, reason }),
+      body: JSON.stringify(Number.isInteger(target) ? { id: target, points, reason } : { token: target, points, reason }),
     }));
     const j = await r.json();
     return reply(r.ok ? { ok: true, name: j.name, bonus: j.bonus } : { error: j.error || "Could not award." }, r.ok ? 200 : r.status);
+  }
+
+  async raffleEntries() {
+    try {
+      const stub = this.env.RAFFLE_STATE.get(this.env.RAFFLE_STATE.idFromName("main"));
+      const r = await stub.fetch(new Request("https://internal/api/raffle/admin/entries", { headers: { authorization: "Bearer " + this.env.RAFFLE_ADMIN_KEY } }));
+      const j = await r.json();
+      return r.ok ? (j.entries || []).filter((e) => !e.removed_at) : [];
+    } catch { return []; }
   }
 
   async host(request, url, path) {
@@ -390,13 +426,15 @@ export class GameState extends DurableObject {
       return reply({ ok: true });
     }
     if (path === "/scav/award") {
-      const row = this.sql.exec("SELECT p.raffle_token, s.awarded_at FROM scav_players s JOIN players p ON p.token = s.token WHERE s.token = ?", b.token).toArray()[0];
+      const row = this.sql.exec("SELECT p.raffle_token, s.awarded_at, s.entry_id FROM scav_players s JOIN players p ON p.token = s.token WHERE s.token = ?", b.token).toArray()[0];
       if (!row) return reply({ error: "Unknown guest." }, 404);
       if (this.scavFound(b.token).length < SCAV_ITEMS) return reply({ error: "This guest has not finished the hunt." }, 409);
       if (row.awarded_at) return reply({ error: "Already awarded." }, 409);
-      if (!row.raffle_token) return reply({ error: "This guest is not in the raffle yet. Add the bonus in the raffle admin after they enter." }, 409);
-      const r = await this.award(row.raffle_token, "scav-" + event, SCAV_POINTS);
-      if (r.ok) this.sql.exec("UPDATE scav_players SET awarded_at = ? WHERE token = ?", Date.now(), b.token);
+      const entryId = Number.isInteger(b.entryId) ? b.entryId : row.entry_id || null;
+      const target = entryId || row.raffle_token;
+      if (!target) return reply({ error: "Pick the raffle entry for this guest." }, 409);
+      const r = await this.award(target, "scav-" + event, SCAV_POINTS);
+      if (r.ok) this.sql.exec("UPDATE scav_players SET awarded_at = ?, via = 'host', entry_id = ? WHERE token = ?", Date.now(), entryId, b.token);
       return r;
     }
     if (path === "/vote/award") {

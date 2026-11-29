@@ -69,13 +69,15 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
 .win{text-align:center}
 .win .ring{width:4.6rem;height:4.6rem;border-radius:50%;margin:0 auto .8rem;display:grid;place-items:center;background:linear-gradient(145deg,#f5dfa0,#d4af37 50%,#9c7a22);color:var(--ink);box-shadow:0 0 34px rgba(212,175,55,.45)}
 .win .ring svg{width:2.4rem;height:2.4rem}
+.tot{margin:0 0 1.1rem;padding:.9rem;border-radius:1rem;background:#1d1a10;border:1px solid rgba(212,175,55,.45)}.tot b{display:block;font:700 2.6rem/1 'Space Grotesk',sans-serif;color:var(--gold)}.tot span{font-size:.8rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
+.link{background:none;border:0;padding:0;color:var(--gold);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 .mock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(.4rem + env(safe-area-inset-bottom));z-index:30;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:#777;pointer-events:none}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="top"><a href="/agenda" id="back">‹ Agenda</a><b class="hf">Scavenger <span class="gold">hunt</span></b><a href="#" id="help">How it works</a></div>
-  <div class="prog"><div class="row"><span><b id="pn">0</b> of <span id="pt">5</span> found</span><span>Finish for 2 bonus entries</span></div><div class="bar"><i id="pb"></i></div></div>
+  <div class="prog"><div class="row"><span><b id="pn">0</b> of <span id="pt">5</span> found</span><span id="pr">Finish for 2 bonus entries</span></div><div class="bar"><i id="pb"></i></div></div>
 
   <p id="err2" role="alert" style="color:#ff8a80;margin:0 1rem .4rem;font-size:.88rem;min-height:0"></p>
   <div class="stage" id="stage">
@@ -115,11 +117,12 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
 
 <div class="sheet" id="finish" hidden>
   <div class="card win">
-    <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
-    <p class="eyebrow">Hunt complete</p>
-    <h2>You found them all</h2>
+    <div class="ring" id="finRing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <p class="eyebrow" id="finEye">Hunt complete</p>
+    <h2 id="finH">You found them all</h2>
     <p id="finTxt"></p>
-    <a class="btn" href="/raffle">Go to the raffle</a>
+    <div class="tot" id="finTot" hidden><b id="finN">0</b><span>raffle entries in total</span></div>
+    <a class="btn" id="finBtn" href="/raffle">Go to the raffle</a>
     <button class="btn ghost" id="closeFinish" type="button">Review my photos</button>
   </div>
 </div>
@@ -171,6 +174,7 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
   }
   function render(){
     var n=count();$('pn').textContent=n;$('pt').textContent=ITEMS.length;$('pb').style.width=(n/ITEMS.length*100)+'%';
+    var pr=$('pr');pr.textContent='';if(srv.complete){var lk=document.createElement('button');lk.type='button';lk.className='link';lk.textContent=srv.awarded?'+2 raffle entries added':'Claim your 2 entries';lk.onclick=function(){showFinish();claim()};pr.appendChild(lk)}else pr.textContent='Finish for 2 bonus entries';
     var x=item(sel);$('hName').textContent=x.name;bg($('hRef'),x.img);$('hRef').innerHTML=x.img?'':CAM;
     var mine=photos[sel],review=!!pending||!!mine;
     $('shotImg').hidden=!review;if(review)$('shotImg').src=pending||mine;
@@ -213,13 +217,25 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
       var next=ITEMS.filter(function(x){return !isFound(x.id)})[0];
       if(next)sel=next.id;
       render();
-      if(s.complete&&!wasDone)setTimeout(showFinish,350);
+      if(s.complete&&!wasDone)claim().then(function(){setTimeout(showFinish,200)});
     }).catch(function(x){busy=false;$('err2').textContent=x.message;render()});
   };
-  function showFinish(){
-    $('finTxt').textContent=srv.awarded?'We added 2 extra entries to your raffle total. Winners are announced Sunday.':'Enter the raffle and we add your 2 extra entries. Winners are announced Sunday.';
-    $('finish').hidden=false;
+  function rt(){try{return localStorage.getItem('eac.raffle.token')||''}catch(e){return ''}}
+  function claim(){
+    if(!token||!srv.complete||srv.awarded)return Promise.resolve();
+    return api('/scav/claim',{token:token,raffleToken:rt()}).then(function(s){var was=srv.awarded;srv=s;render();if(s.awarded&&!was&&!$('finish').hidden)showFinish()}).catch(function(){});
   }
+  function showFinish(){
+    var ok=srv.awarded;
+    $('finEye').textContent=ok?'Reward added':'Hunt complete';
+    $('finH').textContent=ok?'You earned 2 raffle entries':'You found them all';
+    $('finTxt').textContent=ok?'We added them to your raffle total. Winners are announced Sunday.':'Enter the raffle and we add your 2 extra entries as soon as you come back to this page.';
+    $('finBtn').textContent=ok?'See my raffle entries':'Enter the raffle';
+    $('finTot').hidden=true;
+    $('finish').hidden=false;
+    if(ok&&rt())fetch('/api/raffle/state?token='+encodeURIComponent(rt())).then(function(r){return r.json()}).then(function(j){if(j&&j.me){$('finN').textContent=j.me.entries;$('finTot').hidden=false}}).catch(function(){});
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)claim()});
   $('closeFinish').onclick=function(){$('finish').hidden=true};
 
   var il=$('introList');
@@ -245,6 +261,7 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
     var first=ITEMS.filter(function(x){return !isFound(x.id)})[0];if(first)sel=first.id;
     render();
     if(srv.started){startCam()}else openIntro();
+    claim();
   }
   if(token){
     api('/scav/state?token='+encodeURIComponent(token)).then(function(s){srv=s;boot()}).catch(function(x){if(x.status===401){token='';try{localStorage.removeItem(TK)}catch(e){}}boot()});
