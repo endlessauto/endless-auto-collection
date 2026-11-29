@@ -185,3 +185,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Two details a month saves $10, three saves $65 (5-slide) (`docs/marketing/carousels/2026-11-28/5-slide-two-a-month-saves-ten.html`)
 - [ ] Carousel (Instagram): S650 front springs, lift both wheels first (8-slide) (`docs/marketing/carousels/2026-11-28/8-slide-lift-both-front-wheels-first.html`)
 - [ ] Carousel (Instagram): S650 rear springs, drop the subframe one side at a time (10-slide) (`docs/marketing/carousels/2026-11-28/10-slide-drop-the-subframe-one-side.html`)
+- [ ] Carousel (Instagram): Household cleaners stay in the house (1-slide) (`docs/marketing/carousels/2026-11-29/1-slide-household-cleaners-stay-home.html`)
+- [ ] Carousel (Instagram): Clean new tint without ammonia (5-slide) (`docs/marketing/carousels/2026-11-29/5-slide-clean-tint-without-ammonia.html`)
+- [ ] Carousel (Instagram): Ceramic buys you time, not a pass (9-slide) (`docs/marketing/carousels/2026-11-29/9-slide-ceramic-buys-you-time.html`)
+- [ ] Carousel (Instagram): Film protects the paint, the wash protects the film (10-slide) (`docs/marketing/carousels/2026-11-29/10-slide-mind-the-film-edges.html`)
