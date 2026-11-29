@@ -1,0 +1,14 @@
+Both outputs written to `docs/marketing/audits/`.
+
+**Batch summary (35 videos, Shorts and long-form scored as separate cohorts):**
+
+- **No 5×+ view outlier in either cohort**, so no triple-down formula — this reads as Phase 1 (consistent on-target output, not a breakout).
+- **Winners share one shape:** specific car + specific job how-tos. Long-form — BMW M3 bushings "with PLASTIC?!" (693 views, 6.84% CTR); yellow-headlight restore (654). Shorts — Escalade door handle (1,431 views, 7,855 impressions) and detailing Shorts with a local CTA ("full detail Fremont," 8.14% CTR).
+- **Laggards:** vlog/event/BTS (shop-revamp series, SEMA vlogs, Peaky Blinders, Cars & Coffee) — high CTR, tiny impressions, off-target topic.
+- **Wrong-audience flag:** `apK` Lamborghini STO ride — highest-view Short but enthusiast viral-bait, don't chase.
+- **Packaging A/B candidate:** Murciélago (`hauU1`) — 7,625 impressions at 1.0% CTR yet the channel's most subs (4); re-thumbnail, one variable, 14-day timebox.
+- **One change to test:** make every long-form a searchable `{Car} {Problem} {Fix}` how-to; pause standalone vlogs except the SEMA pilot.
+
+Marked TBD: leads/conversions (no capture live), retention/saves/shares (not in export), and the five videos posted within ~3 days. No image files were in the folder — only the three CSVs. The content calendar is empty, so performance.md's "append a note to the row" step had no row to land on; the single proposal captures the findings in a dated performance log for the next research run instead.
+
+OUTPUT: docs/marketing/audits/2026-11-16-135225-audit.md
