@@ -19,7 +19,7 @@ button.danger{background:#171717;color:#f87171;border:1px solid #4a2222}
 button.big{width:100%;min-height:4rem;font-size:1.2rem}
 button[disabled]{opacity:.5}
 .card{background:#0d0d0d;border:1px solid #232323;border-radius:1rem;padding:1rem;margin:.6rem 0}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.4rem 0}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.4rem;margin:.4rem 0}
 .tabs button{background:#101010;color:#fff;border:1px solid #2a2a2a}
 .tabs button[aria-selected="true"]{background:linear-gradient(145deg,#f5dfa0,#d4af37 50%,#9c7a22);color:#140f00}
 .meta{color:#8a8a93;font-size:.88rem}
@@ -40,6 +40,20 @@ button[disabled]{opacity:.5}
 .cand .v{font:700 1.3rem Inter;color:#f0c869;font-variant-numeric:tabular-nums}
 .win{border-color:#d4af37!important}
 .hp{display:grid;gap:.5rem}
+.sc-note{background:#1d1a10;border:1px solid rgba(212,175,55,.45);color:#f0c869;border-radius:.8rem;padding:.5rem .8rem;font-size:.85rem;margin:.8rem 0}
+.sc-tabs{display:flex;gap:.4rem;margin:.8rem 0 .6rem}
+.sc-tabs button{flex:1;min-height:2.6rem;padding:.5rem;font-size:.9rem;background:#101010;color:#a1a1aa;border:1px solid #2a2a2a}
+.sc-tabs button.on{background:#1d1a10;color:#f0c869;border-color:rgba(212,175,55,.6)}
+.sg{background:#0d0d0d;border:1px solid #232323;border-radius:1rem;padding:.8rem .9rem;margin:.45rem 0;cursor:pointer}
+.sg.fin{border-color:rgba(212,175,55,.5)}
+.sg .r{display:flex;align-items:center;gap:.7rem}
+.sg .av{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#1d1a10;border:1px solid rgba(212,175,55,.45);color:#f0c869}
+.sg .nm{flex:1;min-width:0}.sg .nm b{display:block}.sg .nm span{font-size:.8rem;color:#8a8a93}
+.sg .badge{font-size:.7rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#140f00;background:#f0c869;border-radius:9999px;padding:.25rem .6rem}
+.sg .cnt{font-weight:700;color:#d4d4d8}
+.sg .bar{height:.35rem;border-radius:9999px;background:#1c1c1c;overflow:hidden;margin-top:.6rem}.sg .bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f5dfa0)}
+.sg .det{display:none;margin-top:.7rem;padding-top:.7rem;border-top:1px solid #232323;gap:.35rem}.sg.open .det{display:grid}
+.sg .det div{display:flex;gap:.5rem;font-size:.92rem;color:#8a8a93}.sg .det div.y{color:#fff}.sg .det em{margin-left:auto;font-style:normal;font-size:.78rem}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -51,7 +65,7 @@ button[disabled]{opacity:.5}
   <div class="err" id="msg" role="alert"></div>
 
   <div id="app" hidden>
-    <div class="tabs" role="tablist"><button type="button" id="b-trivia" aria-selected="true">Trivia</button><button type="button" id="b-vote" aria-selected="false">Fashion vote</button></div>
+    <div class="tabs" role="tablist"><button type="button" id="b-trivia" aria-selected="true">Trivia</button><button type="button" id="b-vote" aria-selected="false">Fashion vote</button><button type="button" id="b-scav" aria-selected="false">Scavenger</button></div>
 
     <section id="trivia">
       <div class="card" id="sampleWarn" hidden><b>Sample questions are loaded.</b><div class="meta">Replace them in trivia-questions.js with the real photo questions and redeploy before the game.</div></div>
@@ -99,6 +113,13 @@ button[disabled]{opacity:.5}
       <div id="cands"></div>
       <div id="vWin" class="card win" hidden><b>Winner</b><div id="vWinRows"></div></div>
     </section>
+    <section id="scav" hidden>
+      <div class="sc-note">Mockup with sample guests. Live data comes next.</div>
+      <div class="stats"><div><b id="scE">0</b><span>Entered</span></div><div><b id="scP">0</b><span>In progress</span></div><div><b id="scF">0</b><span>Finished</span></div></div>
+      <div class="sc-tabs"><button type="button" data-f="all" class="on">Everyone</button><button type="button" data-f="fin">Finished</button><button type="button" data-f="prog">In progress</button></div>
+      <div id="scList"></div>
+      <div class="meta">Finishers earn 2 bonus raffle entries.</div>
+    </section>
   </div>
 </main>
 <script>
@@ -123,8 +144,31 @@ button[disabled]{opacity:.5}
     return Promise.all([call('/trivia/state'),call('/vote/state')]).then(function(r){unlock();ts=r[0];vs=r[1];offset=ts.now-Date.now();renderT();renderV();schedule()}).catch(function(x){say(x.message);if(/password/i.test(x.message)){key='';try{sessionStorage.removeItem('eac.raffle1')}catch(e){}$('auth').hidden=false;$('app').hidden=true}})
   }
   function schedule(){clearTimeout(poll);poll=setTimeout(function(){if(document.hidden){schedule();return}load()},ts&&ts.phase==='question'?1500:3000)}
-  function setTab(t){tab=t;$('b-trivia').setAttribute('aria-selected',t==='trivia');$('b-vote').setAttribute('aria-selected',t==='vote');$('trivia').hidden=t!=='trivia';$('vote').hidden=t!=='vote'}
-  $('b-trivia').onclick=function(){setTab('trivia')};$('b-vote').onclick=function(){setTab('vote')};
+  function setTab(t){tab=t;$('b-trivia').setAttribute('aria-selected',t==='trivia');$('b-vote').setAttribute('aria-selected',t==='vote');$('trivia').hidden=t!=='trivia';$('vote').hidden=t!=='vote';$('b-scav').setAttribute('aria-selected',t==='scav');$('scav').hidden=t!=='scav'}
+  $('b-trivia').onclick=function(){setTab('trivia')};$('b-vote').onclick=function(){setTab('vote')};$('b-scav').onclick=function(){setTab('scav')};
+  (function(){
+    var ITEMS=['The clock','Shanks (One Piece)','Punching bag','Endless T-shirt','Inozetek car card'];
+    var G=[{n:'Maria',f:[1,1,1,1,1],t:'8:42 pm'},{n:'Daniel',f:[1,1,1,1,1],t:'9:05 pm'},{n:'Priya',f:[1,1,1,1,0]},{n:'Marcus',f:[1,1,1,0,0]},{n:'Jordan',f:[1,0,1,1,0]},{n:'Alex',f:[1,1,0,0,0]},{n:'Sam',f:[1,0,0,0,0]},{n:'Chloe',f:[0,0,0,0,0]}];
+    var flt='all';
+    function sum(g){return g.f.reduce(function(a,b){return a+b},0)}
+    G.sort(function(a,b){return sum(b)-sum(a)});
+    var fin=G.filter(function(g){return sum(g)===ITEMS.length}).length;
+    $('scE').textContent=G.length;$('scF').textContent=fin;$('scP').textContent=G.length-fin;
+    function draw(){
+      var box=$('scList');clear(box);
+      G.filter(function(g){var d=sum(g)===ITEMS.length;return flt==='all'||(flt==='fin'?d:!d)}).forEach(function(g){
+        var n=sum(g),d=n===ITEMS.length,c=el('div','sg'+(d?' fin':'')),r=el('div','r');
+        r.appendChild(el('div','av',g.n[0]));
+        var nm=el('div','nm');nm.appendChild(el('b','',g.n));nm.appendChild(el('span','',d?'Finished '+g.t:n?'Found '+n+' of '+ITEMS.length:'Not started'));r.appendChild(nm);
+        r.appendChild(d?el('span','badge','Finished'):el('span','cnt',n+'/'+ITEMS.length));c.appendChild(r);
+        var bar=el('div','bar'),i=el('i');i.style.width=(n/ITEMS.length*100)+'%';bar.appendChild(i);c.appendChild(bar);
+        var det=el('div','det');ITEMS.forEach(function(name,k){var row=el('div',g.f[k]?'y':'',(g.f[k]?'✓ ':'○ ')+name);if(g.f[k])row.appendChild(el('em','','Photo taken'));det.appendChild(row)});
+        c.appendChild(det);c.onclick=function(){c.classList.toggle('open')};box.appendChild(c);
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.sc-tabs button'),function(b){b.onclick=function(){flt=b.dataset.f;Array.prototype.forEach.call(document.querySelectorAll('.sc-tabs button'),function(x){x.classList.toggle('on',x===b)});draw()}});
+    draw();
+  })();
 
   // MARK: - Trivia
   var LABEL={lobby:'Lobby',question:'Question open',reveal:'Answer revealed',final:'Final results'};

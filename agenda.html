@@ -161,6 +161,15 @@ input[type=text]:focus{border-color:var(--gold-d)}
     </div>
   </section>
 
+  <section id="scavenger">
+    <div class="card">
+      <p class="eyebrow">Scavenger hunt</p>
+      <h2>Find five things in the shop</h2>
+      <p class="sub" style="margin-bottom:.6rem">Take a photo of each item on the list. Finish all five for 2 extra raffle entries.</p>
+      <a class="btn" id="scav" href="/scavenger">Start the scavenger hunt</a>
+    </div>
+  </section>
+
   <section id="fashion">
     <p class="eyebrow">GTA fashion</p>
     <h2>Who's best dressed?</h2>
@@ -202,7 +211,7 @@ input[type=text]:focus{border-color:var(--gold-d)}
   try{token=localStorage.getItem('eac.game.token.'+E)||''}catch(e){}
   var vt='';try{vt=localStorage.getItem('eac.vote.token.'+E)||''}catch(e){}
   if(!vt){var ra=new Uint8Array(16);(window.crypto||{getRandomValues:function(a){for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256)}}).getRandomValues(ra);vt=[].map.call(ra,function(b){return('0'+b.toString(16)).slice(-2)}).join('');try{localStorage.setItem('eac.vote.token.'+E,vt)}catch(e){}}
-  if(E==='sun'){$('play').href='/play?e=sun'}
+  if(E==='sun'){$('play').href='/play?e=sun';$('scav').href='/scavenger?e=sun'}
   function api(path,body){
     var u=API+path+(path.indexOf('?')>-1?'&':'?')+'e='+E;
     return fetch(u,{method:body?'POST':'GET',headers:body?{'content-type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong.');return j})});

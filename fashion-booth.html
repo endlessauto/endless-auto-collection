@@ -57,6 +57,11 @@ input[type=text]:focus,input[type=password]:focus{border-color:var(--gold-d)}
 .recent .rp{position:absolute;left:50%;transform:translateX(-50%);bottom:12%;z-index:2;background:rgba(0,0,0,.7);color:#fff;border:1px solid #555;border-radius:9999px;padding:.25rem .6rem;font:700 .72rem Inter,sans-serif;white-space:nowrap}
 .recent .busy img{opacity:.4}
 .recent figcaption{font-size:.85rem;color:var(--mute);margin-top:.3rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent .rm{margin-top:.4rem}
+.recent .rmask{display:grid;gap:.3rem;font-size:.8rem;color:var(--mute)}
+.rmbtn{width:100%;background:#161616;color:#fff;border:1px solid #333;border-radius:.6rem;padding:.45rem .3rem;font:700 .78rem Inter,sans-serif;cursor:pointer}
+.rmbtn.yes{background:#3a1512;border-color:#ff8a80;color:#ff8a80}
+.rmbtn[disabled]{opacity:.5}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}
 </style>
@@ -191,7 +196,19 @@ input[type=text]:focus,input[type=password]:focus{border-color:var(--gold-d)}
           bust[c.id]=Date.now();f.classList.remove('busy');rsay(c.name+'’s photo is replaced.',true);load();
         }).catch(function(x){f.classList.remove('busy');rsay(x.message)});
       };
-      t.appendChild(inp);f.appendChild(t);f.appendChild(el('figcaption','',c.name));box.appendChild(f);
+      t.appendChild(inp);f.appendChild(t);f.appendChild(el('figcaption','',c.name));
+      var rm=el('div','rm'),ask=el('div','rmask'),q=el('span','','Remove '+c.name+'?');
+      var rb=el('button','rmbtn','Remove');rb.type='button';
+      var yes=el('button','rmbtn yes','Yes, remove');yes.type='button';
+      var no=el('button','rmbtn','Cancel');no.type='button';
+      ask.hidden=true;ask.appendChild(q);ask.appendChild(yes);ask.appendChild(no);
+      rb.onclick=function(){rb.hidden=true;ask.hidden=false};
+      no.onclick=function(){ask.hidden=true;rb.hidden=false};
+      yes.onclick=function(){
+        yes.disabled=no.disabled=true;f.classList.add('busy');
+        call('/vote/remove',{id:c.id}).then(function(){rsay(c.name+' is removed.',true);load()}).catch(function(x){f.classList.remove('busy');yes.disabled=no.disabled=false;rsay(x.message)});
+      };
+      rm.appendChild(rb);rm.appendChild(ask);f.appendChild(rm);box.appendChild(f);
     });
   }
 
