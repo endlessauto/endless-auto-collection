@@ -172,7 +172,7 @@ body.hasRoster{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
 
   // MARK: - Join
   function showJoin(){
-    $('join').hidden=false;$('app').hidden=true;
+    $('join').hidden=false;$('app').hidden=true;$('joinBtn').disabled=false;$('joinErr').textContent='';lastKey='';
     var rt='';try{rt=localStorage.getItem('eac.raffle.token')||''}catch(e){}
     if(rt){fetch('/api/raffle/state?token='+encodeURIComponent(rt)).then(function(r){return r.json()}).then(function(s){if(s&&s.me&&s.me.name&&!$('name').value)$('name').value=s.me.name.split(' ')[0]}).catch(function(){})}
   }
@@ -257,7 +257,7 @@ body.hasRoster{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
     var q=s.q;
     var meta=el('div','q-meta');meta.appendChild(el('span','','Question '+(s.qi+1)+' of '+s.total));var tm=el('b','','');tm.id='tm';meta.appendChild(tm);box.appendChild(meta);
     var bar=el('div','bar');var bi=el('i');bi.id='bi';bar.appendChild(bi);box.appendChild(bar);
-    if(q.image){var im=el('img','q-img');im.src=q.image;im.alt='Zoomed photo of a car';box.appendChild(im);if(q.credit&&s.phase==='reveal')box.appendChild(el('p','note','Photo: '+q.credit+' via Wikimedia Commons'))}
+    if(q.image){var im=el('img','q-img');im.src=q.image;im.alt='Zoomed photo of a car';box.appendChild(im);}
     box.appendChild(el('p','q-text',q.prompt));
     if(s.phase==='reveal'){
       var r=el('div','card big-res');

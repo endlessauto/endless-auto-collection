@@ -32,6 +32,7 @@ export class GameState extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS answers (token TEXT NOT NULL, qi INTEGER NOT NULL, choice INTEGER NOT NULL, ms INTEGER NOT NULL, PRIMARY KEY (token, qi))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS candidates (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, caption TEXT, link_token TEXT, photo BLOB, car BLOB, created_at INTEGER NOT NULL)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS votes (token TEXT PRIMARY KEY, candidate_id INTEGER NOT NULL)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY AUTOINCREMENT, set_id TEXT NOT NULL, set_name TEXT NOT NULL, finished_at INTEGER NOT NULL, complete INTEGER NOT NULL, results TEXT NOT NULL)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS admin_fails (ip_hash TEXT PRIMARY KEY, count INTEGER NOT NULL, locked_until INTEGER NOT NULL)");
   }
 
@@ -60,6 +61,13 @@ export class GameState extends DurableObject {
     }
     if (Date.now() >= g.qStart + secs(q) * 1000) return { ...g, phase: "reveal" };
     return g;
+  }
+  archive(complete) {
+    const rows = this.leaderboard();
+    if (!rows.length) return;
+    const id = this.setId();
+    const results = rows.map((r) => ({ name: r.name, score: r.score, rank: r.rank }));
+    this.sql.exec("INSERT INTO history (set_id, set_name, finished_at, complete, results) VALUES (?, ?, ?, ?, ?)", id, SETS[id].name, Date.now(), complete ? 1 : 0, JSON.stringify(results));
   }
   voteMode() { return this.kvGet("v", "closed"); }
   player(token) {
@@ -98,7 +106,7 @@ export class GameState extends DurableObject {
     const q = this.questions()[g.qi];
     const out = { phase: g.phase, qi: g.qi, total: this.questions().length, now: Date.now(), players: this.sql.exec("SELECT COUNT(*) AS c FROM players").one().c };
     if ((g.phase === "question" || g.phase === "reveal") && q) {
-      out.q = { prompt: q.prompt, image: q.image || null, credit: q.credit || null, options: q.options };
+      out.q = { prompt: q.prompt, image: q.image || null, options: q.options };
       out.endsAt = g.qStart + secs(q) * 1000;
       out.seconds = secs(q);
       out.answered = this.sql.exec("SELECT COUNT(*) AS c FROM answers WHERE qi = ?", g.qi).one().c;
@@ -272,6 +280,10 @@ export class GameState extends DurableObject {
     const event = url.searchParams.get("e") === "sun" ? "sun" : "fri";
 
     if (path === "/trivia/state" && request.method === "GET") return reply(this.triviaState(null, true));
+    if (path === "/trivia/history" && request.method === "GET") {
+      const rows = this.sql.exec("SELECT id, set_id, set_name, finished_at, complete, results FROM history ORDER BY id DESC LIMIT 50").toArray();
+      return reply({ games: rows.map((r) => ({ id: r.id, set: r.set_name, finishedAt: r.finished_at, complete: !!r.complete, results: JSON.parse(r.results) })) });
+    }
     if (path === "/vote/state" && request.method === "GET") return reply(this.voteState(null, true));
     if (request.method !== "POST") return reply({ error: "Not found" }, 404);
 
@@ -317,16 +329,25 @@ export class GameState extends DurableObject {
       const g = this.game();
       if (g.phase !== "reveal") return reply({ error: "Reveal the answer first." }, 409);
       const qi = g.qi + 1;
-      this.kvSet("g", qi >= this.questions().length ? { phase: "final", qi: this.questions().length, qStart: 0 } : { phase: "question", qi, qStart: Date.now() });
+      const done = qi >= this.questions().length;
+      this.kvSet("g", done ? { phase: "final", qi: this.questions().length, qStart: 0 } : { phase: "question", qi, qStart: Date.now() });
+      if (done) this.archive(true);
       return reply({ ok: true });
     }
     if (path === "/trivia/set") {
-      if (this.rawGame().phase !== "lobby") return reply({ error: "Reset the game before switching sets." }, 409);
+      const phase = this.rawGame().phase;
       if (!SETS[b.set]) return reply({ error: "Unknown set." }, 400);
+      if (phase === "question" || phase === "reveal") this.archive(false);
       this.kvSet("set", b.set);
+      if (phase !== "lobby") {
+        this.sql.exec("DELETE FROM answers");
+        this.kvSet("g", { phase: "lobby", qi: -1, qStart: 0 });
+      }
       return reply({ ok: true });
     }
     if (path === "/trivia/reset") {
+      const ph = this.rawGame().phase;
+      if (ph === "question" || ph === "reveal") this.archive(false);
       this.sql.exec("DELETE FROM answers");
       this.sql.exec("DELETE FROM players");
       this.kvSet("g", { phase: "lobby", qi: -1, qStart: 0 });

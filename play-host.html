@@ -73,6 +73,8 @@ button[disabled]{opacity:.5}
         <div id="winRows"></div>
         <div class="meta">Awards two raffle entries to the guest, once per night. If they are not in the raffle yet, add the bonus in the raffle admin after they enter.</div>
       </div>
+      <h2>Past games</h2>
+      <div id="hist"><span class="meta">No finished games yet.</span></div>
       <h2>Players here</h2>
       <div class="meta" id="roster">None yet.</div>
       <div class="row" style="margin-top:1.4rem"><button class="danger" id="reset" type="button">Reset game</button><span class="meta">Clears trivia answers, scores and players. Guests enter their name again. The fashion vote stays as it is.</span></div>
@@ -121,7 +123,7 @@ button[disabled]{opacity:.5}
   $('auth').addEventListener('submit',function(e){e.preventDefault();key=$('key').value;load()});
   function unlock(){$('auth').hidden=true;$('app').hidden=false;try{sessionStorage.setItem('eac.raffle1',key)}catch(e){}}
   function load(){
-    return Promise.all([call('/trivia/state'),call('/vote/state')]).then(function(r){unlock();ts=r[0];vs=r[1];offset=ts.now-Date.now();renderT();renderV();schedule()}).catch(function(x){say(x.message);if(/password/i.test(x.message)){key='';try{sessionStorage.removeItem('eac.raffle1')}catch(e){}$('auth').hidden=false;$('app').hidden=true}})
+    return Promise.all([call('/trivia/state'),call('/vote/state')]).then(function(r){unlock();ts=r[0];vs=r[1];offset=ts.now-Date.now();renderT();renderV();if(ts.phase!==lastPhase){lastPhase=ts.phase;loadHist()}schedule()}).catch(function(x){say(x.message);if(/password/i.test(x.message)){key='';try{sessionStorage.removeItem('eac.raffle1')}catch(e){}$('auth').hidden=false;$('app').hidden=true}})
   }
   function schedule(){clearTimeout(poll);poll=setTimeout(function(){if(document.hidden){schedule();return}load()},ts&&ts.phase==='question'?1500:3000)}
   function setTab(t){tab=t;$('b-trivia').setAttribute('aria-selected',t==='trivia');$('b-vote').setAttribute('aria-selected',t==='vote');$('trivia').hidden=t!=='trivia';$('vote').hidden=t!=='vote'}
@@ -133,10 +135,10 @@ button[disabled]{opacity:.5}
     var s=ts;$('sP').textContent=s.players;$('sA').textContent=s.answered==null?'–':s.answered;
     $('sampleWarn').hidden=!s.sample;
     $('phaseLabel').textContent=LABEL[s.phase]+(s.phase==='question'||s.phase==='reveal'?' · '+(s.qi+1)+' of '+s.total:'');
-    var m=$('main'),acts={lobby:['Start game','start'],question:['Reveal answer','reveal'],reveal:[s.qi+1>=s.total?'Show final results':'Next question','next'],final:['Game over',null]}[s.phase];
+    var m=$('main'),acts={lobby:['Start game','start'],question:['Reveal answer','reveal'],reveal:[s.qi+1>=s.total?'Show final results':'Next question','next'],final:['Game over · pick a set above',null]}[s.phase];
     m.textContent=acts[0];m.disabled=!acts[1];m.dataset.act=acts[1]||'';
     var sb=$('setBtns');clear(sb);
-    (s.sets||[]).forEach(function(x){var b=el('button','',x.name+' ('+x.count+')');b.type='button';b.setAttribute('aria-selected',x.id===s.set);b.disabled=s.phase!=='lobby';b.onclick=function(){call('/trivia/set',{set:x.id}).then(load).catch(function(e){say(e.message)})};sb.appendChild(b)});
+    (s.sets||[]).forEach(function(x){var b=el('button','',x.name+' ('+x.count+')');b.type='button';b.setAttribute('aria-selected',x.id===s.set);b.onclick=function(){if((s.phase==='question'||s.phase==='reveal')&&!confirm('Stop this game and switch to '+x.name+'? Players stay in the room.'))return;call('/trivia/set',{set:x.id}).then(load).catch(function(e){say(e.message)})};sb.appendChild(b)});
     var qc=$('qCard');qc.hidden=!s.q;
     if(s.q){$('qNum').textContent='Question '+(s.qi+1)+' of '+s.total;$('qText').textContent=s.q.prompt;var im=$('qImg');im.hidden=!s.q.image;if(s.q.image)im.src=s.q.image;
       var o=$('qOpts');clear(o);s.q.options.forEach(function(t,i){var d=el('div','opt'+(i===s.answer?' right':''),'ABCD'[i]+'  '+t+(s.dist?'   ('+s.dist[i]+')':''));o.appendChild(d)})}
@@ -151,6 +153,17 @@ button[disabled]{opacity:.5}
       if(!top.length)wr.appendChild(el('div','meta','No scores.'));
       top.forEach(function(r){var d=el('div','row');d.appendChild(el('span','',r.name+' · '+r.score+' pts'+(r.inRaffle?'':' · not in raffle yet')));var bt=el('button','',r.inRaffle?'Award +2 entries':'Not in raffle');bt.type='button';bt.disabled=!r.inRaffle;bt.onclick=function(){bt.disabled=true;call('/trivia/award',{player:r.token}).then(function(j){bt.textContent='Awarded';say(j.name+' now has '+j.bonus+' bonus entries.',true)}).catch(function(x){say(x.message);bt.disabled=false})};d.appendChild(bt);wr.appendChild(d)})}
   }
+  function loadHist(){
+    call('/trivia/history').then(function(h){
+      var box=$('hist');clear(box);
+      if(!h.games.length){box.appendChild(el('span','meta','No finished games yet.'));return}
+      h.games.forEach(function(g){
+        var d=el('details','card');var sm=el('summary','',g.set+(g.complete?'':' (reset early)')+' · '+new Date(g.finishedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+g.results.length+' players');d.appendChild(sm);
+        g.results.forEach(function(r){var x=el('div','lb');x.appendChild(el('span','',r.rank+'. '+r.name));x.appendChild(el('b','',String(r.score)));d.appendChild(x)});
+        box.appendChild(d)});
+    }).catch(function(){});
+  }
+  var lastPhase=null;
   $('main').onclick=function(){var a=this.dataset.act;if(!a)return;this.disabled=true;call('/trivia/'+a,{}).then(load).catch(function(x){say(x.message);this.disabled=false}.bind(this))};
   $('reset').onclick=function(){var b=this;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tap again to reset';setTimeout(function(){b.textContent='Reset game';delete b.dataset.arm},3000);return}delete b.dataset.arm;b.textContent='Reset game';call('/trivia/reset',{}).then(load)};
 
