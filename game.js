@@ -1,5 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
-import { QUESTIONS, QUESTION_SECONDS } from "./trivia-questions.js";
+import { SETS, DEFAULT_SET, QUESTION_SECONDS } from "./trivia-questions.js";
 
 const HEADERS = { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" };
 const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: HEADERS });
@@ -44,10 +44,12 @@ export class GameState extends DurableObject {
   kvSet(k, v) {
     this.sql.exec("INSERT INTO kv (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", k, JSON.stringify(v));
   }
+  setId() { const id = this.kvGet("set", DEFAULT_SET); return SETS[id] ? id : DEFAULT_SET; }
+  questions() { return SETS[this.setId()].questions; }
   rawGame() { return this.kvGet("g", { phase: "lobby", qi: -1, qStart: 0 }); }
   game() {
     const g = this.rawGame();
-    const q = QUESTIONS[g.qi];
+    const q = this.questions()[g.qi];
     if (g.phase !== "question" || !q) return g;
     const players = this.sql.exec("SELECT COUNT(*) AS c FROM players").one().c;
     const answered = this.sql.exec("SELECT COUNT(*) AS c FROM answers WHERE qi = ?", g.qi).one().c;
@@ -79,7 +81,7 @@ export class GameState extends DurableObject {
     const players = this.sql.exec("SELECT token, name, raffle_token FROM players").toArray();
     const score = {};
     for (const a of this.sql.exec("SELECT token, qi, choice, ms FROM answers WHERE qi < ?", upto).toArray()) {
-      const q = QUESTIONS[a.qi];
+      const q = this.questions()[a.qi];
       if (!q || a.choice !== q.answer) continue;
       const frac = Math.min(1, a.ms / (secs(q) * 1000));
       score[a.token] = (score[a.token] || 0) + Math.round(1000 * (1 - frac / 2));
@@ -93,8 +95,8 @@ export class GameState extends DurableObject {
 
   triviaState(token, host) {
     const g = this.game();
-    const q = QUESTIONS[g.qi];
-    const out = { phase: g.phase, qi: g.qi, total: QUESTIONS.length, now: Date.now(), players: this.sql.exec("SELECT COUNT(*) AS c FROM players").one().c };
+    const q = this.questions()[g.qi];
+    const out = { phase: g.phase, qi: g.qi, total: this.questions().length, now: Date.now(), players: this.sql.exec("SELECT COUNT(*) AS c FROM players").one().c };
     if ((g.phase === "question" || g.phase === "reveal") && q) {
       out.q = { prompt: q.prompt, image: q.image || null, credit: q.credit || null, options: q.options };
       out.endsAt = g.qStart + secs(q) * 1000;
@@ -122,7 +124,9 @@ export class GameState extends DurableObject {
       }
     }
     if (host) {
-      out.sample = QUESTIONS.some((x) => x.sample);
+      out.sample = this.questions().some((x) => x.sample);
+      out.set = this.setId();
+      out.sets = Object.entries(SETS).map(([id, x]) => ({ id, name: x.name, count: x.questions.length }));
       out.board = lb.slice(0, 10);
       out.roster = this.sql.exec("SELECT name FROM players ORDER BY joined_at DESC LIMIT 60").toArray().map((r) => r.name);
     }
@@ -214,7 +218,7 @@ export class GameState extends DurableObject {
     const p = this.player(b.token);
     if (!p) return reply({ error: "Join the game first." }, 401);
     const g = this.rawGame();
-    const q = QUESTIONS[g.qi];
+    const q = this.questions()[g.qi];
     if (g.phase !== "question" || !q) return reply({ error: "No question is open." }, 409);
     const now = Date.now();
     if (now > g.qStart + secs(q) * 1000 + 1500) return reply({ error: "Time is up." }, 409);
@@ -299,7 +303,7 @@ export class GameState extends DurableObject {
     try { b = await request.json(); } catch { return reply({ error: "Invalid request" }, 400); }
 
     if (path === "/trivia/start") {
-      if (!QUESTIONS.length) return reply({ error: "No questions loaded." }, 409);
+      if (!this.questions().length) return reply({ error: "No questions loaded." }, 409);
       this.kvSet("g", { phase: "question", qi: 0, qStart: Date.now() });
       return reply({ ok: true });
     }
@@ -313,7 +317,13 @@ export class GameState extends DurableObject {
       const g = this.game();
       if (g.phase !== "reveal") return reply({ error: "Reveal the answer first." }, 409);
       const qi = g.qi + 1;
-      this.kvSet("g", qi >= QUESTIONS.length ? { phase: "final", qi: QUESTIONS.length, qStart: 0 } : { phase: "question", qi, qStart: Date.now() });
+      this.kvSet("g", qi >= this.questions().length ? { phase: "final", qi: this.questions().length, qStart: 0 } : { phase: "question", qi, qStart: Date.now() });
+      return reply({ ok: true });
+    }
+    if (path === "/trivia/set") {
+      if (this.rawGame().phase !== "lobby") return reply({ error: "Reset the game before switching sets." }, 409);
+      if (!SETS[b.set]) return reply({ error: "Unknown set." }, 400);
+      this.kvSet("set", b.set);
       return reply({ ok: true });
     }
     if (path === "/trivia/reset") {
