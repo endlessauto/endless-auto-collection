@@ -349,7 +349,6 @@ export class GameState extends DurableObject {
       const ph = this.rawGame().phase;
       if (ph === "question" || ph === "reveal") this.archive(false);
       this.sql.exec("DELETE FROM answers");
-      this.sql.exec("DELETE FROM players");
       this.kvSet("g", { phase: "lobby", qi: -1, qStart: 0 });
       return reply({ ok: true });
     }
