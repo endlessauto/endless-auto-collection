@@ -53,7 +53,8 @@ button[disabled]{opacity:.5}
 .sg .cnt{font-weight:700;color:#d4d4d8}
 .sg .bar{height:.35rem;border-radius:9999px;background:#1c1c1c;overflow:hidden;margin-top:.6rem}.sg .bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f5dfa0)}
 .sg .det{display:none;margin-top:.7rem;padding-top:.7rem;border-top:1px solid #232323;gap:.35rem}.sg.open .det{display:grid}
-.sg .det div{display:flex;gap:.5rem;font-size:.92rem;color:#8a8a93}.sg .det div.y{color:#fff}.sg .det em{margin-left:auto;font-style:normal;font-size:.78rem}
+.sg .det div{display:flex;gap:.5rem;font-size:.92rem;color:#8a8a93}.sg .det div.y{color:#fff}.sg .det button{margin-top:.4rem;min-height:2.6rem;font-size:.9rem}
+.sg .det em{margin-left:auto;font-style:normal;font-size:.78rem}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -114,11 +115,10 @@ button[disabled]{opacity:.5}
       <div id="vWin" class="card win" hidden><b>Winner</b><div id="vWinRows"></div></div>
     </section>
     <section id="scav" hidden>
-      <div class="sc-note">Mockup with sample guests. Live data comes next.</div>
       <div class="stats"><div><b id="scE">0</b><span>Entered</span></div><div><b id="scP">0</b><span>In progress</span></div><div><b id="scF">0</b><span>Finished</span></div></div>
       <div class="sc-tabs"><button type="button" data-f="all" class="on">Everyone</button><button type="button" data-f="fin">Finished</button><button type="button" data-f="prog">In progress</button></div>
       <div id="scList"></div>
-      <div class="meta">Finishers earn 2 bonus raffle entries.</div>
+      <div class="meta">Finishers get 2 bonus raffle entries automatically if they are in the raffle. Otherwise tap Award on their card after they enter.</div>
     </section>
   </div>
 </main>
@@ -141,34 +141,33 @@ button[disabled]{opacity:.5}
   $('auth').addEventListener('submit',function(e){e.preventDefault();key=$('key').value;load()});
   function unlock(){$('auth').hidden=true;$('app').hidden=false;try{sessionStorage.setItem('eac.raffle1',key)}catch(e){}}
   function load(){
-    return Promise.all([call('/trivia/state'),call('/vote/state')]).then(function(r){unlock();ts=r[0];vs=r[1];offset=ts.now-Date.now();renderT();renderV();schedule()}).catch(function(x){say(x.message);if(/password/i.test(x.message)){key='';try{sessionStorage.removeItem('eac.raffle1')}catch(e){}$('auth').hidden=false;$('app').hidden=true}})
+    return Promise.all([call('/trivia/state'),call('/vote/state'),call('/scav/state')]).then(function(r){unlock();ts=r[0];vs=r[1];renderS(r[2]);offset=ts.now-Date.now();renderT();renderV();schedule()}).catch(function(x){say(x.message);if(/password/i.test(x.message)){key='';try{sessionStorage.removeItem('eac.raffle1')}catch(e){}$('auth').hidden=false;$('app').hidden=true}})
   }
   function schedule(){clearTimeout(poll);poll=setTimeout(function(){if(document.hidden){schedule();return}load()},ts&&ts.phase==='question'?1500:3000)}
   function setTab(t){tab=t;$('b-trivia').setAttribute('aria-selected',t==='trivia');$('b-vote').setAttribute('aria-selected',t==='vote');$('trivia').hidden=t!=='trivia';$('vote').hidden=t!=='vote';$('b-scav').setAttribute('aria-selected',t==='scav');$('scav').hidden=t!=='scav'}
   $('b-trivia').onclick=function(){setTab('trivia')};$('b-vote').onclick=function(){setTab('vote')};$('b-scav').onclick=function(){setTab('scav')};
-  (function(){
-    var ITEMS=['The clock','Shanks (One Piece)','Punching bag','Endless T-shirt','Inozetek car card'];
-    var G=[{n:'Maria',f:[1,1,1,1,1],t:'8:42 pm'},{n:'Daniel',f:[1,1,1,1,1],t:'9:05 pm'},{n:'Priya',f:[1,1,1,1,0]},{n:'Marcus',f:[1,1,1,0,0]},{n:'Jordan',f:[1,0,1,1,0]},{n:'Alex',f:[1,1,0,0,0]},{n:'Sam',f:[1,0,0,0,0]},{n:'Chloe',f:[0,0,0,0,0]}];
-    var flt='all';
-    function sum(g){return g.f.reduce(function(a,b){return a+b},0)}
-    G.sort(function(a,b){return sum(b)-sum(a)});
-    var fin=G.filter(function(g){return sum(g)===ITEMS.length}).length;
+  var ITEMS=['The clock','Shanks (One Piece)','Punching bag','Endless T-shirt','Inozetek car card'],flt='all',sg=null,openG={};
+  function renderS(s){
+    sg=s;var G=s.guests.slice().sort(function(a,b){return b.found.length-a.found.length||a.name.localeCompare(b.name)});
+    var fin=G.filter(function(g){return g.complete}).length;
     $('scE').textContent=G.length;$('scF').textContent=fin;$('scP').textContent=G.length-fin;
-    function draw(){
-      var box=$('scList');clear(box);
-      G.filter(function(g){var d=sum(g)===ITEMS.length;return flt==='all'||(flt==='fin'?d:!d)}).forEach(function(g){
-        var n=sum(g),d=n===ITEMS.length,c=el('div','sg'+(d?' fin':'')),r=el('div','r');
-        r.appendChild(el('div','av',g.n[0]));
-        var nm=el('div','nm');nm.appendChild(el('b','',g.n));nm.appendChild(el('span','',d?'Finished '+g.t:n?'Found '+n+' of '+ITEMS.length:'Not started'));r.appendChild(nm);
-        r.appendChild(d?el('span','badge','Finished'):el('span','cnt',n+'/'+ITEMS.length));c.appendChild(r);
-        var bar=el('div','bar'),i=el('i');i.style.width=(n/ITEMS.length*100)+'%';bar.appendChild(i);c.appendChild(bar);
-        var det=el('div','det');ITEMS.forEach(function(name,k){var row=el('div',g.f[k]?'y':'',(g.f[k]?'✓ ':'○ ')+name);if(g.f[k])row.appendChild(el('em','','Photo taken'));det.appendChild(row)});
-        c.appendChild(det);c.onclick=function(){c.classList.toggle('open')};box.appendChild(c);
-      });
-    }
-    Array.prototype.forEach.call(document.querySelectorAll('.sc-tabs button'),function(b){b.onclick=function(){flt=b.dataset.f;Array.prototype.forEach.call(document.querySelectorAll('.sc-tabs button'),function(x){x.classList.toggle('on',x===b)});draw()}});
-    draw();
-  })();
+    var box=$('scList');clear(box);
+    var rows=G.filter(function(g){return flt==='all'||(flt==='fin'?g.complete:!g.complete)});
+    if(!rows.length)box.appendChild(el('div','meta',G.length?'No one here yet.':'No one has started the hunt yet. Guests who open it from the agenda page show up here.'));
+    rows.forEach(function(g){
+      var n=g.found.length,c=el('div','sg'+(g.complete?' fin':'')+(openG[g.token]?' open':'')),r=el('div','r');
+      r.appendChild(el('div','av',g.name[0]));
+      var nm=el('div','nm');nm.appendChild(el('b','',g.name));
+      nm.appendChild(el('span','',g.complete?'Finished '+new Date(g.finishedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(g.awarded?' · +2 entries added':g.inRaffle?'':' · not in raffle yet'):'Found '+n+' of '+ITEMS.length));
+      r.appendChild(nm);
+      r.appendChild(g.complete?el('span','badge','Finished'):el('span','cnt',n+'/'+ITEMS.length));c.appendChild(r);
+      var bar=el('div','bar'),i=el('i');i.style.width=(n/ITEMS.length*100)+'%';bar.appendChild(i);c.appendChild(bar);
+      var det=el('div','det');ITEMS.forEach(function(name,k){var ok=g.found.indexOf(k)>-1;det.appendChild(el('div',ok?'y':'',(ok?'✓ ':'○ ')+name))});
+      if(g.complete&&!g.awarded){var bt=el('button','','Award +2 entries');bt.type='button';bt.onclick=function(ev){ev.stopPropagation();bt.disabled=true;call('/scav/award',{token:g.token}).then(function(){say('Added 2 entries for '+g.name+'.',true);load()}).catch(function(x){bt.disabled=false;say(x.message)})};det.appendChild(bt)}
+      c.appendChild(det);c.onclick=function(){openG[g.token]=!openG[g.token];c.classList.toggle('open')};box.appendChild(c);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.sc-tabs button'),function(b){b.onclick=function(){flt=b.dataset.f;Array.prototype.forEach.call(document.querySelectorAll('.sc-tabs button'),function(x){x.classList.toggle('on',x===b)});if(sg)renderS(sg)}});
 
   // MARK: - Trivia
   var LABEL={lobby:'Lobby',question:'Question open',reveal:'Answer revealed',final:'Final results'};

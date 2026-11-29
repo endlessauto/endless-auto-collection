@@ -77,6 +77,7 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
   <div class="top"><a href="/agenda" id="back">‹ Agenda</a><b class="hf">Scavenger <span class="gold">hunt</span></b><a href="#" id="help">How it works</a></div>
   <div class="prog"><div class="row"><span><b id="pn">0</b> of <span id="pt">5</span> found</span><span>Finish for 2 bonus entries</span></div><div class="bar"><i id="pb"></i></div></div>
 
+  <p id="err2" role="alert" style="color:#ff8a80;margin:0 1rem .4rem;font-size:.88rem;min-height:0"></p>
   <div class="stage" id="stage">
     <div class="hint" id="hint"><div class="ref" id="hRef"></div><div><small>Find this</small><b id="hName"></b></div></div>
     <video id="vid" playsinline muted autoplay hidden></video>
@@ -104,8 +105,10 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
   <div class="card">
     <p class="eyebrow">Scavenger hunt</p>
     <h2>Find these items and take a photo of it</h2>
-    <p>Complete the list to receive <b style="color:#fff">2 extra raffle entries</b>. Your progress saves on this phone, so take your time and come back any time tonight.</p>
+    <p>Complete the list to receive <b style="color:#fff">2 extra raffle entries</b>. Your progress saves, so take your time and come back any time tonight.</p>
     <ul id="introList"></ul>
+    <div id="nameWrap" style="margin-bottom:1rem"><input type="text" id="name" maxlength="24" placeholder="Your first name" autocomplete="given-name" aria-label="Your first name" style="width:100%;background:#0f0f0f;border:1px solid #2a2a2a;border-radius:.9rem;color:#fff;font:inherit;font-size:1.1rem;padding:.9rem;outline:none"><div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div></div>
+    <p id="err" role="alert" style="color:#ff8a80;min-height:1.2rem;margin:0 0 .6rem;font-size:.92rem"></p>
     <button class="btn" id="go" type="button">Start hunting</button>
   </div>
 </div>
@@ -115,12 +118,11 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
     <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
     <p class="eyebrow">Hunt complete</p>
     <h2>You found them all</h2>
-    <p>We added 2 extra entries to your raffle total. Winners are announced Sunday.</p>
+    <p id="finTxt"></p>
     <a class="btn" href="/raffle">Go to the raffle</a>
     <button class="btn ghost" id="closeFinish" type="button">Review my photos</button>
   </div>
 </div>
-<div class="mock">Mockup · progress saves on this phone only</div>
 
 <script>
 (function(){
@@ -131,29 +133,35 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
     {id:'d',name:'Endless T-shirt',img:''},
     {id:'e',name:'Inozetek car card',img:''}
   ];
-  var KEY='eac.scav.fri';
   var $=function(i){return document.getElementById(i)};
-  var st={seen:false,found:{},done:false};
-  try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-  var sel=ITEMS[0].id,pending=null,stream=null;
   var E=location.search.indexOf('e=sun')>-1?'sun':'fri';
-  if(E==='sun'){KEY='eac.scav.sun'}
+  var KEY='eac.scav.'+E,TK='eac.game.token.'+E;
+  var token='';try{token=localStorage.getItem(TK)||''}catch(e){}
+  var photos={};try{photos=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var srv={found:[],complete:false,awarded:false,started:false};
+  var sel=ITEMS[0].id,pending=null,stream=null,busy=false;
   $('back').href='/agenda'+(E==='sun'?'?e=sun':'');
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(photos))}catch(e){}}
+  function api(path,body){
+    var u='/api/game'+path+(path.indexOf('?')>-1?'&':'?')+'e='+E;
+    return fetch(u,{method:body?'POST':'GET',headers:body?{'content-type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok){var er=new Error(j.error||'Something went wrong.');er.status=r.status;throw er}return j})});
+  }
 
   var CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
   var TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
-  function item(id){return ITEMS.filter(function(x){return x.id===id})[0]}
-  function count(){return ITEMS.filter(function(x){return st.found[x.id]}).length}
+  function idx(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return i;return 0}
+  function item(id){return ITEMS[idx(id)]}
+  function isFound(id){return srv.found.indexOf(idx(id))>-1}
+  function count(){return srv.found.length}
   function bg(el,u){el.style.backgroundImage=u?'url("'+u+'")':''}
 
   function renderTray(){
     var t=$('tray');t.textContent='';
     ITEMS.forEach(function(x){
-      var b=document.createElement('button');b.type='button';b.className='it'+(x.id===sel?' sel':'')+(st.found[x.id]?' done':'');
+      var b=document.createElement('button');b.type='button';b.className='it'+(x.id===sel?' sel':'')+(isFound(x.id)?' done':'');
       b.setAttribute('role','tab');b.setAttribute('aria-selected',x.id===sel);
       var ph=document.createElement('div');ph.className='ph';
-      if(st.found[x.id])bg(ph,st.found[x.id]);else if(x.img)bg(ph,x.img);else ph.innerHTML=CAM;
+      if(photos[x.id])bg(ph,photos[x.id]);else if(x.img)bg(ph,x.img);else ph.innerHTML=CAM;
       var tk=document.createElement('div');tk.className='tk';tk.innerHTML=TICK;ph.appendChild(tk);
       var s=document.createElement('span');s.textContent=x.name;
       b.appendChild(ph);b.appendChild(s);
@@ -164,10 +172,10 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
   function render(){
     var n=count();$('pn').textContent=n;$('pt').textContent=ITEMS.length;$('pb').style.width=(n/ITEMS.length*100)+'%';
     var x=item(sel);$('hName').textContent=x.name;bg($('hRef'),x.img);$('hRef').innerHTML=x.img?'':CAM;
-    var mine=st.found[sel],review=!!pending||!!mine;
+    var mine=photos[sel],review=!!pending||!!mine;
     $('shotImg').hidden=!review;if(review)$('shotImg').src=pending||mine;
     $('ctl').hidden=review;$('ctlReview').hidden=!pending;
-    $('use').hidden=!pending;
+    $('use').hidden=!pending;$('use').disabled=busy;
     if(mine&&!pending){$('ctlReview').hidden=false;$('use').hidden=true;$('retake').textContent='Retake this photo'}else $('retake').textContent='Retake';
     $('vid').hidden=review||!stream;
     $('fb').hidden=review||!!stream;
@@ -195,25 +203,52 @@ body{margin:0;font:500 17px/1.4 Inter,system-ui,sans-serif;background:#050505;co
     im.onload=function(){pending=frameToData(im,im.width,im.height);URL.revokeObjectURL(u);render()};
     im.src=u;
   };
-  $('retake').onclick=function(){pending=null;delete st.found[sel];st.done=false;save();render()};
+  $('retake').onclick=function(){pending=null;delete photos[sel];save();render()};
   $('use').onclick=function(){
-    st.found[sel]=pending;pending=null;save();
-    var next=ITEMS.filter(function(x){return !st.found[x.id]})[0];
-    if(next)sel=next.id;
-    render();
-    if(!next&&!st.done){st.done=true;save();setTimeout(function(){$('finish').hidden=false},350)}
+    if(busy)return;busy=true;$('err2').textContent='';render();
+    var id=sel,shot=pending;
+    api('/scav/found',{token:token,item:idx(id)}).then(function(s){
+      photos[id]=shot;save();pending=null;busy=false;
+      var wasDone=srv.complete;srv=s;
+      var next=ITEMS.filter(function(x){return !isFound(x.id)})[0];
+      if(next)sel=next.id;
+      render();
+      if(s.complete&&!wasDone)setTimeout(showFinish,350);
+    }).catch(function(x){busy=false;$('err2').textContent=x.message;render()});
   };
+  function showFinish(){
+    $('finTxt').textContent=srv.awarded?'We added 2 extra entries to your raffle total. Winners are announced Sunday.':'Enter the raffle and we add your 2 extra entries. Winners are announced Sunday.';
+    $('finish').hidden=false;
+  }
   $('closeFinish').onclick=function(){$('finish').hidden=true};
 
   var il=$('introList');
   ITEMS.forEach(function(x,i){var li=document.createElement('li'),n=document.createElement('i');n.textContent=i+1;li.appendChild(n);li.appendChild(document.createTextNode(x.name));il.appendChild(li)});
-  function openIntro(){$('intro').hidden=false}
-  $('go').onclick=function(){$('intro').hidden=true;st.seen=true;save();startCam()};
+  function openIntro(){$('nameWrap').hidden=!!token;$('intro').hidden=false}
   $('help').onclick=function(e){e.preventDefault();openIntro()};
+  $('go').onclick=function(){
+    $('err').textContent='';
+    var go=function(){
+      api('/scav/start',{token:token}).then(function(s){srv=s;$('intro').hidden=true;$('go').disabled=false;render();startCam()}).catch(function(x){$('err').textContent=x.message;$('go').disabled=false});
+    };
+    $('go').disabled=true;
+    if(token){go();return}
+    var n=$('name').value.trim();
+    if(!n){$('err').textContent='Enter your first name.';$('go').disabled=false;return}
+    var rt='';try{rt=localStorage.getItem('eac.raffle.token')||''}catch(e){}
+    api('/join',{name:n,website:$('website').value,raffleToken:rt}).then(function(j){
+      token=j.token;try{localStorage.setItem(TK,token)}catch(e){}go();
+    }).catch(function(x){$('err').textContent=x.message;$('go').disabled=false});
+  };
 
-  var first=ITEMS.filter(function(x){return !st.found[x.id]})[0];if(first)sel=first.id;
-  render();
-  if(!st.seen)openIntro();else startCam();
+  function boot(){
+    var first=ITEMS.filter(function(x){return !isFound(x.id)})[0];if(first)sel=first.id;
+    render();
+    if(srv.started){startCam()}else openIntro();
+  }
+  if(token){
+    api('/scav/state?token='+encodeURIComponent(token)).then(function(s){srv=s;boot()}).catch(function(x){if(x.status===401){token='';try{localStorage.removeItem(TK)}catch(e){}}boot()});
+  }else boot();
 })();
 </script>
 </body>
