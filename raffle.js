@@ -108,7 +108,7 @@ export class RaffleState extends DurableObject {
   state(token) {
     const ends = new Date(RAFFLE_ENDS).getTime();
     const daysLeft = Math.max(0, Math.ceil((ends - Date.now()) / 86400000));
-    return { total: this.total(), daysLeft, open: Date.now() < ends, me: this.mine(token) };
+    return { total: this.total(), daysLeft, open: Date.now() < ends, prizes: PRIZES, me: this.mine(token) };
   }
 
   async fetch(request) {
@@ -243,6 +243,11 @@ export class RaffleState extends DurableObject {
     }
 
     if (path === "/admin/reset-winners" && request.method === "POST") {
+      if (Number.isInteger(b.prize)) {
+        if (b.prize < 0 || b.prize >= PRIZES.length) return reply({ error: "Unknown prize." }, 400);
+        this.sql.exec("UPDATE winners SET status = 'redrawn' WHERE prize_index = ? AND status = 'active'", b.prize);
+        return reply({ ok: true });
+      }
       this.sql.exec("DELETE FROM winners");
       return reply({ ok: true });
     }
