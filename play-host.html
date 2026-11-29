@@ -66,13 +66,13 @@ button[disabled]{opacity:.5}
         <div id="qOpts"></div>
         <div class="meta">The green answer is shown to you only. Players see it when you reveal.</div>
       </div>
-      <h2>Leaderboard</h2>
-      <div class="card" id="board"><span class="meta">No scores yet.</span></div>
       <div id="winBox" class="card win" hidden>
         <b>Winner</b>
         <div id="winRows"></div>
-        <div class="meta">Awards two raffle entries to the guest, once per night. If they are not in the raffle yet, add the bonus in the raffle admin after they enter.</div>
+        <div class="meta">Awards two raffle entries to the guest, once per game. It also appears under Past games, so you can award after switching sets. If they are not in the raffle yet, add the bonus in the raffle admin after they enter.</div>
       </div>
+      <h2>Leaderboard</h2>
+      <div class="card" id="board"><span class="meta">No scores yet.</span></div>
       <h2>Past games</h2>
       <div id="hist"><span class="meta">No finished games yet.</span></div>
       <h2>Players here</h2>
@@ -157,9 +157,11 @@ button[disabled]{opacity:.5}
     call('/trivia/history').then(function(h){
       var box=$('hist');clear(box);
       if(!h.games.length){box.appendChild(el('span','meta','No finished games yet.'));return}
-      h.games.forEach(function(g){
-        var d=el('details','card');var sm=el('summary','',g.set+(g.complete?'':' (reset early)')+' · '+new Date(g.finishedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+g.results.length+' players');d.appendChild(sm);
+      h.games.forEach(function(g,gi){
+        var d=el('details','card');if(gi===0)d.open=true;var sm=el('summary','',g.set+(g.complete?'':' (reset early)')+' · '+new Date(g.finishedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+g.results.length+' players');d.appendChild(sm);
         g.results.forEach(function(r){var x=el('div','lb');x.appendChild(el('span','',r.rank+'. '+r.name));x.appendChild(el('b','',String(r.score)));d.appendChild(x)});
+        var tops=g.results.filter(function(r){return r.rank===1&&r.score>0});
+        if(tops.length){var wn=el('div','card win');wn.appendChild(el('b','','Winner'));tops.forEach(function(r){var row=el('div','row');row.appendChild(el('span','',r.name+' · '+r.score+' pts'));var bt=el('button','','Award +2 entries');bt.type='button';bt.onclick=function(){bt.disabled=true;call('/trivia/award',{player:r.player,gameId:g.id}).then(function(j){bt.textContent='Awarded';say(j.name+' now has '+j.bonus+' bonus entries.',true)}).catch(function(x){say(x.message);bt.disabled=false})};row.appendChild(bt);wn.appendChild(row)});d.appendChild(wn)}
         box.appendChild(d)});
     }).catch(function(){});
   }

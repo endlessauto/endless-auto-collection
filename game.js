@@ -66,7 +66,8 @@ export class GameState extends DurableObject {
     const rows = this.leaderboard();
     if (!rows.length) return;
     const id = this.setId();
-    const results = rows.map((r) => ({ name: r.name, score: r.score, rank: r.rank }));
+    const results = rows.map((r) => ({ name: r.name, score: r.score, rank: r.rank, player: r.token }));
+    this.kvSet("arch", complete);
     this.sql.exec("INSERT INTO history (set_id, set_name, finished_at, complete, results) VALUES (?, ?, ?, ?, ?)", id, SETS[id].name, Date.now(), complete ? 1 : 0, JSON.stringify(results));
   }
   voteMode() { return this.kvGet("v", "closed"); }
@@ -316,6 +317,7 @@ export class GameState extends DurableObject {
 
     if (path === "/trivia/start") {
       if (!this.questions().length) return reply({ error: "No questions loaded." }, 409);
+      this.kvSet("arch", false);
       this.kvSet("g", { phase: "question", qi: 0, qStart: Date.now() });
       return reply({ ok: true });
     }
@@ -338,6 +340,7 @@ export class GameState extends DurableObject {
       const phase = this.rawGame().phase;
       if (!SETS[b.set]) return reply({ error: "Unknown set." }, 400);
       if (phase === "question" || phase === "reveal") this.archive(false);
+      else if (phase === "final" && !this.kvGet("arch", false)) this.archive(true);
       this.kvSet("set", b.set);
       if (phase !== "lobby") {
         this.sql.exec("DELETE FROM answers");
@@ -348,6 +351,7 @@ export class GameState extends DurableObject {
     if (path === "/trivia/reset") {
       const ph = this.rawGame().phase;
       if (ph === "question" || ph === "reveal") this.archive(false);
+      else if (ph === "final" && !this.kvGet("arch", false)) this.archive(true);
       this.sql.exec("DELETE FROM answers");
       this.kvSet("g", { phase: "lobby", qi: -1, qStart: 0 });
       return reply({ ok: true });
@@ -356,7 +360,8 @@ export class GameState extends DurableObject {
       const row = this.sql.exec("SELECT raffle_token FROM players WHERE token = ?", b.player).toArray()[0];
       if (!row) return reply({ error: "Unknown player." }, 404);
       if (!row.raffle_token) return reply({ error: "This guest is not in the raffle yet. Add the bonus in the raffle admin after they enter." }, 409);
-      return await this.award(row.raffle_token, "trivia-" + event, TRIVIA_POINTS);
+      const gid = Number.isInteger(b.gameId) ? b.gameId : (this.sql.exec("SELECT MAX(id) AS m FROM history").one().m || 0);
+      return await this.award(row.raffle_token, "trivia-" + event + "-" + gid, TRIVIA_POINTS);
     }
     if (path === "/vote/mode") {
       if (!["closed", "open", "revealed"].includes(b.mode)) return reply({ error: "Unknown mode." }, 400);
