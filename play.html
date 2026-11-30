@@ -96,6 +96,7 @@ input[type=text]:focus{border-color:var(--gold-d)}
 .vnav svg{width:1.3rem;height:1.3rem}
 .vnav:disabled{opacity:.3;cursor:default}
 .empty{text-align:center;padding:1.6rem 1rem;color:var(--mute)}
+.qr{display:block;width:100%;height:auto;aspect-ratio:1;margin:1.2rem 0 0;padding:1.1rem;box-sizing:border-box;background:#fff;border-radius:1.2rem}
 .note{color:var(--mute);font-size:.88rem;text-align:center;margin:1rem 0}
 [hidden]{display:none!important}
 .roster{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:1.6rem 0 calc(.8rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(5,5,5,.92) 38%);pointer-events:none}
@@ -144,6 +145,7 @@ body.hasRoster{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
       <p class="err" id="voteErr" role="alert"></p>
     </div>
   </section>
+  <img class="qr" src="/images/play-qr.png" alt="QR code" width="495" height="495">
 </main>
 
 <div class="roster" id="roster" hidden aria-label="Players in the room"><p class="rh" id="rHead"></p><div class="rl" id="rList"></div></div>
