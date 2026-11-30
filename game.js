@@ -246,6 +246,10 @@ export class GameState extends DurableObject {
   cast(b) {
     if (!voterToken(b.token)) return reply({ error: "Could not read your vote. Refresh and try again." }, 400);
     if (this.voteMode() !== "open") return reply({ error: "Voting is not open." }, 409);
+    if (b.candidate === null) {
+      this.sql.exec("DELETE FROM votes WHERE token = ?", b.token);
+      return reply({ ok: true });
+    }
     const cand = Number.isInteger(b.candidate) ? this.sql.exec("SELECT name FROM candidates WHERE id = ?", b.candidate).toArray()[0] : null;
     if (!cand) return reply({ error: "Unknown entry." }, 400);
     if (this.isHostLocked(cand.name)) return reply({ error: "Hosts can't be voted for." }, 403);

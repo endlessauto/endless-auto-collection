@@ -229,9 +229,10 @@ input[type=text]:focus{border-color:var(--gold-d)}
     });
   }
   function cast(c){
-    if(c.locked||vv.myVote===c.id)return;
-    vv.myVote=c.id;lastKey='';renderVote();$('voteErr').textContent='';
-    api('/vote/cast',{token:vt,candidate:c.id}).then(loadVote).catch(function(x){$('voteErr').textContent=x.message;loadVote()});
+    if(c.locked)return;
+    var next=vv.myVote===c.id?null:c.id;
+    vv.myVote=next;lastKey='';renderVote();$('voteErr').textContent='';
+    api('/vote/cast',{token:vt,candidate:next}).then(loadVote).catch(function(x){$('voteErr').textContent=x.message;loadVote()});
   }
 
   // MARK: - Save player card
