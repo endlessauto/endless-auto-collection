@@ -77,6 +77,14 @@ input[type=text]:focus{border-color:var(--gold-d)}
 .vb:active{transform:scale(.98)}
 .vb:disabled{opacity:.55;border-color:#52525b;color:#a1a1aa;cursor:default;transform:none}
 .vb.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.vr{display:flex;align-items:center;gap:.5rem;margin-top:.6rem}
+.vr .vb{flex:1;min-width:0;margin-top:0}
+.dl{flex:none;display:grid;place-items:center;width:3.4rem;min-height:2.9rem;padding:0;border-radius:9999px;border:2px solid #3f3f46;background:transparent;color:#fff;cursor:pointer;transition:opacity .2s,border-color .2s}
+.dl:active{transform:scale(.96)}
+.dl svg{width:1.25rem;height:1.25rem}
+.dl.busy{opacity:.45;pointer-events:none}
+.vr:has(.dl:only-child){justify-content:flex-end}
+.vrow .dl{min-height:3rem}
 .viewer{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .vtop{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;color:var(--mute);font:600 .9rem Inter,sans-serif}
 .vx{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid #333;background:#111;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -187,7 +195,7 @@ input[type=text]:focus{border-color:var(--gold-d)}
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Fashion entries" hidden>
   <div class="vtop"><span id="vCount"></span><button class="vx" id="vClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="vtrack" id="vTrack"></div>
-  <div class="vbar"><div class="vrow"><button class="vnav" id="vPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="vb" id="vVote" type="button" hidden></button><button class="vnav" id="vNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><p class="vmsg" id="vMsg"></p></div>
+  <div class="vbar"><div class="vrow"><button class="vnav" id="vPrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="vb" id="vVote" type="button" hidden></button><button class="dl" id="vDl" type="button" aria-label="Save player card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg></button><button class="vnav" id="vNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><p class="vmsg" id="vMsg"></p></div>
 </div>
 
 <script>
@@ -224,6 +232,63 @@ input[type=text]:focus{border-color:var(--gold-d)}
     if(c.locked||vv.myVote===c.id)return;
     vv.myVote=c.id;lastKey='';renderVote();$('voteErr').textContent='';
     api('/vote/cast',{token:vt,candidate:c.id}).then(loadVote).catch(function(x){$('voteErr').textContent=x.message;loadVote()});
+  }
+
+  // MARK: - Save player card
+  var DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>';
+  function dlBtn(c){
+    var d=el('button','dl');d.type='button';d.innerHTML=DL_ICON;d.setAttribute('aria-label','Save '+c.name+' player card');
+    d.onclick=function(){saveCard(c,d)};return d;
+  }
+  function loadImg(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=src})}
+  function drawCard(c,ph,fr){
+    var W=fr?fr.naturalWidth:1080,H=fr?fr.naturalHeight:1920;
+    if(W>1080){H=Math.round(H*1080/W);W=1080}
+    var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    var x=cv.getContext('2d');
+    var s=Math.max(W/ph.naturalWidth,H/ph.naturalHeight),dw=ph.naturalWidth*s,dh=ph.naturalHeight*s;
+    x.drawImage(ph,(W-dw)/2,(H-dh)/2,dw,dh);
+    var g=x.createLinearGradient(0,H*.7,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.88)');
+    x.fillStyle=g;x.fillRect(0,H*.7,W,H*.3);
+    if(fr)x.drawImage(fr,0,0,W,H);
+    var name=c.name.toUpperCase(),max=W*.78,fs=W*.09,lines;
+    x.textAlign='center';x.textBaseline='alphabetic';
+    for(;;){
+      x.font="700 "+fs+"px 'Space Grotesk',sans-serif";if('letterSpacing' in x)x.letterSpacing=(W*.002)+'px';
+      lines=[];var cur='';
+      name.split(/\s+/).forEach(function(w){var t=cur?cur+' '+w:w;if(cur&&x.measureText(t).width>max){lines.push(cur);cur=w}else cur=t});
+      lines.push(cur);
+      if(lines.every(function(l){return x.measureText(l).width<=max})||fs<W*.04)break;
+      fs*=.93;
+    }
+    var lh=fs*1.05,base=H*(1-.155)-(lines.length-1)*lh;
+    lines.forEach(function(l,i){
+      var y=base+i*lh;
+      x.save();x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=W*.04;x.fillStyle='#000';x.fillText(l,W/2,y);x.restore();
+      x.fillStyle='#000';x.fillText(l,W/2,y+W*.008);
+      x.fillStyle='#fff';x.fillText(l,W/2,y);
+    });
+    return cv;
+  }
+  function saveCard(c,btn){
+    if(btn.classList.contains('busy'))return;
+    btn.classList.add('busy');
+    var fail=function(){var m='Could not save the card. Try again.';$('voteErr').textContent=m;if(vOpen)$('vMsg').textContent=m};
+    Promise.all([
+      loadImg(API+'/vote/photo?id='+c.id+'&s=photo&e='+E),
+      loadImg('/images/gta-frame.webp').catch(function(){return null}),
+      document.fonts&&document.fonts.load?document.fonts.load("700 40px 'Space Grotesk'").catch(function(){}):0
+    ]).then(function(r){
+      var cv=drawCard(c,r[0],r[1]);
+      return new Promise(function(ok,no){cv.toBlob(function(b){b?ok(b):no()},'image/png')});
+    }).then(function(b){
+      var fn='endless-gta-card-'+(c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'player')+'.png';
+      var f=window.File?new File([b],fn,{type:'image/png'}):null;
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]}))
+        return navigator.share({files:[f]}).catch(function(e){if(!e||e.name!=='AbortError')throw e});
+      var u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();
+      setTimeout(function(){URL.revokeObjectURL(u)},4000);
+    }).catch(fail).then(function(){btn.classList.remove('busy')});
   }
 
   // MARK: - Full-screen viewer
@@ -280,6 +345,7 @@ input[type=text]:focus{border-color:var(--gold-d)}
     $('vPrev').onclick=function(){vGo(vCur-1,true)};
     $('vNext').onclick=function(){vGo(vCur+1,true)};
     $('vVote').onclick=function(){var c=vList[vCur];if(c)cast(c)};
+    $('vDl').onclick=function(){var c=vList[vCur];if(c)saveCard(c,this)};
     document.addEventListener('keydown',function(e){
       if(!vOpen)return;
       if(e.key==='Escape')closeViewer();
@@ -301,13 +367,15 @@ input[type=text]:focus{border-color:var(--gold-d)}
     ph.appendChild(pl);b.appendChild(ph);
     var cell=el('div','cell');cell.dataset.id=c.id;cell.appendChild(b);
     b.onclick=function(){openViewer(vv.candidates.findIndex(function(x){return x.id===c.id}))};
+    var row=el('div','vr');
     if(open&&c.locked){
-      var lk=el('button','vb','Host Lock');lk.type='button';lk.disabled=true;lk.setAttribute('aria-label','Host Lock: '+c.name);cell.appendChild(lk);
+      var lk=el('button','vb','Host Lock');lk.type='button';lk.disabled=true;lk.setAttribute('aria-label','Host Lock: '+c.name);row.appendChild(lk);
     }else if(open){
       var vb=el('button','vb'+(mine?' on':''),mine?'Voted':'Vote');vb.type='button';
       vb.setAttribute('aria-label',(mine?'Voted for ':'Vote for ')+c.name);vb.setAttribute('aria-pressed',mine);
-      vb.onclick=function(){cast(c)};cell.appendChild(vb);
+      vb.onclick=function(){cast(c)};row.appendChild(vb);
     }
+    row.appendChild(dlBtn(c));cell.appendChild(row);
     return cell;
   }
   var lastStruct='';
