@@ -189,3 +189,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Clean new tint without ammonia (5-slide) (`docs/marketing/carousels/2026-11-29/5-slide-clean-tint-without-ammonia.html`)
 - [ ] Carousel (Instagram): Ceramic buys you time, not a pass (9-slide) (`docs/marketing/carousels/2026-11-29/9-slide-ceramic-buys-you-time.html`)
 - [ ] Carousel (Instagram): Film protects the paint, the wash protects the film (10-slide) (`docs/marketing/carousels/2026-11-29/10-slide-mind-the-film-edges.html`)
+- [ ] Carousel (Instagram): Colored PPF, one film for color and protection (1-slide) (`docs/marketing/carousels/2026-11-30/1-slide-colored-ppf-one-film.html`)
+- [ ] Carousel (Instagram): Dark factory glass, still hot (5-slide) (`docs/marketing/carousels/2026-11-30/5-slide-dark-glass-still-hot.html`)
+- [ ] Carousel (Instagram): Ceramic or PPF, only one stops chips (9-slide) (`docs/marketing/carousels/2026-11-30/9-slide-only-one-stops-chips.html`)
+- [ ] Carousel (Instagram): PPF, ceramic, wrap or tint, start with how you drive (10-slide) (`docs/marketing/carousels/2026-11-30/10-slide-start-with-how-you-drive.html`)
