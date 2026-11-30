@@ -75,6 +75,7 @@ input[type=text]:focus{border-color:var(--gold-d)}
 .pc:not(:disabled):active .ph{transform:scale(.98)}
 .vb{display:block;width:100%;margin-top:.6rem;padding:.7rem 1rem;min-height:2.9rem;border-radius:9999px;border:2px solid var(--gold);background:transparent;color:#fff;font:700 1rem Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
 .vb:active{transform:scale(.98)}
+.vb:disabled{opacity:.55;border-color:#52525b;color:#a1a1aa;cursor:default;transform:none}
 .vb.on{background:#16a34a;border-color:#16a34a;color:#fff}
 .viewer{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .vtop{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;color:var(--mute);font:600 .9rem Inter,sans-serif}
@@ -136,6 +137,16 @@ input[type=text]:focus{border-color:var(--gold-d)}
     <p>Thank you for coming. Much love from the Endless team.</p>
   </div>
 
+  <section id="fashion">
+    <p class="eyebrow">GTA fashion</p>
+    <h2>Who's best dressed?</h2>
+    <p class="sub" id="fSub">Tap Vote under the person you think is best dressed.</p>
+    <p class="note" style="margin-top:-.4rem">The fashion winner gets 2 bonus raffle entries, same as the trivia winner.</p>
+
+    <div id="cards"></div>
+    <p class="err" id="voteErr" role="alert"></p>
+  </section>
+
   <section id="trivia">
     <div class="card">
       <p class="eyebrow">Trivia</p>
@@ -169,16 +180,6 @@ input[type=text]:focus{border-color:var(--gold-d)}
       <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg></i>
       <div><b>Restrooms</b><span>They're in the back and need a keycard. Ask any Endless team member and we'll let you in.</span></div>
     </div>
-  </section>
-
-  <section id="fashion">
-    <p class="eyebrow">GTA fashion</p>
-    <h2>Who's best dressed?</h2>
-    <p class="sub" id="fSub">Tap Vote under the person you think is best dressed.</p>
-    <p class="note" style="margin-top:-.4rem">The fashion winner gets 2 bonus raffle entries, same as the trivia winner.</p>
-
-    <div id="cards"></div>
-    <p class="err" id="voteErr" role="alert"></p>
   </section>
 
 </main>
@@ -220,7 +221,7 @@ input[type=text]:focus{border-color:var(--gold-d)}
     });
   }
   function cast(c){
-    if(vv.myVote===c.id)return;
+    if(c.locked||vv.myVote===c.id)return;
     vv.myVote=c.id;lastKey='';renderVote();$('voteErr').textContent='';
     api('/vote/cast',{token:vt,candidate:c.id}).then(loadVote).catch(function(x){$('voteErr').textContent=x.message;loadVote()});
   }
@@ -262,7 +263,9 @@ input[type=text]:focus{border-color:var(--gold-d)}
     $('vPrev').disabled=vCur<=0;$('vNext').disabled=vCur>=vList.length-1;
     var open=vv.mode==='open',mine=vv.myVote===c.id,b=$('vVote'),m=$('vMsg');
     b.hidden=!open;
-    if(open){b.className='vb'+(mine?' on':'');b.textContent=mine?'Voted':'Vote';b.setAttribute('aria-pressed',mine);b.setAttribute('aria-label',(mine?'Voted for ':'Vote for ')+c.name);m.textContent=''}
+    b.disabled=!!c.locked;
+    if(open&&c.locked){b.className='vb';b.textContent='Host Lock';b.setAttribute('aria-pressed',false);b.setAttribute('aria-label','Host Lock: '+c.name);m.textContent=''}
+    else if(open){b.className='vb'+(mine?' on':'');b.textContent=mine?'Voted':'Vote';b.setAttribute('aria-pressed',mine);b.setAttribute('aria-label',(mine?'Voted for ':'Vote for ')+c.name);m.textContent=''}
     else if(vv.mode==='revealed'){var r=(vv.results||[]).filter(function(x){return x.id===c.id})[0];m.textContent=r?r.votes+(r.votes===1?' vote':' votes')+(r.winner?' · winner':''):''}
     else m.textContent='Voting opens soon.';
   }
@@ -298,7 +301,9 @@ input[type=text]:focus{border-color:var(--gold-d)}
     ph.appendChild(pl);b.appendChild(ph);
     var cell=el('div','cell');cell.dataset.id=c.id;cell.appendChild(b);
     b.onclick=function(){openViewer(vv.candidates.findIndex(function(x){return x.id===c.id}))};
-    if(open){
+    if(open&&c.locked){
+      var lk=el('button','vb','Host Lock');lk.type='button';lk.disabled=true;lk.setAttribute('aria-label','Host Lock: '+c.name);cell.appendChild(lk);
+    }else if(open){
       var vb=el('button','vb'+(mine?' on':''),mine?'Voted':'Vote');vb.type='button';
       vb.setAttribute('aria-label',(mine?'Voted for ':'Vote for ')+c.name);vb.setAttribute('aria-pressed',mine);
       vb.onclick=function(){cast(c)};cell.appendChild(vb);
@@ -315,7 +320,7 @@ input[type=text]:focus{border-color:var(--gold-d)}
       [].forEach.call(box.querySelectorAll('.cell'),function(cell){
         var mine=s.myVote===Number(cell.dataset.id),pc=cell.querySelector('.pc'),vb=cell.querySelector('.vb');
         pc.classList.toggle('sel',mine);
-        if(vb){vb.className='vb'+(mine?' on':'');vb.textContent=mine?'Voted':'Vote';vb.setAttribute('aria-pressed',mine);vb.setAttribute('aria-label',(mine?'Voted for ':'Vote for ')+(vv.candidates.filter(function(c){return c.id===Number(cell.dataset.id)})[0]||{}).name)}
+        if(vb&&!vb.disabled){vb.className='vb'+(mine?' on':'');vb.textContent=mine?'Voted':'Vote';vb.setAttribute('aria-pressed',mine);vb.setAttribute('aria-label',(mine?'Voted for ':'Vote for ')+(vv.candidates.filter(function(c){return c.id===Number(cell.dataset.id)})[0]||{}).name)}
       });
       return;
     }

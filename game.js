@@ -9,6 +9,7 @@ const MAX_PHOTO = 600000;
 const voterToken = (t) => typeof t === "string" && /^[A-Za-z0-9_-]{20,64}$/.test(t);
 const TRIVIA_POINTS = 2;
 const VOTE_POINTS = 2;
+const HOST_LOCKED = new Set(["kevin", "yoobin", "william"]);
 
 const sha256 = async (s) => {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -152,12 +153,16 @@ export class GameState extends DurableObject {
     ).toArray();
   }
 
+  isHostLocked(name) {
+    return HOST_LOCKED.has(String(name).toLowerCase().replace(/[^a-z]/g, ""));
+  }
+
   voteState(token, host) {
     const mode = this.voteMode();
     const rows = this.candidateRows();
     const out = {
       mode,
-      candidates: rows.map((r) => ({ id: r.id, name: r.name, caption: r.caption || "", hasCar: !!r.has_car })),
+      candidates: rows.map((r) => ({ id: r.id, name: r.name, caption: r.caption || "", hasCar: !!r.has_car, locked: this.isHostLocked(r.name) })),
       voters: this.sql.exec("SELECT COUNT(*) AS c FROM votes").one().c,
     };
     const p = this.player(token);
@@ -241,7 +246,9 @@ export class GameState extends DurableObject {
   cast(b) {
     if (!voterToken(b.token)) return reply({ error: "Could not read your vote. Refresh and try again." }, 400);
     if (this.voteMode() !== "open") return reply({ error: "Voting is not open." }, 409);
-    if (!Number.isInteger(b.candidate) || !this.sql.exec("SELECT 1 FROM candidates WHERE id = ?", b.candidate).toArray().length) return reply({ error: "Unknown entry." }, 400);
+    const cand = Number.isInteger(b.candidate) ? this.sql.exec("SELECT name FROM candidates WHERE id = ?", b.candidate).toArray()[0] : null;
+    if (!cand) return reply({ error: "Unknown entry." }, 400);
+    if (this.isHostLocked(cand.name)) return reply({ error: "Hosts can't be voted for." }, 403);
     this.sql.exec("INSERT INTO votes (token, candidate_id) VALUES (?, ?) ON CONFLICT(token) DO UPDATE SET candidate_id = excluded.candidate_id", b.token, b.candidate);
     return reply({ ok: true });
   }
