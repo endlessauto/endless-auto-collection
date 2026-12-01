@@ -112,7 +112,9 @@ details li{margin-bottom:.35rem}
 #stage .unlock input{width:16rem}
 #stage .unlock .btn{width:auto;padding:.85rem 1.4rem}
 #stMsg{min-height:1.4rem;color:#ff8a80;text-align:center;margin:.6rem 0 0}
-@media(max-width:800px){.rounds{grid-template-columns:1fr}.round{padding:1.2rem}}
+@media(max-width:800px){.rounds{grid-template-columns:minmax(0,1fr)}.round{padding:1.2rem}}
+html,body{overflow-x:hidden;max-width:100%}
+#stage{overflow-x:hidden;touch-action:pan-y;overscroll-behavior-x:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 #stage::before,#stage::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;pointer-events:none;filter:blur(60px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
 #stage::before{left:-20vmax;top:-25vmax;background:radial-gradient(circle,rgba(212,175,55,.22),transparent 65%)}
