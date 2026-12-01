@@ -252,6 +252,24 @@ export class RaffleState extends DurableObject {
       return reply({ ok: true });
     }
 
+    if (path === "/admin/set-winner" && request.method === "POST") {
+      const prize = b.prize;
+      if (!Number.isInteger(prize) || prize < 0 || prize >= PRIZES.length) return reply({ error: "Unknown prize." }, 400);
+      if (!Number.isInteger(b.entry_id)) return reply({ error: "Unknown entry." }, 400);
+      const entry = this.sql.exec("SELECT id, name FROM entries WHERE id = ? AND removed_at IS NULL", b.entry_id).toArray()[0];
+      if (!entry) return reply({ error: "Unknown entry." }, 404);
+      if (this.sql.exec("SELECT 1 FROM winners WHERE entry_id = ? AND status = 'active' AND prize_index <> ?", entry.id, prize).toArray().length) {
+        return reply({ error: "This entry already holds another prize. Reset that prize first." }, 409);
+      }
+      const pool = this.sql.exec("SELECT COUNT(*) AS n FROM entries WHERE removed_at IS NULL").toArray()[0].n;
+      this.sql.exec("UPDATE winners SET status = 'redrawn' WHERE prize_index = ? AND status = 'active'", prize);
+      this.sql.exec(
+        "INSERT INTO winners (prize_index, entry_id, pool_size, total_tickets, drawn_at) VALUES (?, ?, ?, ?, ?)",
+        prize, entry.id, pool, this.total(), Date.now()
+      );
+      return reply({ ok: true, prize: PRIZES[prize], winner: entry.name });
+    }
+
     if (path === "/admin/draw" && request.method === "POST") {
       const prize = b.prize;
       if (!Number.isInteger(prize) || prize < 0 || prize >= PRIZES.length) return reply({ error: "Unknown prize." }, 400);
