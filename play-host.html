@@ -36,6 +36,13 @@ button[disabled]{opacity:.5}
 .cand .t{flex:1;min-width:0;overflow-wrap:anywhere}
 .cand .v{font:700 1.3rem Inter;color:#f0c869;font-variant-numeric:tabular-nums}
 .win{border-color:#d4af37!important}
+.rk{display:flex;align-items:center;gap:.8rem;padding:.55rem .3rem;border-bottom:1px solid #1d1d1d}.rk:last-child{border:0}
+.rk .n{flex:none;width:2rem;text-align:center;font:700 1.2rem Inter;color:#8a8a93;font-variant-numeric:tabular-nums}
+.rk.first .n{color:#f0c869}.rk.first{background:linear-gradient(90deg,rgba(212,175,55,.14),transparent)}
+.rk img{width:2.6rem;height:3.2rem;object-fit:cover;border-radius:.5rem;flex:none;background:#111}
+.rk .nm{flex:1;min-width:0;overflow-wrap:anywhere}.rk .nm b{display:block}
+.rk .bar{height:.3rem;border-radius:9999px;background:#1c1c1c;overflow:hidden;margin-top:.4rem}.rk .bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f5dfa0)}
+.rk .v{font:700 1.3rem Inter;color:#f0c869;font-variant-numeric:tabular-nums}
 .hp{display:grid;gap:.5rem}
 .sc-note{background:#1d1a10;border:1px solid rgba(212,175,55,.45);color:#f0c869;border-radius:.8rem;padding:.5rem .8rem;font-size:.85rem;margin:.8rem 0}
 .sc-tabs{display:flex;gap:.4rem;margin:.8rem 0 .6rem}
@@ -96,6 +103,8 @@ button[disabled]{opacity:.5}
         <button type="button" id="vClose" class="ghost" style="flex:1">Close voting</button>
         <button type="button" id="vReveal" class="ghost" style="flex:1">Reveal winner</button>
       </div>
+      <div id="vWin" class="card win" hidden><b>Winner</b><div id="vWinRows"></div></div>
+      <div id="vBoard" hidden><h2>Leaderboard</h2><div class="card" id="vBoardRows"></div></div>
       <h2>Add an entry</h2>
       <a class="big" id="boothLink" href="/fashion-booth" style="display:flex;align-items:center;justify-content:center;border-radius:.8rem;text-decoration:none;font:700 1.1rem Inter,sans-serif;background:linear-gradient(145deg,#f5dfa0,#d4af37 50%,#9c7a22);color:#140f00;min-height:4rem;margin:.4rem 0">Add or replace photos in the booth</a>
       <form class="card hp" id="addForm" novalidate hidden>
@@ -109,7 +118,6 @@ button[disabled]{opacity:.5}
       </form>
       <h2>Entries</h2>
       <div id="cands"></div>
-      <div id="vWin" class="card win" hidden><b>Winner</b><div id="vWinRows"></div></div>
     </section>
     <section id="scav" hidden>
       <div class="sc-note">Mockup with sample guests. Live data comes next.</div>
@@ -211,6 +219,23 @@ button[disabled]{opacity:.5}
       var x=el('button','danger','Remove');x.type='button';x.onclick=function(){if(x.dataset.arm){call('/vote/remove',{id:c.id}).then(load);return}x.dataset.arm='1';x.textContent='Sure?';setTimeout(function(){x.textContent='Remove';delete x.dataset.arm},3000)};d.appendChild(x);
       box.appendChild(d);
     });
+    var bd=$('vBoard');bd.hidden=s.mode!=='revealed';
+    if(s.mode==='revealed'){
+      var br=$('vBoardRows');clear(br);
+      var rows=(s.results||[]).slice().sort(function(a,b){return b.votes-a.votes||a.name.localeCompare(b.name)});
+      var topV=rows.length?rows[0].votes:0,rank=0,prev=null;
+      var byId={};s.candidates.forEach(function(c){byId[c.id]=c});
+      rows.forEach(function(r,i){
+        if(r.votes!==prev){rank=i+1;prev=r.votes}
+        var d=el('div','rk'+(rank===1&&r.votes>0?' first':''));
+        d.appendChild(el('span','n',String(rank)));
+        var im=el('img');im.src='/api/game/vote/photo?id='+r.id+'&s=photo&e='+E;im.alt='';d.appendChild(im);
+        var nm=el('div','nm');nm.appendChild(el('b','',r.name));
+        var bar=el('div','bar'),fill=el('i');fill.style.width=(topV?Math.round(r.votes/topV*100):0)+'%';bar.appendChild(fill);nm.appendChild(bar);d.appendChild(nm);
+        d.appendChild(el('span','v',String(r.votes)));
+        br.appendChild(d);
+      });
+    }
     var wb=$('vWin');wb.hidden=s.mode!=='revealed';
     if(s.mode==='revealed'){var wr=$('vWinRows');clear(wr);(s.results||[]).filter(function(r){return r.winner}).forEach(function(r){var row=el('div','row');row.appendChild(el('span','',r.name+' · '+r.votes+' votes'));var linked=s.links[r.id];var bt=el('button','',linked?'Award +3 entries':'Not linked');bt.type='button';bt.disabled=!linked;bt.onclick=function(){bt.disabled=true;call('/vote/award',{id:r.id}).then(function(j){bt.textContent='Awarded';say(j.name+' now has '+j.bonus+' bonus entries.',true)}).catch(function(x){say(x.message);bt.disabled=false})};row.appendChild(bt);wr.appendChild(row)})}
   }
