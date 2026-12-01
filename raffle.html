@@ -137,8 +137,10 @@ details li{margin-bottom:.35rem}
 #stage .top{margin-bottom:1.2vh}
 .pips{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap}
 .pip{padding:.45rem 1rem;border-radius:9999px;border:1px solid #2a2a2a;color:#666;font-size:clamp(.8rem,1.1vw,1rem);font-weight:600;transition:all .4s}
+.pip{background:none;font-family:inherit;cursor:default}.pip.pick{cursor:pointer}.pip.pick:hover{border-color:#d4af37;color:#f0c869}
 .pip.cur{border-color:#d4af37;color:#f0c869}
 .pip.done{background:linear-gradient(145deg,#f5dfa0,#d4af37 50%,#9c7a22);color:#140f00;border-color:transparent}
+.pip.done.cur,.pip.done.pick:hover{color:#140f00;box-shadow:0 0 0 2px #050505,0 0 0 4px #d4af37}
 .rounds.solo{grid-template-columns:minmax(0,68rem);justify-content:center}
 .solo .round{padding:3rem 2rem}
 .solo .rn{font-size:clamp(1rem,1.6vw,1.6rem)}
@@ -469,7 +471,7 @@ window.addEventListener('scroll',()=>document.getElementById('navbar').classList
     var nx=nextIndex();
     box.className='rounds '+(mode==='all'?'all':'solo');
     var pp=$('pips');pp.textContent='';
-    prizes.forEach(function(name,i){var d=document.createElement('div');d.className='pip'+(winnerOf(i)?' done':(mode==='solo'&&i===cur?' cur':''));d.textContent=(i+1)+'. '+name;pp.appendChild(d)});
+    prizes.forEach(function(name,i){var d=document.createElement('button');d.type='button';d.className='pip'+(winnerOf(i)?' done':'')+(mode==='solo'&&i===cur?' cur':'')+(data&&!busy?' pick':'');d.textContent=(i+1)+'. '+name;d.disabled=!data||busy;d.onclick=function(){cur=i;mode='solo';draw()};pp.appendChild(d)});
     prizes.forEach(function(name,i){
       if(mode==='solo'&&i!==cur)return;
       var w=winnerOf(i);
@@ -488,7 +490,8 @@ window.addEventListener('scroll',()=>document.getElementById('navbar').classList
       c.appendChild(a);c.appendChild(p);c.appendChild(r);box.appendChild(c);
     });
     var done=nx<0;
-    $('stPick').textContent=done?'Show all winners':'Pick winner for round '+(nx+1);
+    var tg=mode==='solo'&&!winnerOf(cur)?cur:nx;
+    $('stPick').textContent=tg<0?'Show all winners':'Pick winner for round '+(tg+1);
     $('stPick').hidden=done&&mode==='all';
     $('stPick').disabled=busy;
     $('stReset').textContent='Reset round '+(cur+1);$('stReset').hidden=mode==='all';$('stReset').disabled=busy||!winnerOf(cur);
@@ -505,7 +508,7 @@ window.addEventListener('scroll',()=>document.getElementById('navbar').classList
   }
   function pick(){
     if(busy)return;
-    var i=nextIndex();
+    var i=mode==='solo'&&!winnerOf(cur)?cur:nextIndex();
     if(i<0){mode='all';draw();confetti($('rounds'));return}
     cur=i;mode='solo';
     busy=true;$('stMsg').textContent='';draw();$('round'+i).classList.add('drawing');
