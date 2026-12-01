@@ -193,3 +193,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Dark factory glass, still hot (5-slide) (`docs/marketing/carousels/2026-11-30/5-slide-dark-glass-still-hot.html`)
 - [ ] Carousel (Instagram): Ceramic or PPF, only one stops chips (9-slide) (`docs/marketing/carousels/2026-11-30/9-slide-only-one-stops-chips.html`)
 - [ ] Carousel (Instagram): PPF, ceramic, wrap or tint, start with how you drive (10-slide) (`docs/marketing/carousels/2026-11-30/10-slide-start-with-how-you-drive.html`)
+- [ ] Carousel (Instagram): Tape twice before the first grit (1-slide) (`docs/marketing/carousels/2026-12-01/1-slide-tape-twice-before-sanding.html`)
+- [ ] Carousel (Instagram): Clean the spray gun before you put it away (5-slide) (`docs/marketing/carousels/2026-12-01/5-slide-clean-the-gun-before-you-stop.html`)
+- [ ] Carousel (Instagram): Inspect the headlight before anyone sands it (9-slide) (`docs/marketing/carousels/2026-12-01/9-slide-inspect-the-lens-before-sanding.html`)
+- [ ] Carousel (Instagram): Polisher setup, small pad for the edges (10-slide) (`docs/marketing/carousels/2026-12-01/10-slide-small-pad-for-the-edges.html`)
