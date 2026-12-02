@@ -65,8 +65,9 @@ export class AnalyticsState extends DurableObject {
     const days = [7, 30, 90].includes(d) ? d : 7;
     const now = Date.now();
     const rows = this.sql
-      .exec("SELECT ts, sid, type, path, src, dev, cta, val, scroll FROM events WHERE ts >= ? ORDER BY ts DESC LIMIT ?", now - days * DAY_MS, ROW_LIMIT)
+      .exec("SELECT ts, sid, type, path, src, dev, cta, val, scroll FROM events WHERE ts >= ? ORDER BY ts DESC LIMIT ?", now - (days === 90 ? days : days * 2) * DAY_MS, ROW_LIMIT)
       .toArray();
-    return new Response(JSON.stringify(summarize(rows, now, days)), { headers: HEADERS });
+    const since = this.sql.exec("SELECT MIN(ts) AS t FROM events").one().t ?? now;
+    return new Response(JSON.stringify(summarize(rows, now, days, since)), { headers: HEADERS });
   }
 }
