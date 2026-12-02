@@ -19,6 +19,7 @@ Router and shared context for Endless Auto Collection (EAC) content. This skill 
 | Internal links, orphan pages, which page should link to which | `internal-links.md` |
 | "What's trending", competitor or format research | `research.md` |
 | "How did this post do", pasted analytics | `performance.md` |
+| Short script from a topic: hook, 20 to 40 second script, caption, keyword, pillar | `content-engine.md` (Shorts script engine) |
 | Instagram carousels (HTML slides), daily carousel batch | `carousel.md` |
 | Viral ideas to test, reveal / "my reaction if" / "is it possible" / unsolicited advice | `viral-blueprints.md` |
 | "First 3 videos", sprint, remix an outlier | `research.md` then `content-engine.md` (Kallaway playbook section 6) |
@@ -63,6 +64,7 @@ Tag every idea and piece with exactly one: **Build Stories**, **Process & Craft*
 | `docs/marketing/references/youtube-description-reference.md` | House YouTube description style (user's Santana Row description), `*bold*` headers, section order |
 | `docs/marketing/references/kallaway-short-form-playbook.md` | Content game, idea mining, remix rule, hook alignment, buyer activation flow, lead magnets, first-3-reps sprint |
 | `docs/marketing/youtube-channel-audit-2026-11-12.md` | Channel audit: baselines, what wins and lags, workflow gaps; read before packaging |
+| `docs/marketing/shorts/` | Short scripts from the Shorts script engine, `<date>-<slug>.md` |
 | `docs/marketing/youtube-catalog.md` | Posted long-form and Shorts with views; check before proposing a topic |
 | `docs/marketing/trend-briefs/` | Dated research briefs |
 | `docs/marketing/build-archives/` | Per-car briefs and archive copy |

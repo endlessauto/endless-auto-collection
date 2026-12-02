@@ -9,3 +9,6 @@ PPF Model/
 Car Window Tint Models/
 .superpowers/
 .dev.vars
+panel/inbox/
+panel/runs/
+__pycache__/
