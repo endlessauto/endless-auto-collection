@@ -56,6 +56,15 @@ td.k{max-width:16rem;overflow:hidden;text-overflow:ellipsis;color:#fff}
 .step i{display:block;height:.4rem;border-radius:9999px;background:#1d1d1d;margin-top:.5rem;overflow:hidden}
 .step i b{display:block;height:100%;background:var(--gold)}
 .empty{text-align:center;padding:2rem 1rem;color:var(--mut)}
+.stat em{display:block;font-style:normal;font-size:.75rem;color:var(--mut);margin-top:.15rem}
+.pat{list-style:none;margin:0;padding:0}
+.pat li{display:grid;grid-template-columns:5.5rem 1fr;gap:.7rem;padding:.65rem 0;border-bottom:1px solid #1d1d1d}
+.pat li:last-child{border-bottom:0}
+.pat .tag{font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding-top:.2rem;color:var(--mut)}
+.pat .warn .tag{color:#ff9d7a}.pat .good .tag{color:#8fd6a0}
+.pat b{display:block;color:#fff;font-weight:600;overflow-wrap:anywhere}
+.pat span{display:block;color:var(--mut);font-size:.88rem}
+.pat .wait b{color:var(--mut);font-weight:500}
 .foot{color:var(--mut);font-size:.82rem;margin-top:1.2rem}
 @media(max-width:700px){
   .wrap{padding:1.2rem 1rem 3rem}
@@ -63,6 +72,7 @@ td.k{max-width:16rem;overflow:hidden;text-overflow:ellipsis;color:#fff}
   .kpis{grid-template-columns:repeat(2,1fr);gap:.5rem}
   .stat strong{font-size:1.5rem}
   .grid,.fun{grid-template-columns:1fr}
+  .pat li{grid-template-columns:1fr;gap:.1rem}
 }
 </style>
 </head>
@@ -85,11 +95,12 @@ td.k{max-width:16rem;overflow:hidden;text-overflow:ellipsis;color:#fff}
   </div>
   <p class="msg" id="msg" role="status">Loading…</p>
   <div id="main" hidden>
+    <section class="card" style="margin-bottom:1rem"><h2>What stands out</h2><ul class="pat" id="pat"></ul></section>
     <section class="kpis" aria-label="Summary">
-      <div class="stat"><small>Visits</small><strong id="kV">0</strong></div>
-      <div class="stat"><small>Pageviews</small><strong id="kP">0</strong></div>
-      <div class="stat"><small>Bounce rate</small><strong id="kB">0%</strong></div>
-      <div class="stat"><small>Avg time on page</small><strong id="kT">0s</strong></div>
+      <div class="stat"><small>Visits</small><strong id="kV">0</strong><em id="kVd"></em></div>
+      <div class="stat"><small>Pageviews</small><strong id="kP">0</strong><em id="kPd"></em></div>
+      <div class="stat"><small>Bounce rate</small><strong id="kB">0%</strong><em id="kBd"></em></div>
+      <div class="stat"><small>Avg time on page</small><strong id="kT">0s</strong><em id="kTd"></em></div>
     </section>
     <div id="empty" class="card empty" hidden>No data yet. Visits show up here within a minute.</div>
     <div id="data">
@@ -101,6 +112,11 @@ td.k{max-width:16rem;overflow:hidden;text-overflow:ellipsis;color:#fff}
         <div class="card"><h2>Exit pages</h2><div class="scroll" id="tExits"></div></div>
         <div class="card"><h2>Sources</h2><div class="scroll" id="tSrc"></div></div>
         <div class="card"><h2>Devices</h2><div class="scroll" id="tDev"></div></div>
+        <div class="card"><h2>Event vs. shop</h2><div class="scroll" id="tSeg"></div></div>
+        <div class="card"><h2>Quote opens by page</h2><div class="scroll" id="tQuote"></div></div>
+        <div class="card full"><h2>Landing pages by source</h2><div class="scroll" id="tLand"></div></div>
+        <div class="card"><h2>Visits by hour (Pacific)</h2><div id="cHour"></div><div class="axis"><span>12 am</span><span>12 pm</span><span>11 pm</span></div></div>
+        <div class="card"><h2>Visits by weekday</h2><div id="cWeek"></div><div class="axis"><span>Sun</span><span>Wed</span><span>Sat</span></div></div>
       </div>
     </div>
   </div>
@@ -125,19 +141,35 @@ function table(el,cols,rows){
   rows.forEach(function(r){var tr=document.createElement('tr');r.forEach(function(v,i){tr.appendChild(cell('td',v,i?'n':'k'))});tb.appendChild(tr)});
   t.appendChild(tb);el.appendChild(t);
 }
-function chart(daily){
-  var el=$('chart'),ns='http://www.w3.org/2000/svg',n=daily.length||1,W=600,H=140,gap=n>40?1:3;
-  var max=Math.max.apply(null,daily.map(function(d){return num(d.visits)}).concat(1));
-  var s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('preserveAspectRatio','none');s.setAttribute('class','chart');s.setAttribute('role','img');s.setAttribute('aria-label','Visits per day');
+function bars(el,label,items){
+  var ns='http://www.w3.org/2000/svg',n=items.length||1,W=600,H=140,gap=n>40?1:3;
+  var max=Math.max.apply(null,items.map(function(d){return num(d[1])}).concat(1));
+  var s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('preserveAspectRatio','none');s.setAttribute('class','chart');s.setAttribute('role','img');s.setAttribute('aria-label',label);
   var bw=W/n;
-  daily.forEach(function(d,i){
-    var h=Math.max(num(d.visits)?2:0,num(d.visits)/max*(H-4)),r=document.createElementNS(ns,'rect');
+  items.forEach(function(d,i){
+    var h=Math.max(num(d[1])?2:0,num(d[1])/max*(H-4)),r=document.createElementNS(ns,'rect');
     r.setAttribute('x',i*bw+gap/2);r.setAttribute('y',H-h);r.setAttribute('width',Math.max(1,bw-gap));r.setAttribute('height',h);r.setAttribute('rx',1);
-    var t=document.createElementNS(ns,'title');t.textContent=d.day+': '+int(d.visits)+' visits';r.appendChild(t);s.appendChild(r);
+    var t=document.createElementNS(ns,'title');t.textContent=d[0]+': '+int(d[1])+' visits';r.appendChild(t);s.appendChild(r);
   });
   el.textContent='';el.appendChild(s);
+}
+function chart(daily){
+  bars($('chart'),'Visits per day',daily.map(function(d){return[d.day,d.visits]}));
   $('aL').textContent=daily.length?daily[0].day:'';$('aR').textContent=daily.length?daily[daily.length-1].day:'';
 }
+function patterns(list){
+  var el=$('pat'),names={warn:'Check',good:'Working',wait:'Waiting'};
+  el.textContent='';
+  if(!list.length){el.appendChild(cell('li','Nothing unusual in this range.','none'));return}
+  list.forEach(function(p){
+    var li=document.createElement('li'),body=document.createElement('div');li.className=p.level;
+    li.appendChild(cell('span',names[p.level]||p.level,'tag'));
+    body.appendChild(cell('b',p.title));body.appendChild(cell('span',p.detail));
+    if(p.check)body.appendChild(cell('span',p.check));
+    li.appendChild(body);el.appendChild(li);
+  });
+}
+function change(id,text,days){$(id).textContent=text?text+' vs. previous '+days+' days':''}
 function funnel(f){
   var steps=[['Visited home',num(f.home)],['Viewed a service page',num(f.service)],['Clicked a CTA',num(f.cta)]],el=$('fun');
   el.textContent='';
@@ -154,6 +186,10 @@ function funnel(f){
 function render(d){
   var pages=Array.isArray(d.topPages)?d.topPages:[],ctas=d.topCtas||[],src=d.sources||[],dev=d.devices||[];
   $('kV').textContent=int(d.visits);$('kP').textContent=int(d.pageviews);$('kB').textContent=pct(d.bounceRate);$('kT').textContent=dur(d.avgTimeSec);
+  var delta=d.deltas||{};
+  change('kVd',delta.visits,d.days);change('kPd',delta.pageviews,d.days);
+  change('kBd',delta.bounceRate,d.days);change('kTd',delta.avgTimeSec,d.days);
+  patterns(d.patterns||[]);
   var none=!num(d.visits)&&!num(d.pageviews);
   $('empty').hidden=!none;$('data').hidden=none;
   if(none)return;
@@ -162,6 +198,12 @@ function render(d){
   table($('tCtas'),['CTA','Clicks'],ctas.map(function(c){return[c.cta,int(c.clicks)]}));
   table($('tExits'),['Page','Exits'],pages.filter(function(p){return num(p.exits)>0}).sort(function(a,b){return num(b.exits)-num(a.exits)}).map(function(p){return[p.path,int(p.exits)]}));
   table($('tSrc'),['Source','Visits'],src.map(function(s){return[s.src,int(s.visits)]}));
+  var seg=d.segments||{};
+  table($('tSeg'),['Started on','Visits','Bounce rate'],[['Shop pages',seg.shop],['Event pages',seg.event]].filter(function(x){return x[1]}).map(function(x){return[x[0],int(x[1].visits),pct(x[1].bounceRate)]}));
+  table($('tQuote'),['Page','Opens'],(d.quoteOpens||[]).map(function(q){return[q.path,int(q.clicks)]}));
+  table($('tLand'),['Landing page','Source','Visits','Bounce rate'],(d.landings||[]).map(function(l){return[l.path,l.src,int(l.visits),pct(l.bounceRate)]}));
+  bars($('cHour'),'Visits by hour',(d.hours||[]).map(function(n,i){return[(i%12||12)+(i<12?' am':' pm'),n]}));
+  bars($('cWeek'),'Visits by weekday',(d.weekdays||[]).map(function(n,i){return[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i],n]}));
   table($('tDev'),['Device','Visits'],dev.map(function(s){return[s.dev,int(s.visits)]}));
 }
 function load(){

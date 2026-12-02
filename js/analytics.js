@@ -6,6 +6,8 @@
   function classifyCta(href, el) {
     var tag = el && el.dataset && el.dataset.cta ? slug(el.dataset.cta) : "";
     if (tag) return tag;
+    var on = el && el.getAttribute ? String(el.getAttribute("onclick") || "") : "";
+    if (on.indexOf("openQuote(") !== -1) return "quote-open";
     var h = String(href || "").toLowerCase();
     if (h.indexOf("tel:") === 0) return "call";
     if (h.indexOf("sms:") === 0) return "text";
@@ -79,7 +81,7 @@
       "click",
       function (e) {
         try {
-          var el = e.target && e.target.closest ? e.target.closest("a, [data-cta]") : null;
+          var el = e.target && e.target.closest ? e.target.closest('a, [data-cta], [onclick*="openQuote("]') : null;
           if (!el) return;
           var c = classifyCta(el.getAttribute("href") || "", el);
           if (c) send({ t: "cta", c: c });

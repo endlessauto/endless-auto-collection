@@ -102,3 +102,80 @@ test("avgTimeSec is per leave, not per visit", () => {
   ];
   assert.equal(summarize(rows, NOW, 7).avgTimeSec, 20);
 });
+
+const D = 86400000;
+
+test("previous window", () => {
+  const rows = [row({ sid: "a", ts: NOW - 15 * D }), row({ sid: "b", ts: NOW - 8 * D }), row({ sid: "c" })];
+  const s = summarize(rows, NOW, 7);
+  assert.equal(s.visits, 1);
+  assert.equal(s.previous.visits, 1);
+  assert.equal(summarize([row({})], NOW, 7).previous, null);
+  assert.equal(summarize(rows, NOW, 90).previous, null);
+  assert.equal(summarize(rows.slice(1), NOW, 7, NOW - 15 * D).previous.visits, 1);
+  assert.equal(summarize(rows.slice(1), NOW, 7, NOW - 9 * D).previous, null);
+});
+
+test("segments, timing, landings, quote opens", () => {
+  const s = summarize([row({ path: "/agenda", ts: NOW - 5000 }), row({ path: "/ppf", ts: NOW - 4000 })], NOW, 7);
+  assert.equal(s.segments.event.visits, 1);
+  assert.equal(s.segments.shop.visits, 0);
+  const one = summarize([row({}), row({ type: "cta", cta: "quote-open", ts: NOW - 3600000 })], NOW, 7);
+  assert.equal(one.hours[11], 1);
+  assert.equal(one.weekdays[3], 1);
+  assert.deepEqual(one.quoteOpens, [{ path: "/", clicks: 1 }]);
+  assert.deepEqual(summarize([row({})], NOW, 7).landings[0], { path: "/", src: "google.com", visits: 1, bounceRate: 1 });
+});
+
+test("patterns: empty data only waits", () => {
+  const s = summarize([], NOW, 7);
+  assert.ok(s.patterns.length > 0);
+  assert.ok(s.patterns.every((p) => p.level === "wait"));
+  assert.doesNotMatch(JSON.stringify(s.patterns), /NaN|Infinity|undefined/);
+});
+
+const homeVisits = (n, toPpf) =>
+  Array.from({ length: n }, (_, i) => [
+    row({ sid: "s" + i, ts: NOW - 9000 }),
+    ...(i < toPpf ? [row({ sid: "s" + i, ts: NOW - 8000, path: "/ppf" })] : []),
+  ]).flat();
+
+test("patterns: home to service", () => {
+  const warn = summarize(homeVisits(40, 4), NOW, 7).patterns.find((p) => p.title.includes("service page") && p.level === "warn");
+  assert.match(warn.detail, /4 of 40/);
+  const wait = summarize(homeVisits(10, 1), NOW, 7).patterns.find((p) => p.title === "Not enough data: home to service page");
+  assert.equal(wait.level, "wait");
+});
+
+const service = (n, ts, prefix) => Array.from({ length: n }, (_, i) => row({ sid: prefix + i, path: "/ppf", ts }));
+const quoteRule = (s) => s.patterns.find((p) => /quote/i.test(p.title));
+
+test("quote rule only counts visits since quote tracking began", () => {
+  const start = NOW - D;
+  const old = service(200, NOW - 3 * D, "o");
+  const young = quoteRule(summarize([...old, ...service(10, NOW - 3000, "n")], NOW, 7, NOW - 30 * D, start));
+  assert.equal(young.level, "wait");
+  assert.match(young.detail, /10 service-page visits since quote tracking began on 2026-11-24/);
+  const opens = service(4, NOW - 2000, "n").map((r) => ({ ...r, type: "cta", cta: "quote-open" }));
+  const ready = quoteRule(summarize([...old, ...service(40, NOW - 3000, "n"), ...opens], NOW, 7, NOW - 30 * D, start));
+  assert.equal(ready.level, "good");
+  assert.match(ready.detail, /4 of 40/);
+});
+
+test("KPI changes need 50 visits in both periods; bounce changes are in points", () => {
+  const many = (n, ts, prefix, bounced) =>
+    Array.from({ length: n }, (_, i) => [
+      row({ sid: prefix + i, ts }),
+      ...(i < bounced ? [] : [row({ sid: prefix + i, ts: ts + 1, path: "/ppf" })]),
+    ]).flat();
+  const s = summarize([...many(50, NOW - 8 * D, "a", 20), ...many(60, NOW - 3000, "b", 30)], NOW, 7, NOW - 30 * D);
+  assert.equal(s.deltas.visits, "+20%");
+  assert.equal(s.deltas.bounceRate, "+10 pts");
+  assert.equal(s.deltas.avgTimeSec, null);
+  assert.equal(summarize([...many(4, NOW - 8 * D, "a", 0), ...many(1, NOW - 3000, "b", 0)], NOW, 7, NOW - 30 * D).deltas, null);
+});
+
+test("pages with no time data do not warn about quick exits", () => {
+  const s = summarize(Array.from({ length: 40 }, (_, i) => row({ sid: "s" + i })), NOW, 7);
+  assert.ok(!s.patterns.some((p) => p.title.startsWith("Visitors leave")));
+});
