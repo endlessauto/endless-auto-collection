@@ -197,3 +197,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Clean the spray gun before you put it away (5-slide) (`docs/marketing/carousels/2026-12-01/5-slide-clean-the-gun-before-you-stop.html`)
 - [ ] Carousel (Instagram): Inspect the headlight before anyone sands it (9-slide) (`docs/marketing/carousels/2026-12-01/9-slide-inspect-the-lens-before-sanding.html`)
 - [ ] Carousel (Instagram): Polisher setup, small pad for the edges (10-slide) (`docs/marketing/carousels/2026-12-01/10-slide-small-pad-for-the-edges.html`)
+- [ ] Carousel (Instagram): The listing is a claim, the VIN is the record (1-slide) (`docs/marketing/carousels/2026-12-02/1-slide-the-vin-is-the-record.html`)
+- [ ] Carousel (Instagram): M2 and M4, same diff bushing kit as our F80 M3 (4-slide) (`docs/marketing/carousels/2026-12-02/4-slide-same-kit-m2-m3-m4.html`)
+- [ ] Carousel (Instagram): Murciélago LP640, we checked the badge before the title (9-slide) (`docs/marketing/carousels/2026-12-02/9-slide-check-the-badge-first.html`)
+- [ ] Carousel (Instagram): F80 M3 diff bushings, the puller we built (10-slide) (`docs/marketing/carousels/2026-12-02/10-slide-we-built-the-puller.html`)
