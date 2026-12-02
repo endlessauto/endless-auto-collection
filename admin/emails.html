@@ -50,29 +50,32 @@ td.em{overflow-wrap:anywhere}
 <div class="wrap">
   <div class="eyebrow">ENDLESS AUTO COLLECTION · TEAM ONLY</div>
   <h1>Email list</h1>
-  <p class="sub">Everyone who RSVPed on the event pages. <a href="/admin">Back to dashboard</a></p>
+  <p class="sub">RSVPs from the event pages and raffle entries. <a href="/admin">Back to dashboard</a></p>
   <div class="bar">
-    <div class="seg" id="evSeg" role="group" aria-label="Filter by event">
-      <button type="button" data-ev="all" class="on">All events</button>
+    <div class="seg" id="evSeg" role="group" aria-label="Filter by source">
+      <button type="button" data-ev="all" class="on">All</button>
       <button type="button" data-ev="Friday">Friday</button>
       <button type="button" data-ev="Sunday">Sunday</button>
+      <button type="button" data-ev="Raffle">Raffle</button>
     </div>
     <select id="anSel" aria-label="Filter by answer">
       <option value="all">All answers</option>
       <option value="Going">Going</option>
       <option value="Maybe">Maybe</option>
       <option value="Can't">Can't</option>
+      <option value="Entered">Entered raffle</option>
     </select>
     <span class="sp"></span>
     <button type="button" class="btn" id="copyBtn">Copy emails</button>
     <a class="btn gold" href="/admin/rsvps.csv">Download CSV</a>
   </div>
+  <p class="count">Raffle entrants were told we use their email only to run the giveaway. "Copy emails" leaves them out unless you filter to Raffle. The CSV includes them, marked in the Source column.</p>
   <p class="count" id="count">Loading…</p>
   <table id="tbl" hidden>
-    <thead><tr><th>First name</th><th>Email</th><th>Event</th><th>Answer</th><th>Date</th></tr></thead>
+    <thead><tr><th>Name</th><th>Email</th><th>Source</th><th>Answer</th><th>Date</th></tr></thead>
     <tbody id="body"></tbody>
   </table>
-  <p class="empty" id="empty" hidden>No RSVPs match.</p>
+  <p class="empty" id="empty" hidden>No one matches.</p>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -88,19 +91,19 @@ function render(){
     tr.appendChild(td('nm',r.name));
     var e=td('em');if(r.email){var a=document.createElement('a');a.href='mailto:'+r.email;a.textContent=r.email;a.style.color='#e4e4e7';e.appendChild(a)}else{e.textContent='No email yet';e.style.color='#6b6b73'}tr.appendChild(e);
     var v=td('ev');var s=document.createElement('span');s.className='tag';s.textContent=r.event;v.appendChild(s);tr.appendChild(v);
-    var n=td('an');var sp=document.createElement('span');sp.className='ans '+(r.answer==='Going'?'g':r.answer==='Maybe'?'m':'c');sp.textContent=r.answer;n.appendChild(sp);tr.appendChild(n);
+    var n=td('an');var sp=document.createElement('span');sp.className='ans '+(r.answer==='Going'||r.answer==='Entered'?'g':r.answer==='Maybe'?'m':'c');sp.textContent=r.answer;n.appendChild(sp);tr.appendChild(n);
     tr.appendChild(td('dt',r.date));
     body.appendChild(tr);
   });
   var withEmail=list.filter(function(r){return r.email}).length;
-  count.textContent=list.length+' RSVP'+(list.length===1?'':'s')+' · '+withEmail+' with an email';
+  count.textContent=list.length+(list.length===1?' entry':' entries')+' · '+withEmail+' with an email';
   tbl.hidden=!list.length;empty.hidden=!!list.length;
 }
 function say(t){toast.textContent=t;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on')},1800)}
 document.getElementById('evSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ev=b.dataset.ev;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});render()});
 document.getElementById('anSel').addEventListener('change',function(){an=this.value;render()});
 document.getElementById('copyBtn').addEventListener('click',function(){
-  var seen={},out=[];shown().forEach(function(r){var k=r.email.toLowerCase();if(r.email&&!seen[k]){seen[k]=1;out.push(r.email)}});
+  var seen={},out=[];shown().filter(function(r){return ev==='Raffle'||r.event!=='Raffle'}).forEach(function(r){var k=r.email.toLowerCase();if(r.email&&!seen[k]){seen[k]=1;out.push(r.email)}});
   if(!out.length){say('No emails to copy');return}
   var t=out.join(', ');
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){say('Copied '+out.length+' email'+(out.length===1?'':'s'))}).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');say('Copied '+out.length+' email'+(out.length===1?'':'s'))}catch(e){say('Copy failed')}a.remove()});

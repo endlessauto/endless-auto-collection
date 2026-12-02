@@ -94,6 +94,10 @@ export class RaffleState extends DurableObject {
     )`);
   }
 
+  exportEntries() {
+    return this.sql.exec("SELECT name, email, created_at FROM entries WHERE removed_at IS NULL ORDER BY id ASC").toArray();
+  }
+
   total() {
     return this.sql.exec("SELECT ig_at, yt_at, google_at, bloggo_at, bonus FROM entries WHERE removed_at IS NULL").toArray().reduce((n, e) => n + weight(e), 0);
   }

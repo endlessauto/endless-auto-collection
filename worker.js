@@ -64,13 +64,16 @@ const csvCell = (v) => {
 };
 const RSVP_EVENTS = [["Friday", "friendsgiving-2026"], ["Sunday", "friendsgiving-sun-2026"]];
 const ANSWER = { going: "Going", maybe: "Maybe", cant: "Can't" };
+const day = (t) => new Date(t).toISOString().slice(0, 10);
 
 async function rsvpRows(env) {
   const out = [];
   for (const [event, id] of RSVP_EVENTS) {
     const rows = await env.POTLUCK_STATE.get(env.POTLUCK_STATE.idFromName(id)).exportRsvps();
-    for (const r of rows) out.push({ event, name: r.name, email: r.email || "", answer: ANSWER[r.status] || r.status, date: new Date(r.created_at).toISOString().slice(0, 10) });
+    for (const r of rows) out.push({ event, name: r.name, email: r.email || "", answer: ANSWER[r.status] || r.status, date: day(r.created_at) });
   }
+  const entries = await env.RAFFLE_STATE.get(env.RAFFLE_STATE.idFromName("main")).exportEntries();
+  for (const r of entries) out.push({ event: "Raffle", name: r.name, email: r.email, answer: "Entered", date: day(r.created_at) });
   return out;
 }
 
@@ -79,7 +82,7 @@ async function rsvpJson(env) {
 }
 
 async function rsvpCsv(env) {
-  const lines = [["First name", "Email", "Event", "Answer", "RSVP date"].map(csvCell).join(",")];
+  const lines = [["Name", "Email", "Source", "Answer", "Date"].map(csvCell).join(",")];
   for (const r of await rsvpRows(env)) lines.push([r.name, r.email, r.event, r.answer, r.date].map(csvCell).join(","));
   return new Response(lines.join("\r\n") + "\r\n", {
     headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="eac-email-list.csv"', ...NO_STORE },
