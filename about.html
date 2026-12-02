@@ -36,7 +36,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
 .avatar{width:76px;height:76px;border-radius:9999px;background:linear-gradient(145deg,#2a2a2a 0%,#1a1a1a 100%);border:1px solid rgba(212,175,55,.3);color:#f0c869;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem}
 .founder-card{background:radial-gradient(circle at 15% 20%,rgba(212,175,55,.12),transparent 55%),#0d0d0d;border:1px solid rgba(212,175,55,.45);box-shadow:0 20px 50px -20px rgba(212,175,55,.35)}
 .founder-avatar{width:112px;height:112px;border-radius:9999px;background:linear-gradient(145deg,#f5dfa0 0%,#d4af37 45%,#9c7a22 100%);color:#140f00;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.75rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px -6px rgba(212,175,55,.6)}
-.tm-roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-bottom:1rem}
+.tm-roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-bottom:1rem}
 .tm-tile{background:#0d0d0d;border:1px solid #2a2a2a;border-radius:1rem;padding:.7rem;text-align:center;color:#a1a1aa;cursor:pointer;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
 .tm-tile:hover{border-color:#6b5a22;transform:translateY(-2px)}
 .tm-tile:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
@@ -137,7 +137,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   <p class="text-[#f0c869] text-xs tracking-[3px] font-semibold mb-3">OWNER / TEAM</p>
   <h2 class="h2 heading-font mb-3">Meet the crew.</h2>
   <p class="text-white/60 max-w-2xl mb-10">Three of us grew up in Fremont. Pick an Endless character to learn more.</p>
-  <div class="tm-roster" role="tablist" aria-label="Team members"><button type="button" role="tab" id="tm-tab-will" aria-controls="tm-will" aria-selected="true" tabindex="0" class="tm-tile"><div class="tm-thumb">W</div><b>WILL</b><small>FOUNDER</small></button><button type="button" role="tab" id="tm-tab-yoobin" aria-controls="tm-yoobin" aria-selected="false" tabindex="-1" class="tm-tile"><div class="tm-thumb">Y</div><b>YOOBIN</b><small>CREATIVE</small></button><button type="button" role="tab" id="tm-tab-kevin" aria-controls="tm-kevin" aria-selected="false" tabindex="-1" class="tm-tile"><div class="tm-thumb">K</div><b>KEVIN</b><small>MANAGER</small></button><button type="button" role="tab" id="tm-tab-vinh" aria-controls="tm-vinh" aria-selected="false" tabindex="-1" class="tm-tile"><div class="tm-thumb">V</div><b>VINH</b><small>INSTALLER</small></button></div>
+  <div class="tm-roster" role="tablist" aria-label="Team members"><button type="button" role="tab" id="tm-tab-will" aria-controls="tm-will" aria-selected="true" tabindex="0" class="tm-tile"><div class="tm-thumb">W</div><b>WILL</b><small>FOUNDER</small></button><button type="button" role="tab" id="tm-tab-yoobin" aria-controls="tm-yoobin" aria-selected="false" tabindex="-1" class="tm-tile"><div class="tm-thumb">Y</div><b>YOOBIN</b><small>CREATIVE</small></button><button type="button" role="tab" id="tm-tab-kevin" aria-controls="tm-kevin" aria-selected="false" tabindex="-1" class="tm-tile"><div class="tm-thumb">K</div><b>KEVIN</b><small>MANAGER</small></button><!-- hidden: <button type="button" role="tab" id="tm-tab-vinh" aria-controls="tm-vinh" aria-selected="false" tabindex="-1" class="tm-tile"><div class="tm-thumb">V</div><b>VINH</b><small>INSTALLER</small></button> --></div>
   <div class="tm-stage tm-play" id="tm-stage">
     <div class="tm-lines"></div><div class="tm-flash"></div>
     <div class="tm-panel" role="tabpanel" id="tm-will" aria-labelledby="tm-tab-will">
@@ -179,7 +179,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
         <button type="button" onclick="openQuote()" class="btn tm-cta">Book a service →</button>
       </div>
     </div>
-    <div class="tm-panel" role="tabpanel" id="tm-vinh" aria-labelledby="tm-tab-vinh" hidden>
+    <!-- hidden: <div class="tm-panel" role="tabpanel" id="tm-vinh" aria-labelledby="tm-tab-vinh" hidden>
       <div class="tm-photo" aria-hidden="true">V</div>
       <div class="tm-num" aria-hidden="true">04</div>
       <div style="position:relative">
@@ -191,7 +191,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
         
         <button type="button" onclick="openQuote()" class="btn tm-cta">Ask about PPF or tint →</button>
       </div>
-    </div>
+    </div> -->
   </div>
 </section>
 <section class="px-6 md:px-16 py-16 max-w-6xl mx-auto border-t border-white/10">
