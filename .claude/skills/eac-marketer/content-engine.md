@@ -41,6 +41,18 @@ Drafts text from footage notes, a transcript, or raw interview answers (pasted o
 - Match content <> audience <> lead magnet: the CTA asset must relate to what the video covered. Name the asset and mark it `exists`, `TBD`, or `needs building`. Never imply a ManyChat flow, email list, or landing page is live unless the user confirms.
 - Sprint mode ("first 3 videos"): for each of 3 outliers from 3 formats, output the hook breakdown (text, visual, spoken), the beat-by-beat structure, the held bricks vs. the changed brick, and a script in our words and real facts. Recording and editing happen off-system.
 
+## Shorts script engine
+
+Input: a topic and optionally a pillar. Check `docs/marketing/youtube-catalog.md` first; if the topic already posted, pick a fresh angle and say so. Headless run: write unknowns as `TBD`, never ask. Output to `docs/marketing/shorts/<date>-<slug>.md`, one block per topic:
+
+1. **Hook:** three labeled lines (`Text:`, `Visual:`, `Spoken:`), written in that order and aligned per the hook rules above.
+2. **Script:** 20 to 40 seconds, timestamped beats (`0:00–0:03`, …), spoken lines in plain, calm shop voice. Facts only from `site-brief.md` or the user's input; anything else `[WILL'S EXPERIENCE HERE]` or `TBD`.
+3. **Caption:** sentence case, no hype, no exclamation points, ends on a next step that fits what the Short taught (CTA asset marked per the lead-magnet rule above).
+4. **Lead keyword:** one search phrase a likely customer would use.
+5. **Pillar:** exactly one of Build Stories, Process & Craft, Shop & Team, Education.
+
+Run the writing-style self-check and grade before saving.
+
 ## Grade every piece
 
 Score with the rubric before showing anything.

@@ -1,0 +1,78 @@
+{
+  "jobs": [
+    {
+      "id": "prepare-youtube",
+      "label": "Prepare YouTube",
+      "model": "opus",
+      "tools": "Read,Glob,Grep,Edit,Write,WebSearch,WebFetch,Bash",
+      "allowed_tools": "Read,Glob,Grep,WebSearch,WebFetch,Edit(docs/marketing/publish/**),Edit(docs/marketing/content-calendar.md),Bash(python3 scripts/refresh_youtube_catalog.py)",
+      "fields": [
+        {
+          "name": "about",
+          "label": "What the video is about",
+          "type": "textarea",
+          "placeholder": "Everything that could shape the title and description: the car or cars, the owner, what happens, what the viewer learns or feels, the job and parts, who it's for, anything people ask about it, and any keywords or phrases you think people search.",
+          "required": true
+        },
+        {
+          "name": "shoot_date",
+          "label": "Shoot date (YYYY-MM-DD)",
+          "required": true
+        },
+        {
+          "name": "venue",
+          "label": "Venue or location (optional)",
+          "required": false
+        },
+        {
+          "name": "chapters",
+          "label": "Chapters (optional)",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "name": "links",
+          "label": "Links (optional)",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "prompt": "Use the eac-marketer publish flow to prepare a YouTube publish package. Read .claude/skills/eac-marketer/publish.md first and follow it.\n\nGoal: reach. The channel's best video has about 600 views, so weigh search demand and a clear promise over cleverness, and follow the packaging check against the channel audit.\n\nWhat the video is about (the user's own notes, the source of truth for cars, people, places, stakes and keywords; do not invent anything beyond them):\n{about}\n\nInputs:\n- Shoot date: {shoot_date}\n- Venue: {venue}\n- Chapters: {chapters}\n- Links: {links}\n\nWrite the finished package to docs/marketing/publish/<date>-<slug>.md, where <date> is the shoot date and <slug> is a short lowercase hyphenated name for the video. This is a headless run and no one can answer questions. Mark anything you do not know as TBD instead of asking, and treat blank inputs as unknown.\n\nEnd your final message with a single line `OUTPUT: <repo-relative path of the markdown file you wrote>`."
+    },
+    {
+      "id": "shorts-scriptor",
+      "label": "Short form scriptor",
+      "model": "sonnet",
+      "tools": "Read,Glob,Grep,Edit,Write",
+      "allowed_tools": "Read,Glob,Grep,Edit(docs/marketing/shorts/**)",
+      "fields": [
+        {
+          "name": "topic",
+          "label": "Topic",
+          "required": true
+        },
+        {
+          "name": "pillar",
+          "label": "Pillar (Build Stories, Process & Craft, Shop & Team, Education)",
+          "required": true
+        }
+      ],
+      "prompt": "Use the eac-marketer content engine to write a Short script. Read .claude/skills/eac-marketer/content-engine.md and follow its \"Shorts script engine\" section.\n\nInputs:\n- Topic: {topic}\n- Pillar: {pillar}\n\nWrite the result to docs/marketing/shorts/<date>-<slug>.md, where <date> is today's date (YYYY-MM-DD) and <slug> is a short lowercase hyphenated name for the topic. This is a headless run and no one can answer questions. Mark anything you do not know as TBD instead of asking.\n\nEnd your final message with a single line `OUTPUT: <repo-relative path of the markdown file you wrote>`."
+    },
+    {
+      "id": "studio-audit",
+      "label": "Studio audit",
+      "model": "opus",
+      "tools": "Read,Glob,Edit,Write",
+      "allowed_tools": "Read,Glob,Edit(docs/marketing/audits/**)",
+      "fields": [
+        {
+          "name": "dir",
+          "label": "Screenshot folder (under panel/inbox/)",
+          "required": true
+        }
+      ],
+      "prompt": "Use the eac-marketer performance flow in batch mode. Read .claude/skills/eac-marketer/performance.md first and follow its batch mode section and its Report format section. The audit file must open with plain-language \"Do this next\" actions and keep all technical detail under a final \"Details for later\" heading.\n\nRead every image and CSV file in this folder: {dir}\n\nThe folder path ends in <date>/<HHMMSS>-<tag>. Take <date> and <HHMMSS> from it. Write exactly two files:\n1. docs/marketing/audits/<date>-<HHMMSS>-audit.md with the audit findings. Include a heading \"Suggested inbox additions\" for any lines you would add to docs/marketing/idea-inbox.md, written as plain text. Do not edit idea-inbox.md.\n2. docs/marketing/audits/<date>-<HHMMSS>-proposals.json, a JSON list of objects with the keys id, file, summary, evidence, new_text. Each id must be unique and match ^[a-z0-9-]{{3,60}}$. Each file must be a path inside .claude/skills/eac-marketer/ or docs/marketing/, but never docs/marketing/idea-inbox.md. new_text is the full new contents of that file. Do not add a status key.\n\nYou may only edit files under docs/marketing/audits/. Do not edit any file outside docs/marketing/audits/, including skill files and docs/marketing/idea-inbox.md. Propose every change to another file only through the proposals file. This is a headless run and no one can answer questions. Mark any metric you cannot read or that is missing as TBD instead of asking.\n\nEnd your final message with a single line `OUTPUT: <repo-relative path of the -audit.md file you wrote>`."
+    }
+  ]
+}

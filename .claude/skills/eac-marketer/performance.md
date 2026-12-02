@@ -16,6 +16,20 @@ The user supplies analytics for a posted piece: numbers, a described screenshot,
 
 When the user asks how a group of videos did, or supplies 10 or more, follow playbook section 7 instead of the single-piece steps: rank the cohort, find 5×+ outliers on on-target results, run the 11-point checklist on each outlier and on the bottom performers, then state one hypothesis and one change to test across the next batch. For a 10×+ on-target outlier, propose 3–5 triple-down variants (same format, hook structure, visual style; new seed or substance) and add them to `docs/marketing/idea-inbox.md`. Don't draw conclusions from a batch under 10, and don't analyze a video in its first 3 days.
 
+## Report format
+
+Write the written report for the channel owner, who reads it to decide what to do, not as an analyst. Plain words, short sentences, video titles by name. In the top sections, avoid skill jargon (no section numbers, "Game #5", "bricks", "cohort", "seed", "pipe", "checklist"); say what happened instead. Use this order:
+
+1. **Do this next**: at most 3 actions, one sentence each, each with a one-line "because" that cites a real number from the data.
+2. **What's working**: up to 3 bullets with the video title and the number.
+3. **What's not**: up to 3 bullets, same style. Say what to stop or change.
+4. **One test to run**: one change, and how we'll know it worked.
+5. **Numbers I couldn't see**: the missing metrics and where to find them in Studio.
+6. **Suggested inbox additions** (when applicable).
+7. **Details for later**: everything technical goes here, at the bottom: ranking tables, the checklist results, caveats, outlier math.
+
+Sections 1 to 5 together stay under about 300 words.
+
 ## Rules
 
 - YouTube view counts are in `docs/marketing/youtube-catalog.md`. Run `python3 scripts/refresh_youtube_catalog.py` first if the user asks about a recent upload. Views only; retention, CTR and saves still come from the user.
