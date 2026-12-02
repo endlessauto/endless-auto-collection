@@ -19,6 +19,7 @@ export class AnalyticsState extends DurableObject {
     this.sql.exec("CREATE INDEX IF NOT EXISTS idx_events_ts ON events(ts)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS idx_events_sid ON events(sid)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER)");
+    this.sql.exec("INSERT OR IGNORE INTO meta (k, v) VALUES ('quote_since', ?)", Date.now());
   }
 
   async fetch(request) {
@@ -68,6 +69,7 @@ export class AnalyticsState extends DurableObject {
       .exec("SELECT ts, sid, type, path, src, dev, cta, val, scroll FROM events WHERE ts >= ? ORDER BY ts DESC LIMIT ?", now - (days === 90 ? days : days * 2) * DAY_MS, ROW_LIMIT)
       .toArray();
     const since = this.sql.exec("SELECT MIN(ts) AS t FROM events").one().t ?? now;
-    return new Response(JSON.stringify(summarize(rows, now, days, since)), { headers: HEADERS });
+    const quoteSince = this.sql.exec("SELECT v FROM meta WHERE k = 'quote_since'").one().v;
+    return new Response(JSON.stringify(summarize(rows, now, days, since, quoteSince)), { headers: HEADERS });
   }
 }

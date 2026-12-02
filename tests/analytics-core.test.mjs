@@ -146,3 +146,36 @@ test("patterns: home to service", () => {
   const wait = summarize(homeVisits(10, 1), NOW, 7).patterns.find((p) => p.title === "Not enough data: home to service page");
   assert.equal(wait.level, "wait");
 });
+
+const service = (n, ts, prefix) => Array.from({ length: n }, (_, i) => row({ sid: prefix + i, path: "/ppf", ts }));
+const quoteRule = (s) => s.patterns.find((p) => /quote/i.test(p.title));
+
+test("quote rule only counts visits since quote tracking began", () => {
+  const start = NOW - D;
+  const old = service(200, NOW - 3 * D, "o");
+  const young = quoteRule(summarize([...old, ...service(10, NOW - 3000, "n")], NOW, 7, NOW - 30 * D, start));
+  assert.equal(young.level, "wait");
+  assert.match(young.detail, /10 service-page visits since quote tracking began on 2026-11-24/);
+  const opens = service(4, NOW - 2000, "n").map((r) => ({ ...r, type: "cta", cta: "quote-open" }));
+  const ready = quoteRule(summarize([...old, ...service(40, NOW - 3000, "n"), ...opens], NOW, 7, NOW - 30 * D, start));
+  assert.equal(ready.level, "good");
+  assert.match(ready.detail, /4 of 40/);
+});
+
+test("KPI changes need 50 visits in both periods; bounce changes are in points", () => {
+  const many = (n, ts, prefix, bounced) =>
+    Array.from({ length: n }, (_, i) => [
+      row({ sid: prefix + i, ts }),
+      ...(i < bounced ? [] : [row({ sid: prefix + i, ts: ts + 1, path: "/ppf" })]),
+    ]).flat();
+  const s = summarize([...many(50, NOW - 8 * D, "a", 20), ...many(60, NOW - 3000, "b", 30)], NOW, 7, NOW - 30 * D);
+  assert.equal(s.deltas.visits, "+20%");
+  assert.equal(s.deltas.bounceRate, "+10 pts");
+  assert.equal(s.deltas.avgTimeSec, null);
+  assert.equal(summarize([...many(4, NOW - 8 * D, "a", 0), ...many(1, NOW - 3000, "b", 0)], NOW, 7, NOW - 30 * D).deltas, null);
+});
+
+test("pages with no time data do not warn about quick exits", () => {
+  const s = summarize(Array.from({ length: 40 }, (_, i) => row({ sid: "s" + i })), NOW, 7);
+  assert.ok(!s.patterns.some((p) => p.title.startsWith("Visitors leave")));
+});

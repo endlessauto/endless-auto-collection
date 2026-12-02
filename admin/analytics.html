@@ -169,12 +169,7 @@ function patterns(list){
     li.appendChild(body);el.appendChild(li);
   });
 }
-function change(id,now,before,days){
-  var el=$(id);
-  if(!before){el.textContent='';return}
-  var c=Math.round((num(now)/before-1)*100);
-  el.textContent=(c>0?'+':'')+c+'% vs. previous '+days+' days';
-}
+function change(id,text,days){$(id).textContent=text?text+' vs. previous '+days+' days':''}
 function funnel(f){
   var steps=[['Visited home',num(f.home)],['Viewed a service page',num(f.service)],['Clicked a CTA',num(f.cta)]],el=$('fun');
   el.textContent='';
@@ -191,9 +186,9 @@ function funnel(f){
 function render(d){
   var pages=Array.isArray(d.topPages)?d.topPages:[],ctas=d.topCtas||[],src=d.sources||[],dev=d.devices||[];
   $('kV').textContent=int(d.visits);$('kP').textContent=int(d.pageviews);$('kB').textContent=pct(d.bounceRate);$('kT').textContent=dur(d.avgTimeSec);
-  var prev=d.previous||{};
-  change('kVd',d.visits,prev.visits,d.days);change('kPd',d.pageviews,prev.pageviews,d.days);
-  change('kBd',d.bounceRate,prev.bounceRate,d.days);change('kTd',d.avgTimeSec,prev.avgTimeSec,d.days);
+  var delta=d.deltas||{};
+  change('kVd',delta.visits,d.days);change('kPd',delta.pageviews,d.days);
+  change('kBd',delta.bounceRate,d.days);change('kTd',delta.avgTimeSec,d.days);
   patterns(d.patterns||[]);
   var none=!num(d.visits)&&!num(d.pageviews);
   $('empty').hidden=!none;$('data').hidden=none;

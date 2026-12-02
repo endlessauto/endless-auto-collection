@@ -98,7 +98,7 @@ function totals(rows) {
   };
 }
 
-function breakdown(visits) {
+function breakdown(visits, quoteSince = 0) {
   const seg = { event: { visits: 0, bounces: 0 }, shop: { visits: 0, bounces: 0 } };
   const landings = new Map();
   const sources = new Map();
@@ -115,7 +115,7 @@ function breakdown(visits) {
     hours[Number(hourFmt.format(v.first.ts))]++;
     weekdays[WEEKDAYS.indexOf(weekdayFmt.format(v.first.ts))]++;
     add(group(sources, v.first.src, { src: v.first.src }), v);
-    if (SERVICES.some((s) => v.paths.has(s))) {
+    if (v.first.ts >= quoteSince && SERVICES.some((s) => v.paths.has(s))) {
       serviceVisits++;
       if (v.hasQuote) serviceQuoteVisits++;
     }
@@ -151,10 +151,10 @@ export function findPatterns(s) {
 
   const sv = s.serviceVisits;
   const opened = s.serviceQuoteVisits;
-  const uncounted = s.quoteOpens.length ? "" : ". Quote opens were not counted before this update.";
-  if (sv < 30) wait("quote opens", `${sv} service-page visits`, 30 + uncounted);
+  const from = s.quoteSince ? ` since quote tracking began on ${dayKey(s.quoteSince)}` : "";
+  if (sv < 30) wait("quote opens", `${sv} service-page visits${from}`, 30);
   else {
-    const detail = `${opened} of ${sv} service-page visits (${pct(opened / sv)})${uncounted}`;
+    const detail = `${opened} of ${sv} service-page visits (${pct(opened / sv)})${from}`;
     if (opened / sv < 0.03) add("warn", "Few service-page visitors open a quote", detail, "Does each service page show a price, proof and a quote button early?");
     else if (opened / sv >= 0.1) add("good", "Service-page visitors are opening quotes", detail, "See which page leads in quote opens by page.");
   }
@@ -162,12 +162,13 @@ export function findPatterns(s) {
   const busy = s.topPages.filter((p) => p.views >= 30);
   if (!busy.length) wait("page exits", `${s.topPages[0]?.views || 0} views on the busiest page`, 30);
   for (const p of busy)
-    if (p.exitRate >= 0.75 && p.avgTimeSec < 20)
+    if (p.exitRate >= 0.75 && p.avgTimeSec > 0 && p.avgTimeSec < 20)
       add("warn", `Visitors leave ${p.path} quickly`, `${p.exits} of ${p.views} views end there (${pct(p.exitRate)}), ${Math.round(p.avgTimeSec)}s average`, "Does the first screen match what brought them, and offer a next step?");
 
   const before = s.previous?.visits || 0;
   if (s.days !== 90) {
-    if (s.visits < 50 || before < 50) wait("change in visits", `${s.visits} now and ${before} before`, "50 in both");
+    if (!s.previous) add("wait", "Not enough data: change in visits", "Tracking has not covered a full previous period yet.");
+    else if (s.visits < 50 || before < 50) wait("change in visits", `${s.visits} now and ${before} before`, "50 in both");
     else {
       const change = s.visits / before - 1;
       const detail = `${s.visits} visits, ${before} the ${s.days} days before`;
@@ -191,7 +192,19 @@ export function findPatterns(s) {
   return out.sort((a, b) => order[a.level] - order[b.level]);
 }
 
-export function summarize(rows, now, days, since) {
+function changes(now, before) {
+  if (!before || now.visits < 50 || before.visits < 50) return null;
+  const signed = (n, unit) => (n > 0 ? "+" : "") + n + unit;
+  const rel = (k) => (before[k] ? signed(Math.round((now[k] / before[k] - 1) * 100), "%") : null);
+  return {
+    visits: rel("visits"),
+    pageviews: rel("pageviews"),
+    bounceRate: signed(Math.round((now.bounceRate - before.bounceRate) * 100), " pts"),
+    avgTimeSec: rel("avgTimeSec"),
+  };
+}
+
+export function summarize(rows, now, days, since, quoteSince) {
   const cutoff = now - days * DAY_MS;
   const inWin = rows.filter((r) => r.ts >= cutoff && r.ts <= now).sort((a, b) => a.ts - b.ts);
 
@@ -294,8 +307,10 @@ export function summarize(rows, now, days, since) {
     daily,
     previous,
     quoteOpens: ranked(quotes, "path", "clicks"),
-    ...breakdown(visits.values()),
+    ...breakdown(visits.values(), quoteSince),
+    quoteSince: quoteSince > cutoff ? quoteSince : null,
   };
+  summary.deltas = changes(totals(inWin), previous);
   summary.patterns = findPatterns(summary);
   return summary;
 }
