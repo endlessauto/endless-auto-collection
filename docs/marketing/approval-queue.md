@@ -201,3 +201,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): M2 and M4, same diff bushing kit as our F80 M3 (4-slide) (`docs/marketing/carousels/2026-12-02/4-slide-same-kit-m2-m3-m4.html`)
 - [ ] Carousel (Instagram): Murciélago LP640, we checked the badge before the title (9-slide) (`docs/marketing/carousels/2026-12-02/9-slide-check-the-badge-first.html`)
 - [ ] Carousel (Instagram): F80 M3 diff bushings, the puller we built (10-slide) (`docs/marketing/carousels/2026-12-02/10-slide-we-built-the-puller.html`)
+- [ ] Carousel (Instagram): The tint slider is a preview, not a meter (1-slide) (`docs/marketing/carousels/2026-12-03/1-slide-the-tint-slider-is-a-preview.html`)
+- [ ] Carousel (Instagram): Coating-only, on corrected paint (5-slide) (`docs/marketing/carousels/2026-12-03/5-slide-coating-only-on-corrected-paint.html`)
+- [ ] Carousel (Instagram): When we say not yet (9-slide) (`docs/marketing/carousels/2026-12-03/9-slide-when-we-say-not-yet.html`)
+- [ ] Carousel (Instagram): Bring your own parts, we still weigh in (10-slide) (`docs/marketing/carousels/2026-12-03/10-slide-bring-your-own-parts.html`)
