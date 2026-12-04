@@ -205,3 +205,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Coating-only, on corrected paint (5-slide) (`docs/marketing/carousels/2026-12-03/5-slide-coating-only-on-corrected-paint.html`)
 - [ ] Carousel (Instagram): When we say not yet (9-slide) (`docs/marketing/carousels/2026-12-03/9-slide-when-we-say-not-yet.html`)
 - [ ] Carousel (Instagram): Bring your own parts, we still weigh in (10-slide) (`docs/marketing/carousels/2026-12-03/10-slide-bring-your-own-parts.html`)
+- [ ] Carousel (Instagram): Paint by day, code by night (1-slide) (`docs/marketing/carousels/2026-12-04/1-slide-paint-by-day-code-by-night.html`)
+- [ ] Carousel (Instagram): What we don't staff, we say (4-slide) (`docs/marketing/carousels/2026-12-04/4-slide-what-we-dont-staff-we-say.html`)
+- [ ] Carousel (Instagram): One drop-off, four film jobs (9-slide) (`docs/marketing/carousels/2026-12-04/9-slide-one-drop-off-four-film-jobs.html`)
+- [ ] Carousel (Instagram): Nothing posts without your yes (10-slide) (`docs/marketing/carousels/2026-12-04/10-slide-nothing-posts-without-your-yes.html`)
