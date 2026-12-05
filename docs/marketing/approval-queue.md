@@ -209,3 +209,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): What we don't staff, we say (4-slide) (`docs/marketing/carousels/2026-12-04/4-slide-what-we-dont-staff-we-say.html`)
 - [ ] Carousel (Instagram): One drop-off, four film jobs (9-slide) (`docs/marketing/carousels/2026-12-04/9-slide-one-drop-off-four-film-jobs.html`)
 - [ ] Carousel (Instagram): Nothing posts without your yes (10-slide) (`docs/marketing/carousels/2026-12-04/10-slide-nothing-posts-without-your-yes.html`)
+- [ ] Carousel (Instagram): A before and after is two photos (1-slide) (`docs/marketing/carousels/2026-12-05/1-slide-before-and-after-is-two-photos.html`)
+- [ ] Carousel (Instagram): Inspect it before the long drive (5-slide) (`docs/marketing/carousels/2026-12-05/5-slide-inspect-it-before-the-trip.html`)
+- [ ] Carousel (Instagram): Book the side of the car that needs it (8-slide) (`docs/marketing/carousels/2026-12-05/8-slide-book-the-side-that-needs-it.html`)
+- [ ] Carousel (Instagram): Your car doesn't look old, it looks tired (10-slide) (`docs/marketing/carousels/2026-12-05/10-slide-tired-is-a-reset.html`)
