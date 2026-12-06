@@ -213,3 +213,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Inspect it before the long drive (5-slide) (`docs/marketing/carousels/2026-12-05/5-slide-inspect-it-before-the-trip.html`)
 - [ ] Carousel (Instagram): Book the side of the car that needs it (8-slide) (`docs/marketing/carousels/2026-12-05/8-slide-book-the-side-that-needs-it.html`)
 - [ ] Carousel (Instagram): Your car doesn't look old, it looks tired (10-slide) (`docs/marketing/carousels/2026-12-05/10-slide-tired-is-a-reset.html`)
+- [ ] Carousel (Instagram): Tint haze past day three isn't curing (1-slide) (`docs/marketing/carousels/2026-12-06/1-slide-haze-past-day-three.html`)
+- [ ] Carousel (Instagram): Restore the lens before the film goes on (5-slide) (`docs/marketing/carousels/2026-12-06/5-slide-restore-the-lens-before-film.html`)
+- [ ] Carousel (Instagram): Aftercare includes knowing when to come back (9-slide) (`docs/marketing/carousels/2026-12-06/9-slide-know-when-to-come-back.html`)
+- [ ] Carousel (Instagram): PPF and resale, the value is the paint under the film (10-slide) (`docs/marketing/carousels/2026-12-06/10-slide-resale-lives-under-the-film.html`)
