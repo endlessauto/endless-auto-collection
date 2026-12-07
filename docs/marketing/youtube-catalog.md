@@ -1,18 +1,19 @@
 # YouTube catalog — @EndlessAutoworks
 
 Channel: https://www.youtube.com/@EndlessAutoworks
-Latest upload: 2026-12-05. Refreshed by `scripts/refresh_youtube_catalog.py` (public view counts from the channel RSS feed; older rows are kept when they leave the feed).
+Latest upload: 2026-12-06. Refreshed by `scripts/refresh_youtube_catalog.py` (public view counts from the channel RSS feed; older rows are kept when they leave the feed).
 
 ## Long-form
 
 | Posted | Title | Views | ID |
 |--------|-------|-------|----|
-| 2026-12-05 | Indecent Porsche 911 Widebody \| Car Accident at SEMA | 71 | Xvd5uglE3V4 |
-| 2026-12-04 | We Expected Nothing From This AMG GT R Photoshoot \| Rent this car from StillPoint Auto | 50 | Pk_TPK40Gzc |
-| 2026-12-03 | Meeting Liberty Walk's Kato at SEMA 2026 \| Last Day before Indecent Collaboration | 563 | kARoigvxGJk |
+| 2026-12-06 | Eleanor Mustang + 550 Spyder at Our Friendsgiving \| Bay Area Friendsgiving | 5 | oSZz4RO1YTU |
+| 2026-12-05 | Indecent Porsche 911 Widebody \| Car Accident at SEMA | 101 | Xvd5uglE3V4 |
+| 2026-12-04 | We Expected Nothing From This AMG GT R Photoshoot \| Rent this car from StillPoint Auto | 60 | Pk_TPK40Gzc |
+| 2026-12-03 | Meeting Liberty Walk's Kato at SEMA 2026 \| Last Day before Indecent Collaboration | 613 | kARoigvxGJk |
 | 2026-11-15 | SEMA 2026 Karaoke Night With Car Creators in Vegas \| AFTERHOURS | 48 | e2xFRuH4sIo |
 | 2026-11-13 | SEMA 2026 as a Small Shop Owner \| Sung Kang, Larry Chen | 314 | KIMwoQiMGds |
-| 2026-11-13 | No air compressor needed? Electric HYCHIKA HVLP spray gun reality for DIYers | 217 | m8wz-4O1Tr0 |
+| 2026-11-13 | No air compressor needed? Electric HYCHIKA HVLP spray gun reality for DIYers | 220 | m8wz-4O1Tr0 |
 | 2026-11-05 | SEMA 2026 Day 1 \| Walking the Show as a Shop Owner | 251 | Q4GqZvMDKfo |
 | 2026-11-04 | SEMA 2026 Vlog Ep  1: We Left Our Shop to Go to Vegas | 180 | Kfp6WicldCQ |
 | 2026-10-29 | Restore headlights: a customer learns to do it himself | 136 | MsvmrwEbVoo |
@@ -36,14 +37,15 @@ Latest upload: 2026-12-05. Refreshed by `scripts/refresh_youtube_catalog.py` (pu
 
 | Posted | Title | Views | ID |
 |--------|-------|-------|----|
-| 2026-12-05 | BMW M3 Refresh in Fremont 🔥 Paint Correction, Tint & More \| One Stop Shop #fremont #autoshop | 1182 | rq39k3EabHo |
-| 2026-12-05 | 2018 Mercedes-AMG GT R Door Won’t Open From Inside? Door Panel Removal & Fix #fremontca | 1652 | Hk7piGrbUq0 |
-| 2026-12-04 | POV: You need a track car but you’ve been playing too much GTA 😭🎮 #carrental #trackday | 1391 | 52yz-YqvKyo |
-| 2026-12-03 | Bay Area Garage Goals 🏁 Classic Cars & Thanksgiving with Endless Auto Collection #bayarea | 1153 | nZL0nNuUD4c |
-| 2026-12-02 | Our First Endless Giving 🎉 Thank You + Raffle Winners! #fremont #ca | 963 | rIBxl6SUp7g |
-| 2026-11-18 | Let’s restore your headlights, give it back that shine and clarity!  #headlightrestoration | 610 | D5eJ-fTyPiQ |
-| 2026-11-15 | I Love Wrapping Cars… Until I Have to Remove It 💀 #vinylwrapping | 1697 | jmWifM1ANAs |
-| 2026-11-13 | Making This Red AMG GT R Shine 🧼🔥 \| Satisfying Detail #fremontca #mercedesbenzclkgtr | 1340 | em1WmvfsSmU |
+| 2026-12-06 | Huge Bumper Dent Repaired & Repainted \| Fremont, CA #endlessautocollection #autobody #painting | 522 | W_2wUtwg-I4 |
+| 2026-12-05 | BMW M3 Refresh in Fremont 🔥 Paint Correction, Tint & More \| One Stop Shop #fremont #autoshop | 1183 | rq39k3EabHo |
+| 2026-12-05 | 2018 Mercedes-AMG GT R Door Won’t Open From Inside? Door Panel Removal & Fix #fremontca | 1720 | Hk7piGrbUq0 |
+| 2026-12-04 | POV: You need a track car but you’ve been playing too much GTA 😭🎮 #carrental #trackday | 1401 | 52yz-YqvKyo |
+| 2026-12-03 | Bay Area Garage Goals 🏁 Classic Cars & Thanksgiving with Endless Auto Collection #bayarea | 1155 | nZL0nNuUD4c |
+| 2026-12-02 | Our First Endless Giving 🎉 Thank You + Raffle Winners! #fremont #ca | 964 | rIBxl6SUp7g |
+| 2026-11-18 | Let’s restore your headlights, give it back that shine and clarity!  #headlightrestoration | 613 | D5eJ-fTyPiQ |
+| 2026-11-15 | I Love Wrapping Cars… Until I Have to Remove It 💀 #vinylwrapping | 1699 | jmWifM1ANAs |
+| 2026-11-13 | Making This Red AMG GT R Shine 🧼🔥 \| Satisfying Detail #fremontca #mercedesbenzclkgtr | 1341 | em1WmvfsSmU |
 | 2026-11-10 | Hitched a Ride in a Lamborghini Huracán STO! #sema #indecentvehicles | 1791 | apK_Ur-_EZs |
 | 2026-10-29 | When you hear the Church bells ringing #endlessautocollection #fremontca | 1001 | VMcR13_XgZs |
 | 2026-10-26 | You’re Selling Our Dream Car? \| WHAT DRIVES YOU? Pt. 2 | 175 | -0uLc6W8AnE |
