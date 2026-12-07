@@ -217,3 +217,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Restore the lens before the film goes on (5-slide) (`docs/marketing/carousels/2026-12-06/5-slide-restore-the-lens-before-film.html`)
 - [ ] Carousel (Instagram): Aftercare includes knowing when to come back (9-slide) (`docs/marketing/carousels/2026-12-06/9-slide-know-when-to-come-back.html`)
 - [ ] Carousel (Instagram): PPF and resale, the value is the paint under the film (10-slide) (`docs/marketing/carousels/2026-12-06/10-slide-resale-lives-under-the-film.html`)
+- [ ] Carousel (Instagram): Tint won't damage your defroster lines (1-slide) (`docs/marketing/carousels/2026-12-07/1-slide-tint-wont-hurt-the-defroster.html`)
+- [ ] Carousel (Instagram): Front-end PPF or full body, where commuters start (5-slide) (`docs/marketing/carousels/2026-12-07/5-slide-commuters-start-with-the-front.html`)
+- [ ] Carousel (Instagram): Two years or ten, pick protection by how long you'll keep the car (9-slide) (`docs/marketing/carousels/2026-12-07/9-slide-two-years-or-ten.html`)
+- [ ] Carousel (Instagram): Four ways to tint the same car (10-slide) (`docs/marketing/carousels/2026-12-07/10-slide-four-ways-to-tint.html`)
