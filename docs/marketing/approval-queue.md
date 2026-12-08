@@ -221,3 +221,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Front-end PPF or full body, where commuters start (5-slide) (`docs/marketing/carousels/2026-12-07/5-slide-commuters-start-with-the-front.html`)
 - [ ] Carousel (Instagram): Two years or ten, pick protection by how long you'll keep the car (9-slide) (`docs/marketing/carousels/2026-12-07/9-slide-two-years-or-ten.html`)
 - [ ] Carousel (Instagram): Four ways to tint the same car (10-slide) (`docs/marketing/carousels/2026-12-07/10-slide-four-ways-to-tint.html`)
+- [ ] Carousel (Instagram): Polishing can't put clear coat back (1-slide) (`docs/marketing/carousels/2026-12-08/1-slide-polish-cant-add-clear-coat.html`)
+- [ ] Carousel (Instagram): One step means less paint off, not half a job (5-slide) (`docs/marketing/carousels/2026-12-08/5-slide-one-step-means-less-paint-off.html`)
+- [ ] Carousel (Instagram): The whole M3 got one step, a few spots got more (9-slide) (`docs/marketing/carousels/2026-12-08/9-slide-a-few-spots-got-more.html`)
+- [ ] Carousel (Instagram): Paint correction doesn't make paint harder (9-slide) (`docs/marketing/carousels/2026-12-08/9-slide-correction-doesnt-harden-paint.html`)
