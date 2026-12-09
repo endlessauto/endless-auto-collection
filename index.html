@@ -136,10 +136,20 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   .e-card{transition:opacity .4s;transform:none !important}
   .e-card.in{transform:none !important}
 }
+.qs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:20px;max-width:640px}
+.qs{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:58px;padding:9px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,10,.55);backdrop-filter:blur(8px)}
+.qs:hover{border-color:#d4af37}
+.qs strong{display:block;font-size:14px;color:#fff;line-height:1.25}
+.qs em{display:block;font-style:normal;font-size:12px;color:#f0c869}
+.qs i{font-style:normal;color:rgba(255,255,255,.45);font-size:20px}
+@media(min-width:768px){.qs-grid{grid-template-columns:repeat(3,1fr);margin-top:28px}}
+@media(max-width:767px){#bg-music-toggle{bottom:86px!important}header h1{font-size:2.25rem;line-height:1.08}}
+@media(max-width:767px) and (max-height:750px){header>div>div>p{display:none}header h1{font-size:1.9rem}header{align-items:flex-start!important;padding-top:84px!important}.qs-grid{margin-top:16px;gap:6px}.qs{min-height:50px;padding:6px 10px}}
+#mobile-menu{max-height:calc(100dvh - 65px);overflow-y:auto}
 </style>
 <link rel="stylesheet" href="/css/tailwind.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://www.endlessautocollection.com/#business", "name": "Endless Auto Collection", "alternateName": "Endless AutoWorks", "slogan": "Driven by Detail", "url": "https://www.endlessautocollection.com", "telephone": "+15107097097", "email": "endlessautocollection@gmail.com", "image": "https://www.endlessautocollection.com/Endless_Tshirt_Back_1.webp", "logo": "https://www.endlessautocollection.com/Endless_Tshirt_Back_1.webp", "description": "Paint protection film, ceramic coating, window tint, vinyl wraps, car detailing, and mechanical services in Fremont, California. By appointment only.", "address": {"@type": "PostalAddress", "streetAddress": "41907 Albrae St", "addressLocality": "Fremont", "addressRegion": "CA", "postalCode": "94538", "addressCountry": "US"}, "areaServed": ["Fremont", "Newark", "Union City", "Milpitas", "Hayward", "East Bay", "Silicon Valley"], "sameAs": ["https://www.instagram.com/endlessautoworks/", "https://www.youtube.com/@EndlessAutoworks"], "knowsAbout": ["Paint protection film", "Ceramic coating", "Window tint", "Vinyl wraps", "Car detailing", "Headlight restoration"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Paint protection film", "description": "Self-healing paint protection film in full-body and front-end packages"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ceramic coating", "description": "Paint correction followed by multi-year ceramic coating"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Window tint", "description": "Heat and UV rejecting window tint in California-legal shades"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom wraps", "description": "Vinyl color-change wraps using Global Naka Film and Ultra Fit film"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Car detailing", "description": "Full interior and exterior detail, or individual services including headlight restoration"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mechanical services", "description": "Maintenance servicing, inspection, and diagnostic"}}]}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you price a job?", "acceptedAnswer": {"@type": "Answer", "text": "Every service page lists starting prices: detailing from $80, ceramic window tint from $180, ceramic coating from $900, PPF from $2,200. Shop labor is $150 an hour. We confirm the final price after we inspect the car."}}, {"@type": "Question", "name": "Do you do mechanical work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — maintenance servicing, inspection, and diagnostic. See the mechanical services page for what's covered."}}, {"@type": "Question", "name": "Do you tune or modify?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a public lead offer. Ask at consult."}}, {"@type": "Question", "name": "What films do you use?", "acceptedAnswer": {"@type": "Answer", "text": "Premium only. Wraps use Global Naka Film and Ultra Fit. PPF packages use self-healing film with a lifetime film manufacturer warranty."}}, {"@type": "Question", "name": "Do you document the install?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Professional BTS photo and video of the process is part of how we work — Driven by Detail, not just a slogan."}}, {"@type": "Question", "name": "What services do you offer in Fremont?", "acceptedAnswer": {"@type": "Answer", "text": "Paint protection film, ceramic coating, window tint, custom wraps, car detailing, and mechanical services. See each service page for what is covered."}}, {"@type": "Question", "name": "Where is Endless Auto Collection and do I need an appointment?", "acceptedAnswer": {"@type": "Answer", "text": "We are at 41907 Albrae St, Fremont, CA 94538, by appointment only. Call (510) 709-7097 or request a consultation."}}, {"@type": "Question", "name": "What areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "Fremont, plus Newark, Union City, Milpitas, Hayward, the East Bay, and Silicon Valley."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you price a job?", "acceptedAnswer": {"@type": "Answer", "text": "Every service page lists starting prices: detailing from $80, ceramic window tint from $180, ceramic coating from $900, PPF from $2,200. Shop labor is $150 an hour. We confirm the final price after we inspect the car."}}, {"@type": "Question", "name": "Do you do mechanical work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — maintenance servicing, inspection, and diagnostic. See the mechanical services page for what's covered."}}, {"@type": "Question", "name": "Do you tune or modify?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a public lead offer. Ask at consult."}}, {"@type": "Question", "name": "What films do you use?", "acceptedAnswer": {"@type": "Answer", "text": "Premium only. Wraps use Global Naka Film and Ultra Fit. PPF packages use self-healing film with a 10-year film manufacturer warranty."}}, {"@type": "Question", "name": "Do you document the install?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Professional BTS photo and video of the process is part of how we work — Driven by Detail, not just a slogan."}}, {"@type": "Question", "name": "What services do you offer in Fremont?", "acceptedAnswer": {"@type": "Answer", "text": "Paint protection film, ceramic coating, window tint, custom wraps, car detailing, and mechanical services. See each service page for what is covered."}}, {"@type": "Question", "name": "Where is Endless Auto Collection and do I need an appointment?", "acceptedAnswer": {"@type": "Answer", "text": "We are at 41907 Albrae St, Fremont, CA 94538, by appointment only. Call (510) 709-7097 or request a consultation."}}, {"@type": "Question", "name": "What areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "Fremont, plus Newark, Union City, Milpitas, Hayward, the East Bay, and Silicon Valley."}}]}</script>
 </head>
 <body class="overflow-x-hidden">
 <nav id="navbar" class="fixed top-0 inset-x-0 z-50 border-b border-white/10">
@@ -174,7 +184,15 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
     </div>
   </div>
   <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-white/10 bg-[#050505]">
-      <a href="#services" onclick="toggleMenu()" class="block py-3 border-b border-white/5 text-zinc-300">SERVICES</a>
+      <div class="border-b border-white/5" style="padding-bottom:.5rem">
+      <span class="block py-3 text-zinc-300">SERVICES</span>
+      <a href="/ppf" class="block py-2 text-zinc-400" style="padding-left:1rem">PPF</a>
+      <a href="/ceramic" class="block py-2 text-zinc-400" style="padding-left:1rem">Ceramic coating</a>
+      <a href="/tint" class="block py-2 text-zinc-400" style="padding-left:1rem">Window tint</a>
+      <a href="/wraps" class="block py-2 text-zinc-400" style="padding-left:1rem">Custom wraps</a>
+      <a href="/detailing" class="block py-2 text-zinc-400" style="padding-left:1rem">Detailing</a>
+      <a href="/mechanical" class="block py-2 text-zinc-400" style="padding-left:1rem">Mechanical</a>
+      </div>
       <a href="#process" onclick="toggleMenu()" class="block py-3 border-b border-white/5 text-zinc-300">PROCESS</a>
       <a href="#faq" onclick="toggleMenu()" class="block py-3 border-b border-white/5 text-zinc-300">FAQ</a>
       <a href="/about" onclick="toggleMenu()" class="block py-3 border-b border-white/5 text-zinc-300">ABOUT</a>
@@ -192,10 +210,17 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
     <div class="max-w-3xl">
       <p class="text-xs tracking-[2px] text-white/70 mb-5">FREMONT, CA · 41907 ALBRAE ST · DRIVEN BY DETAIL</p>
       <h1 class="heading-font text-5xl md:text-7xl text-white">PPF, ceramic coating, tint, and wraps in Fremont.</h1>
-      <p class="mt-6 text-lg text-white/70 max-w-xl">Endless solutions to your endless needs. Dealer-level procedures. One drop-off for PPF, ceramic, tint, and wraps. We photograph and video the process so you see the work. Jobs are scoped as a package after consult.</p>
-      <div class="mt-10 flex gap-3 flex-wrap">
+      <p class="mt-4 text-lg text-white/70 max-w-xl">We grew up in Fremont. One shop for your whole car, every step documented.</p>
+      <nav class="qs-grid" aria-label="Services">
+        <a class="qs" href="/ppf"><span><strong>PPF</strong><em>From $2,200</em></span><i aria-hidden="true">›</i></a>
+        <a class="qs" href="/ceramic"><span><strong>Ceramic coating</strong><em>From $900</em></span><i aria-hidden="true">›</i></a>
+        <a class="qs" href="/tint"><span><strong>Window tint</strong><em>From $180</em></span><i aria-hidden="true">›</i></a>
+        <a class="qs" href="/wraps"><span><strong>Custom wraps</strong><em>Ask for a quote</em></span><i aria-hidden="true">›</i></a>
+        <a class="qs" href="/detailing"><span><strong>Detailing</strong><em>From $80</em></span><i aria-hidden="true">›</i></a>
+        <a class="qs" href="/mechanical"><span><strong>Mechanical</strong><em>$150/hr labor</em></span><i aria-hidden="true">›</i></a>
+      </nav>
+      <div class="mt-6 flex gap-3 flex-wrap">
         <button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Request a consultation</button>
-        <a href="#services" class="px-8 py-3 rounded-2xl border border-white/20">View services</a>
       </div>
     </div>
   </div>
@@ -362,7 +387,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
     <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How do you price a job?</h3><p class="text-white/70">Every service page lists starting prices: detailing from $80, ceramic window tint from $180, ceramic coating from $900, PPF from $2,200. Shop labor is $150 an hour. We confirm the final price after we inspect the car.</p></article>
     <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Do you do mechanical work?</h3><p class="text-white/70">Yes — maintenance servicing, inspection, and diagnostic. See the <a class="underline" href="/mechanical">mechanical services page</a> for what's covered.</p></article>
     <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Do you tune or modify?</h3><p class="text-white/70">Not as a public lead offer. Ask at consult.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What films do you use?</h3><p class="text-white/70">Premium only. Wraps use Global Naka Film and Ultra Fit. PPF packages use self-healing film with a lifetime film manufacturer warranty.</p></article>
+    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What films do you use?</h3><p class="text-white/70">Premium only. Wraps use Global Naka Film and Ultra Fit. PPF packages use self-healing film with a 10-year film manufacturer warranty.</p></article>
     <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Do you document the install?</h3><p class="text-white/70">Yes. Professional BTS photo and video of the process is part of how we work — Driven by Detail, not just a slogan.</p></article>
     <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What services do you offer in Fremont?</h3><p class="text-white/70">Paint protection film, ceramic coating, window tint, custom wraps, car detailing, and mechanical services. See each service page for what is covered.</p></article>
     <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Where is Endless Auto Collection and do I need an appointment?</h3><p class="text-white/70">We are at 41907 Albrae St, Fremont, CA 94538, by appointment only. Call <a class="underline" href="tel:+15107097097">(510) 709-7097</a> or request a consultation.</p></article>
