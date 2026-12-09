@@ -225,3 +225,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): One step means less paint off, not half a job (5-slide) (`docs/marketing/carousels/2026-12-08/5-slide-one-step-means-less-paint-off.html`)
 - [ ] Carousel (Instagram): The whole M3 got one step, a few spots got more (9-slide) (`docs/marketing/carousels/2026-12-08/9-slide-a-few-spots-got-more.html`)
 - [ ] Carousel (Instagram): Paint correction doesn't make paint harder (9-slide) (`docs/marketing/carousels/2026-12-08/9-slide-correction-doesnt-harden-paint.html`)
+- [ ] Carousel (Instagram): The fix was behind the door panel, 2018 AMG GT R (1-slide) (`docs/marketing/carousels/2026-12-09/1-slide-the-fix-was-behind-the-panel.html`)
+- [ ] Carousel (Instagram): Bumper dent, shape first then paint (5-slide) (`docs/marketing/carousels/2026-12-09/5-slide-shape-first-then-paint.html`)
+- [ ] Carousel (Instagram): An oil change isn't the whole service, 370Z rear diff (8-slide) (`docs/marketing/carousels/2026-12-09/8-slide-the-diff-has-its-own-fluid.html`)
+- [ ] Carousel (Instagram): Five cars, five problems (9-slide) (`docs/marketing/carousels/2026-12-09/9-slide-five-cars-five-problems.html`)
