@@ -80,7 +80,7 @@ section[id]{scroll-margin-top:8.5rem}
       <a href="/events">EVENTS</a>
     </div>
     <div class="flex items-center gap-2">
-      <button onclick="openQuote()" class="btn px-5 py-2 rounded-full text-sm">Consult</button>
+      <button onclick="openQuote()" class="btn px-5 py-2 rounded-full text-sm">Get a quote</button>
       <button onclick="toggleMenu()" id="menu-btn" class="md:hidden text-white p-2 -mr-2" aria-label="Menu" aria-expanded="false">
         <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -113,6 +113,16 @@ section[id]{scroll-margin-top:8.5rem}
     <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/sQsioLTcRh4" title="2024 Mustang GT Lowering Springs Install | Pt.1 Shop Vlog" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div></div>
 </header>
+<aside class="px-6 md:px-16 pb-10 max-w-4xl mx-auto">
+  <div class="card rounded-3xl p-6">
+    <h2 class="text-xl font-semibold text-white">Rather have us do it?</h2>
+    <p class="text-white/70 mt-2">We do this work at our Fremont shop. Labor is $150 an hour, and we quote it before we start.</p>
+    <div class="flex gap-3 flex-wrap mt-4">
+      <button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button>
+      <a href="sms:+15107097097" class="px-8 py-3 rounded-2xl border border-white/20">Text us</a>
+    </div>
+  </div>
+</aside>
 <nav class="toc" aria-label="Guide contents"><div class="max-w-4xl mx-auto px-6 md:px-16"><div class="toc-list"><a href="#why" class="toc-link"><span>1</span>Why lower it?</a><a href="#parts" class="toc-link"><span>2</span>Parts we purchased</a><a href="#tools" class="toc-link"><span>3</span>Tools</a><a href="#steps" class="toc-link"><span>4</span>Steps</a><a href="#tips" class="toc-link"><span>5</span>Tips</a><a href="#torque" class="toc-link"><span>6</span>Torque specifications</a><a href="#faq" class="toc-link"><span>7</span>FAQ</a></div></div></nav>
 
 <section id="why" class="px-6 md:px-16 py-16 max-w-4xl mx-auto border-t border-white/10">
@@ -266,7 +276,7 @@ section[id]{scroll-margin-top:8.5rem}
 </section>
 
 <section class="px-6 md:px-16 py-16 max-w-4xl mx-auto border-t border-white/10">
-  <p class="text-white/50 text-sm">This guide records how we did the job on one car. You are working under a vehicle and with compressed springs, so support it properly, use a spring compressor correctly, and confirm torque values against Ford service data. Would you rather have us do it? <a href="#" onclick="openQuote();return false" class="underline text-white/80">Request a consultation</a> or see our <a href="/mechanical" class="underline text-white/80">mechanical services</a>.</p>
+  <p class="text-white/50 text-sm">This guide records how we did the job on one car. You are working under a vehicle and with compressed springs, so support it properly, use a spring compressor correctly, and confirm torque values against Ford service data. Would you rather have us do it? <a href="#" onclick="openQuote();return false" class="underline text-white/80">Get a quote</a> or see our <a href="/mechanical" class="underline text-white/80">mechanical services</a>.</p>
 </section>
 <section class="px-6 md:px-16 py-16 max-w-4xl mx-auto border-t border-white/10">
   <h2 class="h2 heading-font mb-3">Resources</h2>
@@ -303,7 +313,7 @@ section[id]{scroll-margin-top:8.5rem}
 </div>
 <div id="quote" class="hidden fixed inset-0 bg-black/90 z-[100] p-4" style="align-items:center;justify-content:center">
   <div class="bg-[#0a0a0a] border border-white/10 rounded-3xl w-full max-w-4xl overflow-hidden">
-    <div class="flex justify-between px-6 py-4 border-b border-white/10"><h3 class="text-xl font-semibold">Request a consultation</h3><button onclick="closeQuote()" class="text-3xl">&times;</button></div>
+    <div class="flex justify-between px-6 py-4 border-b border-white/10"><h3 class="text-xl font-semibold">Get a quote</h3><button onclick="closeQuote()" class="text-3xl">&times;</button></div>
     <iframe src="https://app.shopmonkey.cloud/public/quote-request/a4ae6990-41f1-4247-ae13-fd586c6981a6" width="100%" height="640" style="border:0"></iframe>
   </div>
 </div>
@@ -323,5 +333,6 @@ tocLinks.forEach(l=>tocObs.observe(document.querySelector(l.getAttribute('href')
 </script>
 <script src="/js/bg-music.js"></script>
 <script async src="https://www.instagram.com/embed.js"></script>
+<script src="/js/cta.js" defer></script>
 <script src="/js/analytics.js" defer></script>
 </body></html>

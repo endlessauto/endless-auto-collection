@@ -67,7 +67,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
     <a href="/events">EVENTS</a>
     </div>
     <div class="flex items-center gap-2">
-      <button onclick="openQuote()" class="btn px-5 py-2 rounded-full text-sm">Consult</button>
+      <button onclick="openQuote()" class="btn px-5 py-2 rounded-full text-sm">Get a quote</button>
       <button onclick="toggleMenu()" id="menu-btn" class="md:hidden text-white p-2 -mr-2" aria-label="Menu" aria-expanded="false">
         <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -131,7 +131,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
       <tr><td>Full car <span class="pr-tag pop">BEST VALUE</span><small>Every window, windshield included</small></td><td class="p">$600</td></tr>
     </table>
     <p class="pr-fine">Final price confirmed after we inspect the car. Prices updated November 2026.</p>
-    <div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Request a tint quote</button></div>
+    <div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button></div>
   </div>
   <div class="pr-math">
     <p class="pr-eye">LIFETIME WARRANTY</p>
@@ -141,6 +141,13 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   </div>
 </div>
 </div></section>
+<section id="reviews" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
+  <h2 class="h2 heading-font mb-8">What a tint customer said</h2>
+  <div style="max-width:640px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+    <figure style="margin:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;background:#0a0a0a;display:flex;flex-direction:column;gap:14px"><div role="img" aria-label="5 out of 5 stars" style="color:#f0c869;letter-spacing:3px">★★★★★</div><blockquote style="margin:0;color:#e5e5e5;line-height:1.6">“… They gave me a great price and fast service and did a beautiful window tinting job on my Lexus RX 350. Both the installation and film was very high quality.”</blockquote><figcaption style="margin-top:auto;font-size:14px;color:#a3a3a3"><span style="color:#fff">Nick N.</span> · Window tint, Lexus RX 350</figcaption></figure>
+  </div>
+  <p style="margin-top:20px;font-size:14px"><a href="https://www.google.com/maps/search/?api=1&query=Endless+Auto+Collection+41907+Albrae+St+Fremont+CA" target="_blank" rel="noopener" data-cta="reviews" style="color:#f0c869;text-decoration:underline">Read our reviews on Google</a></p>
+</section>
 <section id="shades" class="px-6 md:px-16 py-16 border-y border-white/10">
   <div class="max-w-6xl mx-auto">
     <h2 class="h2 heading-font mb-3">Look through the shade.</h2>
@@ -186,7 +193,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
 </section>
 <section class="px-6 md:px-16 py-16 bg-[#0a0a0a] text-center">
   <h2 class="h2 heading-font mb-4">Tint the cabin. Keep the heat out.</h2>
-  <button onclick="openQuote()" class="btn px-10 py-3 rounded-2xl">Request a consultation</button>
+  <button onclick="openQuote()" class="btn px-10 py-3 rounded-2xl">Get a quote</button>
 </section>
 <footer class="px-6 py-14 text-sm max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
   <div>
@@ -205,7 +212,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
 </footer>
 <div id="quote" class="hidden fixed inset-0 bg-black/90 z-[100] p-4" style="align-items:center;justify-content:center">
   <div class="bg-[#0a0a0a] border border-white/10 rounded-3xl w-full max-w-4xl overflow-hidden">
-    <div class="flex justify-between px-6 py-4 border-b border-white/10"><h3 class="text-xl font-semibold">Request a consultation</h3><button onclick="closeQuote()" class="text-3xl">&times;</button></div>
+    <div class="flex justify-between px-6 py-4 border-b border-white/10"><h3 class="text-xl font-semibold">Get a quote</h3><button onclick="closeQuote()" class="text-3xl">&times;</button></div>
     <iframe src="https://app.shopmonkey.cloud/public/quote-request/a4ae6990-41f1-4247-ae13-fd586c6981a6" width="100%" height="640" style="border:0"></iframe>
   </div>
 </div>
