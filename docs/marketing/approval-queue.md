@@ -229,3 +229,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Bumper dent, shape first then paint (5-slide) (`docs/marketing/carousels/2026-12-09/5-slide-shape-first-then-paint.html`)
 - [ ] Carousel (Instagram): An oil change isn't the whole service, 370Z rear diff (8-slide) (`docs/marketing/carousels/2026-12-09/8-slide-the-diff-has-its-own-fluid.html`)
 - [ ] Carousel (Instagram): Five cars, five problems (9-slide) (`docs/marketing/carousels/2026-12-09/9-slide-five-cars-five-problems.html`)
+- [ ] Carousel (Instagram): Ask the shop to name the wrap film (`docs/marketing/carousels/2026-12-10/1-slide-ask-them-to-name-the-film.html`)
+- [ ] Carousel (Instagram): Coated cars still get dirty (`docs/marketing/carousels/2026-12-10/5-slide-coated-cars-still-get-dirty.html`)
+- [ ] Carousel (Instagram): Six questions to ask before any shop starts (`docs/marketing/carousels/2026-12-10/10-slide-ask-before-you-book.html`)
+- [ ] Carousel (Instagram): We find the cause before we replace a part (`docs/marketing/carousels/2026-12-10/9-slide-find-the-cause-first.html`)
