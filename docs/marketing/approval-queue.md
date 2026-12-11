@@ -233,3 +233,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Coated cars still get dirty (`docs/marketing/carousels/2026-12-10/5-slide-coated-cars-still-get-dirty.html`)
 - [ ] Carousel (Instagram): Six questions to ask before any shop starts (`docs/marketing/carousels/2026-12-10/10-slide-ask-before-you-book.html`)
 - [ ] Carousel (Instagram): We find the cause before we replace a part (`docs/marketing/carousels/2026-12-10/9-slide-find-the-cause-first.html`)
+- [ ] Carousel (Instagram): Thank you for bringing a dish to a car shop (`docs/marketing/carousels/2026-12-11/1-slide-thanks-for-bringing-a-dish.html`)
+- [ ] Carousel (Instagram): Our shop manager is in training, and we say so (`docs/marketing/carousels/2026-12-11/5-slide-our-manager-is-in-training.html`)
+- [ ] Carousel (Instagram): We publish the parts, the costs and the torque specs (`docs/marketing/carousels/2026-12-11/10-slide-we-publish-the-how-to.html`)
+- [ ] Carousel (Instagram): Ten weeks at the shop, on the record (`docs/marketing/carousels/2026-12-11/9-slide-ten-weeks-on-the-record.html`)
