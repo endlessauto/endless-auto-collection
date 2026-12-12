@@ -237,3 +237,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Our shop manager is in training, and we say so (`docs/marketing/carousels/2026-12-11/5-slide-our-manager-is-in-training.html`)
 - [ ] Carousel (Instagram): We publish the parts, the costs and the torque specs (`docs/marketing/carousels/2026-12-11/10-slide-we-publish-the-how-to.html`)
 - [ ] Carousel (Instagram): Ten weeks at the shop, on the record (`docs/marketing/carousels/2026-12-11/9-slide-ten-weeks-on-the-record.html`)
+- [ ] Carousel (Instagram): A wash gets the paint, a full detail gets the rest, Jeep Rubicon (1-slide) (`docs/marketing/carousels/2026-12-12/1-slide-a-wash-isnt-a-full-detail.html`)
+- [ ] Carousel (Instagram): This Lexus bumper looked beyond repair (5-slide) (`docs/marketing/carousels/2026-12-12/5-slide-beyond-repair-is-a-call.html`)
+- [ ] Carousel (Instagram): Big tires, hidden grime, Jeep Rubicon full detail (10-slide) (`docs/marketing/carousels/2026-12-12/10-slide-big-tires-hidden-grime.html`)
+- [ ] Carousel (Instagram): Peeling bumper paint, old bondo underneath (9-slide) (`docs/marketing/carousels/2026-12-12/9-slide-peeling-paint-old-bondo.html`)
