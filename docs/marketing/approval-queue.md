@@ -241,3 +241,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): This Lexus bumper looked beyond repair (5-slide) (`docs/marketing/carousels/2026-12-12/5-slide-beyond-repair-is-a-call.html`)
 - [ ] Carousel (Instagram): Big tires, hidden grime, Jeep Rubicon full detail (10-slide) (`docs/marketing/carousels/2026-12-12/10-slide-big-tires-hidden-grime.html`)
 - [ ] Carousel (Instagram): Peeling bumper paint, old bondo underneath (9-slide) (`docs/marketing/carousels/2026-12-12/9-slide-peeling-paint-old-bondo.html`)
+- [ ] Carousel (Instagram): Wipe the polishing oils off before the wax (1-slide) (`docs/marketing/carousels/2026-12-13/1-slide-wipe-the-oils-first.html`)
+- [ ] Carousel (Instagram): How long wax lasts, ask for the rated life (4-slide) (`docs/marketing/carousels/2026-12-13/4-slide-ask-for-the-rated-life.html`)
+- [ ] Carousel (Instagram): Rain doesn't wash your car, it spots it (10-slide) (`docs/marketing/carousels/2026-12-13/10-slide-rain-isnt-a-rinse.html`)
+- [ ] Carousel (Instagram): Matte wrap care, a matte finish can't be polished (9-slide) (`docs/marketing/carousels/2026-12-13/9-slide-matte-cant-be-polished.html`)
