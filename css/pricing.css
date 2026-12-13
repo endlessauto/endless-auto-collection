@@ -66,3 +66,9 @@
 .pg-acc[open]>summary::after{content:'\2212'}
 .pg-acc>p{padding:0 22px 20px;margin:0;color:rgba(255,255,255,.68);font-size:15px;line-height:1.6}
 .pg-acc a{text-decoration:underline}
+.pg-more{margin-top:28px;border:1px solid #222;border-radius:24px;background:#111}
+.pg-more>summary{cursor:pointer;list-style:none;padding:20px 28px;font-weight:600;color:#f0c869;display:flex;justify-content:space-between;align-items:center}
+.pg-more>summary::-webkit-details-marker{display:none}
+.pg-more>summary::after{content:'+';font-size:24px;line-height:1}
+.pg-more[open]>summary::after{content:'\2212'}
+.pg-more>.pr-math{border:0;background:none;border-radius:0;margin:0!important;padding:0 28px 28px}

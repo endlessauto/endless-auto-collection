@@ -80,10 +80,48 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   <a href="/events" onclick="toggleMenu()" class="block py-3 border-b border-white/5 text-zinc-300">EVENTS</a>
   </div>
 </nav>
-<main class="max-w-6xl mx-auto px-6 pt-32 pb-14">
+<main class="max-w-6xl mx-auto px-6 pt-32 pb-12">
   <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">FREMONT PPF</p>
   <h1 class="heading-font text-4xl md:text-6xl text-white mb-4">Paint protection film in Fremont.</h1>
-  <p class="text-white/65 max-w-2xl mb-10">Two scopes. Same film standard. Pick the coverage that matches how you drive I-880.</p>
+  <p class="text-white/65 max-w-2xl mb-8">Self-healing film that takes the chips so your paint does not.</p>
+  <div class="pg-stats" aria-label="Paint protection film at a glance" style="margin-top:0;margin-bottom:28px">
+    <div><b>From $2,200</b><span>Front end. Rear $4,500, full-body SUV $7,000</span></div>
+    <div><b>10-year warranty</b><span>Backed by the film maker</span></div>
+    <div><b>Ceramic included</b><span>Coated over the film</span></div>
+  </div>
+  <div class="flex gap-3 flex-wrap"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button><a href="#coverage-card" class="px-8 py-3 rounded-2xl border border-white/20">See the coverage</a></div>
+</main>
+<section id="pricing" class="pr-band pr-alt"><div class="pr-in">
+<p class="pr-eye">PRICING</p>
+<h2 class="pr-h heading-font">PPF packages and what they cost</h2>
+<p class="pr-lede">Each package includes a ceramic coat over the film. Most East Bay commuters start with the front end.</p>
+<div class="pr-grid pr-3">
+  <div class="pr-card"><span class="pr-tag">FULL COVERAGE</span><p class="pr-name">Full body, SUV</p><div class="pr-big">$7,000</div><p class="pr-note">Every painted surface.</p></div>
+  <div class="pr-card"><span class="pr-tag pop">MOST COMMON</span><p class="pr-name">Front-end package</p><div class="pr-big">$2,200</div><p class="pr-note">Bumper, hood, fenders, mirrors, headlights.</p></div>
+  <div class="pr-card"><span class="pr-tag">REAR</span><p class="pr-name">Rear PPF</p><div class="pr-big">$4,500</div><p class="pr-note">Rear painted surfaces.</p></div>
+</div>
+<div class="pr-card hi" style="margin-top:20px"><span class="pr-tag pop">10-YEAR WARRANTY</span><p class="pr-name">Backed by the film manufacturer</p><p class="pr-note">If the film lifts, we fix or replace it, depending on the situation.</p></div>
+<p class="pr-fine">Sedan and coupe full-body pricing by quote. Final price confirmed after we inspect the car. Prices updated November 2026.</p>
+<details class="pg-more"><summary>Compare with repainting</summary>
+<div class="pr-math" style="margin-top:28px">
+  <p class="pr-eye">DO THE MATH</p>
+  <p class="pr-math-t">Film costs less than repainting the paint it protects.</p>
+  <div class="pr-grid pr-2" style="gap:36px">
+    <div>
+      <div class="pr-row"><span>Repaint one panel</span><b>$1,000</b></div>
+      <div class="pr-row"><span>Repaint three chipped front panels, for example</span><b>$3,000</b></div>
+    </div>
+    <div>
+      <div class="pr-row win"><span>Front-end PPF package</span><b>$2,200</b></div>
+      <div class="pr-row win"><span>Factory paint stays under the film</span><b>Kept</b></div>
+    </div>
+  </div>
+  <p class="pr-cap">Film keeps the original paint, which matters when you sell the car.</p>
+</div>
+</details>
+<div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button></div>
+</div></section>
+<main class="max-w-6xl mx-auto px-6 py-14" id="coverage">
   <div id="coverage-card" class="card rounded-3xl p-4 md:p-6 mb-5">
     <div class="flex items-center justify-center gap-2 mb-4">
       <button id="cov-front-btn" onclick="setCoverage('front')" class="px-5 py-2 rounded-full text-sm font-medium border border-[#d4af37] bg-[#d4af37]/15 text-[#f0c869] transition-colors">Front-end</button>
@@ -101,56 +139,26 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
     <p class="text-white/55 text-xs md:text-sm text-center mt-4 max-w-2xl mx-auto">The yellow is only a visual guide to show where film goes. It isn't colored PPF or a vinyl wrap, and your car keeps its original color.</p>
   </div>
   <div class="grid md:grid-cols-2 gap-5">
-    <a href="/ppf-full" class="card rounded-3xl p-8 block"><p class="text-[#f0c869] text-xs tracking-[2px] mb-2">MOST POPULAR</p><h2 class="text-3xl font-semibold mb-3">Full body PPF</h2><p class="text-white/70">Hood, fenders, doors, roof, mirrors, rear — painted surfaces covered.</p></a>
+    <a href="/ppf-full" class="card rounded-3xl p-8 block"><p class="text-[#f0c869] text-xs tracking-[2px] mb-2">MOST POPULAR</p><h2 class="text-3xl font-semibold mb-3">Full body PPF</h2><p class="text-white/70">Every painted surface.</p></a>
     <a href="/ppf-front" class="card rounded-3xl p-8 block"><p class="text-[#f0c869] text-xs tracking-[2px] mb-2">CHIP ZONE</p><h2 class="text-3xl font-semibold mb-3">Front-end PPF</h2><p class="text-white/70">Bumper, hood, fenders, mirrors, headlights. Built for East Bay freeway miles.</p></a>
   </div>
-  <p class="mt-10 text-white/65 max-w-2xl">Every PPF job is photographed and videoed as we work. Driven by Detail — you leave with the film and a record of the process.</p>
-  <div class="mt-8"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button></div>
   <p class="mt-6"><a href="/ceramic" class="text-white/50 underline">Stack ceramic coating over the film →</a></p>
 </main>
-<section id="pricing" class="pr-band pr-alt"><div class="pr-in">
-<p class="pr-eye">PRICING</p>
-<h2 class="pr-h heading-font">PPF packages and what they cost</h2>
-<p class="pr-lede">PPF in Fremont starts at $2,200 for the front end, $4,500 for the rear, and $7,000 for a full-body SUV. Each package includes a ceramic coat over the film. Most East Bay commuters start with the front end.</p>
-<div class="pr-grid pr-3">
-  <div class="pr-card"><span class="pr-tag">FULL COVERAGE</span><p class="pr-name">Full body, SUV</p><div class="pr-big">$7,000</div><p class="pr-note">Painted surfaces around the whole vehicle, with a ceramic coat over the film.</p></div>
-  <div class="pr-card"><span class="pr-tag pop">MOST COMMON</span><p class="pr-name">Front-end package</p><div class="pr-big">$2,200</div><p class="pr-note">Bumper, hood, fenders, mirrors, headlights. The chip zone, with a ceramic coat over the film.</p></div>
-  <div class="pr-card"><span class="pr-tag">REAR</span><p class="pr-name">Rear PPF</p><div class="pr-big">$4,500</div><p class="pr-note">Rear painted surfaces, with a ceramic coat over the film.</p></div>
-</div>
-<div class="pr-card hi" style="margin-top:20px"><span class="pr-tag pop">10-YEAR WARRANTY</span><p class="pr-name">Backed by the film manufacturer</p><p class="pr-note">If the film lifts, we fix or replace it, depending on the situation.</p></div>
-<p class="pr-fine">Prices shown are starting points. Sedan and coupe full-body pricing: request a quote. Final price confirmed after we inspect the car. Prices updated November 2026.</p>
-<div class="pr-math" style="margin-top:28px">
-  <p class="pr-eye">DO THE MATH</p>
-  <p class="pr-math-t">Film costs less than repainting the paint it protects.</p>
-  <div class="pr-grid pr-2" style="gap:36px">
-    <div>
-      <div class="pr-row"><span>Repaint one panel</span><b>$1,000</b></div>
-      <div class="pr-row"><span>Repaint three chipped front panels, for example</span><b>$3,000</b></div>
-    </div>
-    <div>
-      <div class="pr-row win"><span>Front-end PPF package</span><b>$2,200</b></div>
-      <div class="pr-row win"><span>Factory paint stays under the film</span><b>Kept</b></div>
-    </div>
-  </div>
-  <p class="pr-cap">A repainted panel is a respray. Film keeps the original paint, which matters when you sell the car.</p>
-</div>
-<div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button></div>
-</div></section>
 <section class="px-6 md:px-16 py-16 max-w-6xl mx-auto border-t border-white/10">
   <h2 class="heading-font text-3xl md:text-4xl text-white mb-8">PPF FAQ</h2>
-  <div class="grid md:grid-cols-2 gap-5">
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What does the PPF warranty cover?</h3><p class="text-white/70 text-sm">PPF carries a 10-year warranty from the film manufacturer. It covers lifting. If the film lifts, we fix or replace it, depending on the situation.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How much does PPF cost in Fremont?</h3><p class="text-white/70 text-sm">The front-end package starts at $2,200, rear PPF is $4,500, and full-body PPF on an SUV is $7,000. Each includes a ceramic coat over the film. Sedan and coupe full-body pricing is by quote. We confirm the final price after we inspect the car.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Front-end or full body for I-880?</h3><p class="text-white/70 text-sm">Front-end covers the chip zone: bumper, hood, fenders, mirrors, headlights. Full body covers painted surfaces around the car. Commute miles on 880 usually start at front-end; full body is for owners who want the same standard everywhere.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">PPF first, or ceramic first?</h3><p class="text-white/70 text-sm">Film first on the panels you want protected from chips. Ceramic coats the film and the rest of the paint so water beads. Most protection packages stack both after consult.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How long does PPF last?</h3><p class="text-white/70 text-sm">Packages use self-healing film with a 10-year film manufacturer warranty. The warranty covers lifting: if the film lifts, we fix or replace it, depending on the situation. Real wear depends on wash habits and freeway grit. We inspect at handoff and keep the relationship after you leave.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Do you document the install?</h3><p class="text-white/70 text-sm">Yes. Professional BTS photo and video of the process is part of the job — not an add-on brochure.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Can PPF stop rock chips?</h3><p class="text-white/70 text-sm">Yes, for the road debris it is built for. PPF is a thick urethane film that absorbs the impact of gravel and small rocks kicked up at highway speed, so the paint underneath stays intact. It is not bulletproof. A large or sharp impact can still cut or dent the film, and a damaged section gets replaced.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Can I put PPF over existing chips or a repainted panel?</h3><p class="text-white/70 text-sm">Yes, but film does not hide blemishes. It follows the surface underneath, so chips and paint flaws still show. How close to perfect it looks depends on the prep, and more prep time makes a better install.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Does PPF only come in clear?</h3><p class="text-white/70 text-sm">No. Colored PPF is available, so you can change the color and protect the paint with one film.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">When should I remove PPF?</h3><p class="text-white/70 text-sm">Before it reaches the lifespan it is rated for. The longer film bakes onto the paint, the longer removal takes. If your film is rated for three to four years, plan to remove it in that window.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Can I take PPF through a car wash?</h3><p class="text-white/70 text-sm">We recommend against a traditional automatic car wash. The brushes can still scratch the film, even though the film protects the paint underneath.</p></article>
-      <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Does front-end PPF cover headlights?</h3><p class="text-white/65 text-sm">Yes, the front-end package includes headlights. If your lenses are already yellow, <a class="underline text-white/85" href="/how-to-restore-headlights">restore them first</a> so the film goes over a clear lens.</p></article>
+  <div class="pg-faq">
+    <details class="pg-acc"><summary>What does the PPF warranty cover?</summary><p>10 years, from the film manufacturer. If the film lifts, we fix or replace it.</p></details>
+    <details class="pg-acc"><summary>How much does PPF cost in Fremont?</summary><p>Front end from $2,200, rear $4,500, full-body SUV $7,000, each with a ceramic coat over the film. Sedan and coupe full body is by quote. We confirm the final price after we inspect the car.</p></details>
+    <details class="pg-acc"><summary>Front-end or full body for I-880?</summary><p>Front end covers the chip zone: bumper, hood, fenders, mirrors, headlights. Full body covers every painted surface. Freeway commuters usually start with the front end.</p></details>
+    <details class="pg-acc"><summary>PPF first, or ceramic first?</summary><p>Film first, then ceramic over it. The film stops chips and the ceramic makes water bead.</p></details>
+    <details class="pg-acc"><summary>How long does PPF last?</summary><p>Our film is self-healing and carries a 10-year warranty. Real wear depends on wash habits and freeway grit.</p></details>
+    <details class="pg-acc"><summary>Do you document the install?</summary><p>Yes. We photograph and video the install.</p></details>
+    <details class="pg-acc"><summary>Can PPF stop rock chips?</summary><p>Yes, for gravel and small rocks at highway speed. It is not bulletproof: a large or sharp impact can still cut the film, and a damaged section gets replaced.</p></details>
+    <details class="pg-acc"><summary>Can I put PPF over existing chips or a repainted panel?</summary><p>Yes, but film does not hide blemishes. Chips and flaws still show, and more prep time makes a better install.</p></details>
+    <details class="pg-acc"><summary>Does PPF only come in clear?</summary><p>No. Colored PPF is available, so you can change the color and protect the paint with one film.</p></details>
+    <details class="pg-acc"><summary>When should I remove PPF?</summary><p>Before it reaches its rated lifespan. The longer film bakes onto paint, the longer removal takes.</p></details>
+    <details class="pg-acc"><summary>Can I take PPF through a car wash?</summary><p>We recommend against a traditional automatic car wash. The brushes can still scratch the film, even though the film protects the paint underneath.</p></details>
+      <details class="pg-acc"><summary>Does front-end PPF cover headlights?</summary><p>Yes, the front-end package includes headlights. If your lenses are already yellow, <a class="underline text-white/85" href="/how-to-restore-headlights">restore them first</a> so the film goes over a clear lens.</p></details>
 </div>
 </section>
 <section class="px-6 md:px-16 py-16 bg-[#0a0a0a] border-y border-white/10 text-center">
