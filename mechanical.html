@@ -82,58 +82,43 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   <a href="/events" onclick="toggleMenu()" class="block py-3 border-b border-white/5 text-zinc-300">EVENTS</a>
   </div>
 </nav>
-<header class="min-h-[72dvh] flex items-center pt-20 px-6 md:px-16">
+<header class="min-h-[60dvh] flex items-center pt-20 px-6 md:px-16">
   <div class="max-w-6xl mx-auto w-full">
   <div class="max-w-3xl">
     <p class="text-xs tracking-[2px] text-white/60 mb-5">FREMONT · MECHANICAL SERVICES</p>
     <h1 class="heading-font text-5xl md:text-7xl text-white">Mechanical services in Fremont.</h1>
-    <p class="mt-6 text-lg text-white/70 max-w-xl">Maintenance servicing, inspection, and diagnostic — the upkeep side of owning the car, handled at the same shop that protects and finishes it.</p>
+    <p class="mt-6 text-lg text-white/70 max-w-xl">Maintenance, inspection, and diagnostic, handled at the shop that protects and finishes your car.</p>
     <div class="mt-10 flex gap-3 flex-wrap">
       <button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button>
       <a href="#services-list" class="px-8 py-3 rounded-2xl border border-white/20">See what's covered</a>
     </div>
+    <div class="pg-stats" aria-label="Mechanical services at a glance">
+      <div><b>$150 an hour</b><span>Shop labor, quoted before we start</span></div>
+      <div><b>$3,000 package</b><span>5 years, 50,000 miles</span></div>
+      <div><b>Any vehicle</b><span>By appointment in Fremont</span></div>
+    </div>
   </div>
   </div>
 </header>
-<section class="px-6 md:px-16 py-20 max-w-6xl mx-auto text-center">
-  <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">HOW WE PRICE</p>
-  <h2 class="h2 heading-font mb-4">Scoped after we see the car</h2>
-  <p class="text-white/65 max-w-2xl mx-auto">Shop labor is $150 an hour. The hours depend on the vehicle and what we find, so we quote the work for your specific car before we start.</p>
-  <button onclick="openQuote()" class="btn px-10 py-3 rounded-2xl mt-8">Get a quote</button>
-</section>
-<section id="services-list" class="px-6 md:px-16 py-20 max-w-6xl mx-auto">
-  <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">WHAT WE COVER</p>
-  <h2 class="h2 heading-font mb-10">Maintenance, inspection, and diagnostic</h2>
-  <div class="grid md:grid-cols-3 gap-5">
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Maintenance servicing</h3><p class="text-white/65 text-sm">Scheduled upkeep that keeps the car running the way it should.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Inspection</h3><p class="text-white/65 text-sm">A real look at the car's condition before a trip, a sale, or just peace of mind.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Diagnostic</h3><p class="text-white/65 text-sm">Find out what's actually wrong before paying to guess.</p></article>
-  </div>
-</section>
-<section class="px-6 md:px-16 py-20 bg-[#0a0a0a] border-y border-white/10">
-  <div class="max-w-6xl mx-auto">
-    <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">MAINTENANCE SERVICING</p>
-    <h2 class="h2 heading-font mb-10">Scheduled upkeep, covered here</h2>
-    <div class="rounded-3xl border border-white/10 p-8 max-w-2xl">
-      <ul class="space-y-3 text-white/65 text-sm">
-        <li>Oil and fluid changes</li>
-        <li>Brake service</li>
-        <li>Filter replacement</li>
-        <li>Scheduled maintenance items</li>
-      </ul>
-    </div>
-  </div>
-</section>
 <section id="package" class="pr-band pr-alt"><div class="pr-in">
-<p class="pr-eye">NEW · PRICING</p>
+<p class="pr-eye">PRICING</p>
 <h2 class="pr-h heading-font">The mechanical package</h2>
-<p class="pr-lede">Our shop labor rate is $150 an hour, and we quote the work before we start. The 5 year, 50,000 mile mechanical package is a flat $3,000.</p>
+<p class="pr-lede">One flat price for 5 years or 50,000 miles.</p>
 <div class="pr-grid pr-2">
   <div class="pr-card"><span class="pr-tag pop">ANY VEHICLE</span><p class="pr-name">Mechanical package</p><div class="pr-big">$3,000</div><p class="pr-note">5 years, 50,000 miles. Wear and tear is not covered.</p><div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Ask about the package</button></div></div>
   <div class="pr-math"><p class="pr-eye">DO THE MATH</p><p class="pr-math-t">$3,000 over five years is $600 a year.</p><p class="pr-cap" style="margin-top:0">Ask what is and is not covered before you decide.</p></div>
 </div>
-<p class="pr-fine">Other maintenance, inspection, and diagnostic work is billed at our $150 an hour shop labor rate, and we quote it for your car before we start. Final price confirmed after we inspect the car. Prices updated November 2026.</p>
+<p class="pr-fine">Other work is billed at $150 an hour and quoted before we start. Final price confirmed after we inspect the car. Prices updated November 2026.</p>
 </div></section>
+<section id="services-list" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
+  <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">WHAT WE COVER</p>
+  <h2 class="h2 heading-font mb-8">Three ways we help</h2>
+  <div class="grid md:grid-cols-3 gap-5">
+    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Maintenance servicing</h3><p class="text-white/65 text-sm">Scheduled upkeep: oil and fluid changes, brake service, filter replacement, and scheduled maintenance items.</p></article>
+    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Inspection</h3><p class="text-white/65 text-sm">A real look at the car's condition before a trip, a sale, or just peace of mind.</p></article>
+    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Diagnostic</h3><p class="text-white/65 text-sm">Find out what's actually wrong before paying to guess.</p></article>
+  </div>
+</section>
 <section id="reviews" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
   <h2 class="h2 heading-font mb-8">What owners say</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
@@ -144,14 +129,14 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
 </section>
 <section id="faq" class="px-6 md:px-16 py-16 max-w-6xl mx-auto border-t border-white/10">
   <h2 class="heading-font text-3xl md:text-4xl text-white mb-8">Mechanical FAQ</h2>
-  <div class="grid md:grid-cols-2 gap-5">
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What is your labor rate?</h3><p class="text-white/70 text-sm">Our shop labor rate is $150 an hour. We quote the work for your specific vehicle before we start, so you know the hours and the total first.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What mechanical services do you offer in Fremont?</h3><p class="text-white/70 text-sm">Maintenance servicing, inspection, and diagnostic.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What does maintenance servicing cover?</h3><p class="text-white/70 text-sm">Oil and fluid changes, brake service, filter replacement, and scheduled maintenance items.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Can you find out what is wrong with my car?</h3><p class="text-white/70 text-sm">Yes. Diagnostic is meant to find out what is actually wrong before you pay to guess. Request a consultation and describe the symptoms.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How much does mechanical work cost?</h3><p class="text-white/70 text-sm">Shop labor is $150 an hour, and we quote the work for your specific vehicle before we start. Our 5 year, 50,000 mile mechanical package is a flat $3,000 and excludes wear and tear.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Where is the shop and do I need an appointment?</h3><p class="text-white/70 text-sm">41907 Albrae St, Fremont, CA 94538, by appointment only.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Can I bring my own parts?</h3><p class="text-white/70 text-sm">Yes. We give you our professional recommendation first and decide whether we will install the part you bring. We can also offer OEM or other aftermarket options.</p></article>
+  <div class="pg-faq">
+    <details class="pg-acc"><summary>What is your labor rate?</summary><p>$150 an hour. We quote your vehicle before we start, so you know the total first.</p></details>
+    <details class="pg-acc"><summary>What mechanical services do you offer in Fremont?</summary><p>Maintenance servicing, inspection, and diagnostic.</p></details>
+    <details class="pg-acc"><summary>What does maintenance servicing cover?</summary><p>Oil and fluid changes, brake service, filter replacement, and scheduled maintenance items.</p></details>
+    <details class="pg-acc"><summary>Can you find out what is wrong with my car?</summary><p>Yes. Diagnostic is meant to find out what is actually wrong before you pay to guess. Request a consultation and describe the symptoms.</p></details>
+    <details class="pg-acc"><summary>How much does mechanical work cost?</summary><p>$150 an hour, quoted before we start. The 5 year, 50,000 mile package is a flat $3,000 and excludes wear and tear.</p></details>
+    <details class="pg-acc"><summary>Where is the shop and do I need an appointment?</summary><p>41907 Albrae St, Fremont, CA 94538, by appointment only.</p></details>
+    <details class="pg-acc"><summary>Can I bring my own parts?</summary><p>Yes. We give you our professional recommendation first and decide whether we will install the part you bring. We can also offer OEM or other aftermarket options.</p></details>
   </div>
 </section>
 <section class="px-6 md:px-16 py-16 max-w-4xl mx-auto border-t border-white/10">

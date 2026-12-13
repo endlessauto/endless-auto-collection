@@ -82,15 +82,20 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   <a href="/events" onclick="toggleMenu()" class="block py-3 border-b border-white/5 text-zinc-300">EVENTS</a>
   </div>
 </nav>
-<header class="min-h-[72dvh] flex items-center pt-20 px-6 md:px-16">
+<header class="min-h-[60dvh] flex items-center pt-20 px-6 md:px-16">
   <div class="max-w-6xl mx-auto w-full">
   <div class="max-w-3xl">
     <p class="text-xs tracking-[2px] text-white/60 mb-5">FREMONT · CAR DETAILING</p>
     <h1 class="heading-font text-5xl md:text-7xl text-white">Full car detail in Fremont.</h1>
-    <p class="mt-6 text-lg text-white/70 max-w-xl">Interior, exterior, or both. The reset that keeps a car feeling the way it did on delivery day — and the maintenance step that keeps PPF, ceramic, and tint looking like they were done yesterday.</p>
+    <p class="mt-6 text-lg text-white/70 max-w-xl">Interior, exterior, or both. The reset that makes a car feel new again.</p>
     <div class="mt-10 flex gap-3 flex-wrap">
       <button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button>
       <a href="#pricing" class="px-8 py-3 rounded-2xl border border-white/20">See prices</a>
+    </div>
+    <div class="pg-stats" aria-label="Detailing at a glance">
+      <div><b>From $80</b><span>Interior or exterior, coupe</span></div>
+      <div><b>From $140</b><span>Full detail, coupe</span></div>
+      <div><b>3 for $360</b><span>Monthly package, coupe</span></div>
     </div>
   </div>
   </div>
@@ -98,7 +103,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
 <section id="pricing" class="pr-band pr-alt"><div class="pr-in">
 <p class="pr-eye">PRICING</p>
 <h2 class="pr-h heading-font">Detailing prices by vehicle size</h2>
-<p class="pr-lede">Detailing in Fremont starts at $80 for an interior or exterior and $140 for a full detail on a coupe. Paint correction starts at $600. Prices move with condition, and we tell you before we add anything.</p>
+<p class="pr-lede">Pick your vehicle type. Prices move with condition, and we tell you before we add anything.</p>
 <div class="pr-pick" role="group" aria-label="Choose your vehicle type"><button type="button" data-v="coupe">Coupe</button><button type="button" data-v="sedan">Sedan</button><button type="button" data-v="suv">SUV</button></div>
 <div class="pr-card pr-wrap" id="det-table" data-v="all">
   <table class="pr-table"><tr><th>Service</th><th class="p c-coupe">Coupe</th><th class="p c-sedan">Sedan</th><th class="p c-suv">SUV</th></tr>
@@ -127,13 +132,34 @@ for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){set(this.
 document.documentElement.classList.add('pr-js');set('sedan');})();
 </script>
 </div></section>
-<section id="reviews" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
-  <h2 class="h2 heading-font mb-8">What detailing customers say</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-    <figure style="margin:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;background:#0a0a0a;display:flex;flex-direction:column;gap:14px"><div role="img" aria-label="5 out of 5 stars" style="color:#f0c869;letter-spacing:3px">★★★★★</div><blockquote style="margin:0;color:#e5e5e5;line-height:1.6">“The team paid attention to every fine detail and went above and beyond to make my car look incredible inside and out. … my car honestly looks better than it did brand new!”</blockquote><figcaption style="margin-top:auto;font-size:14px;color:#a3a3a3"><span style="color:#fff">Chaz N.</span> · Detailing</figcaption></figure>
-    <figure style="margin:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;background:#0a0a0a;display:flex;flex-direction:column;gap:14px"><div role="img" aria-label="5 out of 5 stars" style="color:#f0c869;letter-spacing:3px">★★★★★</div><blockquote style="margin:0;color:#e5e5e5;line-height:1.6">“Took my 2021 Highlander to Endless Auto Collection for a full interior/exterior detail, engine bay cleaning, paint correction, and ceramic coating. William and Yoobin did an awesome job! … You can really tell they take pride in their work and pay attention to the details.”</blockquote><figcaption style="margin-top:auto;font-size:14px;color:#a3a3a3"><span style="color:#fff">Putra H.</span> · Detail, paint correction and ceramic coating</figcaption></figure>
+<section class="px-6 md:px-16 py-14 bg-[#0a0a0a] border-y border-white/10">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">WHAT'S INCLUDED</p>
+    <h2 class="h2 heading-font mb-8">What you get</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="rounded-3xl border border-white/10 p-6">
+        <h3 class="text-lg font-semibold mb-4">Interior</h3>
+        <ul class="space-y-2 text-white/65 text-sm">
+          <li>Full vacuum and wipe-down</li>
+          <li>Seat and carpet shampoo</li>
+          <li>Leather cleaning and conditioning</li>
+          <li>Headliner cleaning</li>
+          <li>Interior glass</li>
+          <li>Odor treatment</li>
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-white/10 p-6">
+        <h3 class="text-lg font-semibold mb-4">Exterior</h3>
+        <ul class="space-y-2 text-white/65 text-sm">
+          <li>Hand wash and dry</li>
+          <li>Clay bar decontamination</li>
+          <li>Engine bay detailing</li>
+          <li>Wheel and tire detail</li>
+        </ul>
+        <p class="text-sm mt-4" style="color:#f0c869">Paint correction and <a href="#headlights" class="underline">headlight restoration</a> are separate services.</p>
+      </div>
+    </div>
   </div>
-  <p style="margin-top:20px;font-size:14px"><a href="https://www.google.com/maps/search/?api=1&query=Endless+Auto+Collection+41907+Albrae+St+Fremont+CA" target="_blank" rel="noopener" data-cta="reviews" style="color:#f0c869;text-decoration:underline">Read our reviews on Google</a></p>
 </section>
 <section id="headlights" class="pr-band"><div class="pr-in">
 <p class="pr-eye">HEADLIGHT RESTORATION</p>
@@ -147,60 +173,33 @@ document.documentElement.classList.add('pr-js');set('sedan');})();
 <p class="pr-fine">Prices are starting points. Heavy oxidation, deep scratches, or peeling factory coating can raise the price, and we tell you before we start. Prefer to do it yourself? Read our <a class="underline" href="/how-to-restore-headlights">headlight restoration guide</a>.</p>
 <div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Request a headlight quote</button></div>
 </div></section>
-<section class="px-6 md:px-16 py-20 bg-[#0a0a0a] border-y border-white/10">
-  <div class="max-w-6xl mx-auto">
-    <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">INDIVIDUAL PACKAGES</p>
-    <h2 class="h2 heading-font mb-10">Or build it piece by piece</h2>
-    <div class="grid md:grid-cols-2 gap-5">
-      <div class="rounded-3xl border border-white/10 p-8">
-        <h3 class="text-lg font-semibold mb-4">Interior</h3>
-        <ul class="space-y-3 text-white/65 text-sm">
-          <li>Full vacuum and wipe-down</li>
-          <li>Seat and carpet shampoo</li>
-          <li>Leather cleaning and conditioning</li>
-          <li>Headliner cleaning</li>
-          <li>Interior glass</li>
-          <li>Odor treatment</li>
-        </ul>
-      </div>
-      <div class="rounded-3xl border border-white/10 p-8">
-        <h3 class="text-lg font-semibold mb-4">Exterior</h3>
-        <ul class="space-y-3 text-white/65 text-sm">
-          <li>Hand wash and dry</li>
-          <li>Clay bar decontamination</li>
-          <li>Engine bay detailing</li>
-          <li>Wheel and tire detail</li>
-        </ul>
-        <p class="text-sm mt-4" style="color:#f0c869">Paint correction and <a href="#headlights" class="underline">headlight restoration</a> are separate services.</p>
-      </div>
-    </div>
+<section id="reviews" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
+  <h2 class="h2 heading-font mb-8">What detailing customers say</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+    <figure style="margin:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;background:#0a0a0a;display:flex;flex-direction:column;gap:14px"><div role="img" aria-label="5 out of 5 stars" style="color:#f0c869;letter-spacing:3px">★★★★★</div><blockquote style="margin:0;color:#e5e5e5;line-height:1.6">“The team paid attention to every fine detail and went above and beyond to make my car look incredible inside and out. … my car honestly looks better than it did brand new!”</blockquote><figcaption style="margin-top:auto;font-size:14px;color:#a3a3a3"><span style="color:#fff">Chaz N.</span> · Detailing</figcaption></figure>
+    <figure style="margin:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;background:#0a0a0a;display:flex;flex-direction:column;gap:14px"><div role="img" aria-label="5 out of 5 stars" style="color:#f0c869;letter-spacing:3px">★★★★★</div><blockquote style="margin:0;color:#e5e5e5;line-height:1.6">“Took my 2021 Highlander to Endless Auto Collection for a full interior/exterior detail, engine bay cleaning, paint correction, and ceramic coating. William and Yoobin did an awesome job! … You can really tell they take pride in their work and pay attention to the details.”</blockquote><figcaption style="margin-top:auto;font-size:14px;color:#a3a3a3"><span style="color:#fff">Putra H.</span> · Detail, paint correction and ceramic coating</figcaption></figure>
   </div>
+  <p style="margin-top:20px;font-size:14px"><a href="https://www.google.com/maps/search/?api=1&query=Endless+Auto+Collection+41907+Albrae+St+Fremont+CA" target="_blank" rel="noopener" data-cta="reviews" style="color:#f0c869;text-decoration:underline">Read our reviews on Google</a></p>
 </section>
 <section class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
   <a href="/ceramic" class="card rounded-3xl overflow-hidden md:flex md:items-center block">
     <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="" class="w-full h-44 md:h-full md:w-64 object-cover flex-shrink-0">
     <div class="p-8">
       <p class="text-[#f0c869] text-xs tracking-[2px] mb-2">LOCK IT IN</p>
-      <h3 class="text-2xl font-semibold mb-2">Finish the exterior detail with ceramic coating</h3>
-      <p class="text-white/70">A corrected, polished exterior is the best surface a coating ever goes on. Ceramic keeps that result — gloss and hydrophobic protection for years, not weeks. See how ceramic coating works →</p>
+      <h3 class="text-2xl font-semibold mb-2">Lock in the shine with ceramic coating</h3>
+      <p class="text-white/70">A clean, corrected exterior is the best surface for a coating. See how ceramic works →</p>
     </div>
   </a>
 </section>
-<section class="px-6 md:px-16 py-20 max-w-6xl mx-auto text-center">
-  <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">HOW WE PRICE</p>
-  <h2 class="h2 heading-font mb-4">Your final price depends on your car</h2>
-  <p class="text-white/65 max-w-2xl mx-auto">Interior condition, paint condition, and vehicle size all move the price. The prices above are starting points. We confirm the final number after we inspect the car and tell you before we add anything.</p>
-  <button onclick="openQuote()" class="btn px-10 py-3 rounded-2xl mt-8">Get a quote</button>
-</section>
 <section id="faq" class="px-6 md:px-16 py-16 max-w-6xl mx-auto border-t border-white/10">
   <h2 class="heading-font text-3xl md:text-4xl text-white mb-8">Detailing FAQ</h2>
-  <div class="grid md:grid-cols-2 gap-5">
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What does a full car detail include?</h3><p class="text-white/70 text-sm">A full detail does the interior and exterior together. The interior covers a full vacuum and wipe-down, seat and carpet shampoo, leather cleaning and conditioning, headliner cleaning, interior glass, and odor treatment. The exterior covers a hand wash and dry, clay bar decontamination, engine bay, and wheel and tire detail. Paint correction and <a href="#headlights" class="underline">headlight restoration</a> are separate services.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Do you restore headlights?</h3><p class="text-white/70 text-sm">Yes. Headlight restoration is its own service, separate from a detail. If you want to try it yourself first, read our <a class="underline" href="/how-to-restore-headlights">headlight restoration guide</a>.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Can I get only the interior or only the exterior?</h3><p class="text-white/70 text-sm">Yes. Choose a full detail, an interior detail, or an exterior detail, or build a package from the individual services.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How much does a detail cost?</h3><p class="text-white/70 text-sm">A full detail starts at $140 for a coupe, $155 for a sedan, and $185 for an SUV. Exterior and interior details start at $80 for a coupe. Condition and vehicle size move the price, so we confirm the final number after we inspect the car.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Should I detail before ceramic coating?</h3><p class="text-white/70 text-sm">Yes. A corrected, polished exterior is the best surface a coating goes on. See how <a class="underline" href="/ceramic">ceramic coating</a> works.</p></article>
-      <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Do you cut and polish paint?</h3><p class="text-white/65 text-sm">Yes. We cut and polish paint at our Fremont shop. See what that looks like in our <a class="underline text-white/85" href="/electric-hvlp-spray-gun-diy-car-paint">electric HVLP spray gun test</a>, where we sanded, cut, and polished the result.</p></article>
+  <div class="pg-faq">
+    <details class="pg-acc"><summary>What does a full car detail include?</summary><p>The interior and exterior together. See the full lists under "What you get" above. Paint correction and <a href="#headlights" class="underline">headlight restoration</a> are separate services.</p></details>
+    <details class="pg-acc"><summary>Do you restore headlights?</summary><p>Yes. Headlight restoration is its own service, separate from a detail. If you want to try it yourself first, read our <a class="underline" href="/how-to-restore-headlights">headlight restoration guide</a>.</p></details>
+    <details class="pg-acc"><summary>Can I get only the interior or only the exterior?</summary><p>Yes. Choose a full detail, an interior detail, or an exterior detail, or build a package from the individual services.</p></details>
+    <details class="pg-acc"><summary>How much does a detail cost?</summary><p>From $140 for a coupe, $155 for a sedan, and $185 for an SUV. Interior or exterior alone starts at $80 for a coupe. We confirm the final price after we inspect the car.</p></details>
+    <details class="pg-acc"><summary>Should I detail before ceramic coating?</summary><p>Yes. A corrected, polished exterior is the best surface a coating goes on. See how <a class="underline" href="/ceramic">ceramic coating</a> works.</p></details>
+      <details class="pg-acc"><summary>Do you cut and polish paint?</summary><p>Yes. See what that looks like in our <a class="underline text-white/85" href="/electric-hvlp-spray-gun-diy-car-paint">electric HVLP spray gun test</a>.</p></details>
 </div>
 </section>
 <footer class="px-6 py-14 text-sm max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
