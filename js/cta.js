@@ -10,7 +10,7 @@
   });
   if(!document.getElementById('quote'))return;
   var s=document.createElement('style');
-  s.textContent='body:has(#quote:not(.hidden)) #bg-music-toggle{display:none!important}.cta-bar{display:none}@media(max-width:767px){.cta-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1)}.cta-bar a,.cta-bar button{flex:1;text-align:center;padding:12px 0;border-radius:14px;font-weight:600;font-size:14px}.cta-bar a{border:1px solid rgba(255,255,255,.25);color:#fff}body{padding-bottom:72px}#bg-music-toggle{bottom:86px!important}}';
+  s.textContent='body:has(#quote:not(.hidden)) #bg-music-toggle{display:none!important}.cta-bar{display:none}@media(max-width:767px){.cta-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1)}.cta-bar a,.cta-bar button{flex:1;text-align:center;padding:12px 0;border-radius:14px;font-weight:600;font-size:14px}.cta-bar a{border:1px solid rgba(255,255,255,.25);color:#fff}body{padding-bottom:72px}#navbar .btn{min-height:44px}#bg-music-toggle{bottom:86px!important}}';
   document.head.appendChild(s);
   var b=document.createElement('div');b.className='cta-bar';
   b.innerHTML='<a href="tel:+15107097097">Call</a><a href="sms:+15107097097">Text</a><button type="button" class="btn" onclick="openQuote()">Get a quote</button>';
