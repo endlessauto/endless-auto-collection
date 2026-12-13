@@ -88,40 +88,23 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   <div class="max-w-3xl">
     <p class="text-xs tracking-[2px] text-white/60 mb-5">FREMONT · WINDOW TINT</p>
     <h1 class="heading-font text-5xl md:text-7xl text-white">Ceramic window tint in Fremont.</h1>
-    <p class="mt-6 text-lg text-white/70">Compare how much you can still see through the glass. VLT is transmitted visible light.</p>
+    <p class="mt-6 text-lg text-white/70">Heat and UV out, a clear view through the glass. Pick your shade below.</p>
+    <div class="pg-stats" aria-label="Window tint at a glance">
+      <div><b>From $600</b><span>Full car, windshield included</span></div>
+      <div><b>Lifetime warranty</b><span>Backed by the film maker</span></div>
+      <div><b>Ceramic film only</b><span>No metal stack</span></div>
+    </div>
+    <div class="mt-8 flex gap-3 flex-wrap">
+      <button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button>
+      <a href="#vlt-model" class="px-8 py-3 rounded-2xl border border-white/20">See the shades</a>
+    </div>
   </div>
   </div>
 </header>
-<section class="px-6 md:px-16 py-16 max-w-6xl mx-auto grid md:grid-cols-3 gap-5">
-  <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">UV</h3><p class="text-white/65 text-sm">Ceramic film is specified to reject most UV that fades dashes and leather.</p></article>
-  <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Heat</h3><p class="text-white/65 text-sm">Infrared is the soak you feel after a Fremont lot. Ceramic targets that band.</p></article>
-  <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">No metal stack</h3><p class="text-white/65 text-sm">Avoids older metallic films that can bother tags and antennas.</p></article>
-</section>
-<section id="vlt-model" class="px-6 md:px-16 py-16 bg-[#0a0a0a] border-y border-white/10">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="h2 heading-font mb-3">See the shade on the car.</h2>
-    <p class="text-white/60 max-w-2xl mb-8">Pick a VLT and watch the glass darken — same car, same angle, every step from clear to limo dark.</p>
-    <div class="max-w-3xl mx-auto">
-      <div id="model-vlt-tabs" class="flex justify-center flex-wrap gap-2 mb-6"></div>
-      <div class="relative rounded-3xl overflow-hidden border-[10px] border-[#1a1a1a] bg-black">
-        <div class="relative aspect-[3/2]">
-          <img id="model-vlt-100" src="images/tint-vlt-100.webp" alt="Model Y with no window tint, 100% VLT" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100">
-          <img id="model-vlt-70" src="images/tint-vlt-70.webp" alt="Model Y with 70% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
-          <img id="model-vlt-50" src="images/tint-vlt-50.webp" alt="Model Y with 50% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
-          <img id="model-vlt-33" src="images/tint-vlt-33.webp" alt="Model Y with 33% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
-          <img id="model-vlt-18" src="images/tint-vlt-18.webp" alt="Model Y with 18% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
-          <img id="model-vlt-5" src="images/tint-vlt-5.webp" alt="Model Y with 5% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
-          <div id="model-vlt-badge" class="absolute bottom-3 right-3 text-sm font-semibold bg-black/60 px-3 py-1.5 rounded-full">100% VLT</div>
-        </div>
-      </div>
-      <p class="mt-4 text-white/35 text-xs text-center">Preview only — actual glass and lighting vary by vehicle.</p>
-    </div>
-  </div>
-</section>
 <section id="pricing" class="pr-band pr-alt"><div class="pr-in">
 <p class="pr-eye">PRICING</p>
 <h2 class="pr-h heading-font">Ceramic window tint prices</h2>
-<p class="pr-lede">Ceramic window tint in Fremont starts at $180 for a windshield and $600 for a full car, windshield included. Every price is for ceramic film.</p>
+<p class="pr-lede">Every price is for ceramic film.</p>
 <div class="pr-grid pr-2">
   <div class="pr-card">
     <table class="pr-table"><tr><th>Coverage</th><th class="p">From</th></tr>
@@ -141,12 +124,31 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   </div>
 </div>
 </div></section>
-<section id="reviews" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
-  <h2 class="h2 heading-font mb-8">What a tint customer said</h2>
-  <div style="max-width:640px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-    <figure style="margin:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;background:#0a0a0a;display:flex;flex-direction:column;gap:14px"><div role="img" aria-label="5 out of 5 stars" style="color:#f0c869;letter-spacing:3px">★★★★★</div><blockquote style="margin:0;color:#e5e5e5;line-height:1.6">“… They gave me a great price and fast service and did a beautiful window tinting job on my Lexus RX 350. Both the installation and film was very high quality.”</blockquote><figcaption style="margin-top:auto;font-size:14px;color:#a3a3a3"><span style="color:#fff">Nick N.</span> · Window tint, Lexus RX 350</figcaption></figure>
+<section class="px-6 md:px-16 py-16 max-w-6xl mx-auto grid md:grid-cols-3 gap-5">
+  <article class="card rounded-3xl p-6"><h3 class="text-xl font-semibold mb-2">UV protection</h3><p class="text-white/65 text-sm">Blocks the UV that fades dashes and leather.</p></article>
+  <article class="card rounded-3xl p-6"><h3 class="text-xl font-semibold mb-2">Heat rejection</h3><p class="text-white/65 text-sm">Targets the infrared that bakes a parked car.</p></article>
+  <article class="card rounded-3xl p-6"><h3 class="text-xl font-semibold mb-2">No metal stack</h3><p class="text-white/65 text-sm">Does not interfere with tags, antennas, or phone signal.</p></article>
+</section>
+<section id="vlt-model" class="px-6 md:px-16 py-16 bg-[#0a0a0a] border-y border-white/10">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="h2 heading-font mb-3">See the shade on the car.</h2>
+    <p class="text-white/60 max-w-2xl mb-8">VLT is how much visible light passes through. Pick one and watch the glass darken.</p>
+    <div class="max-w-3xl mx-auto">
+      <div id="model-vlt-tabs" class="flex justify-center flex-wrap gap-2 mb-6"></div>
+      <div class="relative rounded-3xl overflow-hidden border-[10px] border-[#1a1a1a] bg-black">
+        <div class="relative aspect-[3/2]">
+          <img id="model-vlt-100" src="images/tint-vlt-100.webp" alt="Model Y with no window tint, 100% VLT" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100">
+          <img id="model-vlt-70" src="images/tint-vlt-70.webp" alt="Model Y with 70% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
+          <img id="model-vlt-50" src="images/tint-vlt-50.webp" alt="Model Y with 50% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
+          <img id="model-vlt-33" src="images/tint-vlt-33.webp" alt="Model Y with 33% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
+          <img id="model-vlt-18" src="images/tint-vlt-18.webp" alt="Model Y with 18% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
+          <img id="model-vlt-5" src="images/tint-vlt-5.webp" alt="Model Y with 5% VLT window tint" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0">
+          <div id="model-vlt-badge" class="absolute bottom-3 right-3 text-sm font-semibold bg-black/60 px-3 py-1.5 rounded-full">100% VLT</div>
+        </div>
+      </div>
+      <p class="mt-4 text-white/35 text-xs text-center">Preview only — actual glass and lighting vary by vehicle.</p>
+    </div>
   </div>
-  <p style="margin-top:20px;font-size:14px"><a href="https://www.google.com/maps/search/?api=1&query=Endless+Auto+Collection+41907+Albrae+St+Fremont+CA" target="_blank" rel="noopener" data-cta="reviews" style="color:#f0c869;text-decoration:underline">Read our reviews on Google</a></p>
 </section>
 <section id="shades" class="px-6 md:px-16 py-16 border-y border-white/10">
   <div class="max-w-6xl mx-auto">
@@ -174,21 +176,27 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
     </div>
   </div>
 </section>
+<section id="reviews" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
+  <h2 class="h2 heading-font mb-8">What a tint customer said</h2>
+  <div style="max-width:640px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+    <figure style="margin:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;background:#0a0a0a;display:flex;flex-direction:column;gap:14px"><div role="img" aria-label="5 out of 5 stars" style="color:#f0c869;letter-spacing:3px">★★★★★</div><blockquote style="margin:0;color:#e5e5e5;line-height:1.6">“… They gave me a great price and fast service and did a beautiful window tinting job on my Lexus RX 350. Both the installation and film was very high quality.”</blockquote><figcaption style="margin-top:auto;font-size:14px;color:#a3a3a3"><span style="color:#fff">Nick N.</span> · Window tint, Lexus RX 350</figcaption></figure>
+  </div>
+  <p style="margin-top:20px;font-size:14px"><a href="https://www.google.com/maps/search/?api=1&query=Endless+Auto+Collection+41907+Albrae+St+Fremont+CA" target="_blank" rel="noopener" data-cta="reviews" style="color:#f0c869;text-decoration:underline">Read our reviews on Google</a></p>
+</section>
 <section class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
-  <p class="text-white/65 mb-10 max-w-2xl">We photograph and video the tint job. Driven by Detail — you see the film go on, not just the finished glass.</p>
   <h2 class="h2 heading-font mb-8">Tint FAQ</h2>
-  <div class="grid md:grid-cols-2 gap-5">
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What does the window tint warranty cover?</h3><p class="text-white/65 text-sm">Window tint carries a lifetime warranty from the film manufacturer. It covers lifting. If the film lifts, we fix or replace it, depending on the situation.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How much does ceramic window tint cost in Fremont?</h3><p class="text-white/70 text-sm">Ceramic window tint starts at $180 for a windshield, $480 for front and windshield, $500 for front and rear, and $600 for the full car with the windshield included. We confirm the final price after we inspect the car.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">What is legal on the front sides in California?</h3><p class="text-white/65 text-sm">Front-side VLT is tightly limited. 70% is the typical legal front-side target we discuss. Rear shades can go darker. Final shade is confirmed at consult — the slider is a preview, not a CHP meter.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">My car already has dark rear glass. Why add ceramic tint?</h3><p class="text-white/65 text-sm">Most new cars already have dark rear glass from the factory, but that is privacy glass: it is dyed to hide the cabin, not to reject heat or UV. It looks dark and still lets a lot of sun through. Ceramic film adds the part the factory skipped: it targets infrared heat and UV, and it has no metal stack to bother tags, antennas, or phone signal. Heat on a Fremont lot is the usual reason people upgrade.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Why ceramic instead of dyed film?</h3><p class="text-white/65 text-sm">Dyed aftermarket film darkens the glass but does little against infrared heat, and it fades over time. Ceramic film targets infrared heat and UV without a metal stack that can bother tags and antennas.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Which shade do most cars leave with?</h3><p class="text-white/65 text-sm">It depends on the glass and the goal. 33% is a common rear look. Fronts stay lighter to stay legal. We set the pair after you look through the shades.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Do you document the tint?</h3><p class="text-white/65 text-sm">Yes. BTS photo and video of the install is part of the process.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How long until I can roll the windows down?</h3><p class="text-white/65 text-sm">Wait two to three days. The film needs that time to cure against the glass.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Why is there haze or small bubbling after install?</h3><p class="text-white/65 text-sm">Haze and small bubbles are a normal part of curing, and they clear within the same two to three days. If they are still there after that, something is trapped under the film. Bring the car in and we will look at it.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Will tint damage my rear defroster lines?</h3><p class="text-white/65 text-sm">No. Tint does not damage the defroster lines. The rear window is much harder to tint than the side windows, so it takes more time and skill.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">I got a fix-it ticket. Can you fix my tint?</h3><p class="text-white/65 text-sm">Yes. We remove the illegal film and replace it with a legal tint in the shade you choose.</p></article>
+  <div class="pg-faq">
+    <details class="pg-acc"><summary>What does the window tint warranty cover?</summary><p>Lifetime, from the film manufacturer. If the film lifts, we fix or replace it.</p></details>
+    <details class="pg-acc"><summary>How much does ceramic window tint cost in Fremont?</summary><p>From $180 for a windshield, $480 for front and windshield, $500 for front and rear, and $600 for a full car. We confirm the final price after we inspect the car.</p></details>
+    <details class="pg-acc"><summary>What is legal on the front sides in California?</summary><p>Front sides are tightly limited, and 70% is the typical target. Rear shades can go darker. We confirm the shade at your consult. The previews on this page are not a CHP meter.</p></details>
+    <details class="pg-acc"><summary>My car already has dark rear glass. Why add ceramic tint?</summary><p>Factory dark glass is privacy glass. It hides the cabin but still lets a lot of heat and UV through. Ceramic film adds the heat and UV rejection the factory skipped.</p></details>
+    <details class="pg-acc"><summary>Why ceramic instead of dyed film?</summary><p>Dyed film darkens the glass but does little against infrared heat, and it fades over time. Ceramic rejects heat and UV without a metal stack.</p></details>
+    <details class="pg-acc"><summary>Which shade do most cars leave with?</summary><p>It depends on the glass and the goal. 33% is a common rear look. Fronts stay lighter to stay legal. We set the pair after you look through the shades.</p></details>
+    <details class="pg-acc"><summary>Do you document the tint?</summary><p>Yes. We photograph and video the install.</p></details>
+    <details class="pg-acc"><summary>How long until I can roll the windows down?</summary><p>Wait two to three days. The film needs that time to cure against the glass.</p></details>
+    <details class="pg-acc"><summary>Why is there haze or small bubbling after install?</summary><p>Haze and small bubbles are normal while the film cures and clear in two to three days. If they remain, bring the car in.</p></details>
+    <details class="pg-acc"><summary>Will tint damage my rear defroster lines?</summary><p>No. The rear window is harder to tint than the sides, so it takes more time and skill.</p></details>
+    <details class="pg-acc"><summary>I got a fix-it ticket. Can you fix my tint?</summary><p>Yes. We remove the illegal film and replace it with a legal tint in the shade you choose.</p></details>
   </div>
 </section>
 <section class="px-6 md:px-16 py-16 bg-[#0a0a0a] text-center">

@@ -40,6 +40,16 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
 <link rel="stylesheet" href="/css/tailwind.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does ceramic last here?", "acceptedAnswer": {"@type": "Answer", "text": "Our ceramic coating is a 5 year coating. On sound paint, expect about 5 years of real hydrophobic behavior. Garage-kept cars last longer, daily 880 drivers see more wear, and we reassess instead of promising forever."}}, {"@type": "Question", "name": "Do I need PPF too?", "acceptedAnswer": {"@type": "Answer", "text": "Ceramic is not chip armor. If freeway grit is the worry, film the impact zones first, then coat. Many Fremont jobs are that stack."}}, {"@type": "Question", "name": "Is correction included?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paint correction is included in our ceramic coating price, and it comes before the coating. We do not coat paint that needs correction. If your paint is already corrected, ask about coating only, which we quote separately."}}, {"@type": "Question", "name": "Do you document the coating?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. BTS photo and video of prep and application is part of how we work."}}, {"@type": "Question", "name": "Can ceramic coating protect restored headlights?", "acceptedAnswer": {"@type": "Answer", "text": "It is one of the options we compare for keeping a restored lens clear, next to clear film. Read our headlight restoration guide for how restoration and protection fit together."}}, {"@type": "Question", "name": "How much does ceramic coating cost in Fremont?", "acceptedAnswer": {"@type": "Answer", "text": "Ceramic coating starts at $900 for a coupe, $1,000 for a sedan, and $1,200 for an SUV, with paint correction included. If your paint is already corrected, coating-only is by quote. We do not coat paint that needs correction, and we confirm the final price after we inspect the car."}}]}</script>
 <link rel="stylesheet" href="/css/pricing.css">
+<style>
+@media(max-width:560px){.cer-more{margin-top:28px;border:1px solid #222;border-radius:24px;background:#111}
+.cer-more>summary{cursor:pointer;list-style:none;padding:20px 28px;font-weight:600;color:#f0c869;display:flex;justify-content:space-between;align-items:center}
+.cer-more>summary::-webkit-details-marker{display:none}
+.cer-more>summary::after{content:'+';font-size:24px;line-height:1}
+.cer-more[open]>summary::after{content:'\2212'}
+.cer-more>.pr-choices,.cer-more>.pr-calc{padding:0 28px 28px}
+.cer-more>.pr-calc{border:0;margin-top:0;background:none}
+</style>
+
 </head>
 <body class="overflow-x-hidden">
 <nav id="navbar" class="fixed top-0 inset-x-0 z-50 border-b border-white/10">
@@ -87,41 +97,23 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   <div class="max-w-3xl">
     <p class="text-xs tracking-[2px] text-white/60 mb-5">FREMONT · CERAMIC COATING</p>
     <h1 class="heading-font text-5xl md:text-7xl text-white">Ceramic coating in Fremont.</h1>
-    <p class="mt-6 text-lg text-white/70 max-w-xl">A bonded SiO2 layer that holds gloss, sheds water, and makes weekly washes shorter. Not armor — that is PPF. Coating is how the paint or film stays easy to live with in East Bay dust and sun.</p>
+    <p class="mt-6 text-lg text-white/70 max-w-xl">A bonded layer that holds gloss, sheds water, and makes every wash shorter.</p>
     <div class="mt-10 flex gap-3 flex-wrap">
       <button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button>
       <a href="#lasts" class="px-8 py-3 rounded-2xl border border-white/20">How long it lasts</a>
     </div>
+    <div class="pg-stats" aria-label="Ceramic coating at a glance">
+      <div><b>From $900</b><span>Coupe. Sedan $1,000, SUV $1,200</span></div>
+      <div><b>5 years</b><span>Real hydrophobic behavior</span></div>
+      <div><b>Correction included</b><span>Done before the coating</span></div>
+    </div>
   </div>
   </div>
 </header>
-<section class="px-6 md:px-16 py-20 max-w-6xl mx-auto">
-  <h2 class="h2 heading-font mb-8">Why people coat the car</h2>
-  <div class="grid md:grid-cols-2 gap-5">
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Gloss that does not rinse off in a month</h3><p class="text-white/65 text-sm">Wax is a weekend product. A professional ceramic is a multi-year surface.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Washes take less time</h3><p class="text-white/65 text-sm">Hydrophobic surface means dirt has less to grab. Fremont dust and 880 film still show up — they just leave easier.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">UV and chemical noise</h3><p class="text-white/65 text-sm">Sun, bird bombs, and tree sap. Coating buys you time to rinse instead of etching overnight.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">It finishes PPF</h3><p class="text-white/65 text-sm">Film stops chips. Coating on top is how water beads. Most PPF jobs get this stack.</p></article>
-  </div>
-</section>
-<section id="lasts" class="px-6 md:px-16 py-20 bg-[#0a0a0a] border-y border-white/10">
-  <div class="max-w-6xl mx-auto">
-    <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">DURABILITY</p>
-    <h2 class="h2 heading-font mb-4">How long ceramic coating lasts</h2>
-    <p class="text-white/70 max-w-2xl mb-10">Our ceramic coating is a <strong class="text-white">5 year coating</strong>. On sound paint, a professionally installed coating gives about 5 years of real hydrophobic behavior. Garage-kept cars last longer, and daily 880 drivers see more wear.</p>
-    <div class="grid md:grid-cols-3 gap-5">
-      <div class="rounded-3xl border border-white/10 p-8"><p class="text-[#f0c869] text-xs tracking-[2px] mb-2">YEAR 1</p><p class="text-3xl font-semibold mb-2">Sharp bead</p></div>
-      <div class="rounded-3xl border border-white/10 p-8"><p class="text-[#f0c869] text-xs tracking-[2px] mb-2">YEARS 2–3</p><p class="text-3xl font-semibold mb-2">Still working</p></div>
-      <div class="rounded-3xl border border-white/10 p-8"><p class="text-[#f0c869] text-xs tracking-[2px] mb-2">YEARS 4–5+</p><p class="text-3xl font-semibold mb-2">Reassess</p></div>
-    </div>
-    <p class="text-white/45 text-sm mt-8">Coating is not PPF. Chip protection starts on the <a class="underline text-white/70" href="/ppf">PPF packages</a>.</p>
-    <p class="text-white/65 text-sm mt-6 max-w-2xl">We photograph and video the prep and coating. Driven by Detail — you see the work, not just the finished shine.</p>
-  </div>
-</section>
 <section id="pricing" class="pr-band"><div class="pr-in">
 <p class="pr-eye">PRICING</p>
 <h2 class="pr-h heading-font">What ceramic coating costs</h2>
-<p class="pr-lede">Ceramic coating in Fremont starts at $900 for a coupe, $1,000 for a sedan, and $1,200 for an SUV, with paint correction included. We do not coat paint that needs correction, because a coating seals in whatever is underneath it.</p>
+<p class="pr-lede">Paint correction is included, because a coating seals in whatever is underneath it.</p>
 <div class="pr-pick" role="group" aria-label="Choose your vehicle type"><button type="button" data-v="coupe">Coupe</button><button type="button" data-v="sedan">Sedan</button><button type="button" data-v="suv">SUV</button></div>
 <div class="pr-grid" id="cer-scope" data-v="all">
   <div class="pr-card">
@@ -137,25 +129,23 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
       <tr><td><b>Ceramic coating, paint correction included</b><small>Correction first, then the coating</small></td><td class="p">$1,200</td></tr>
       <tr><td>Coating only<small>For paint that is already corrected</small></td><td class="p">By quote</td></tr>
     </table>
-    <p class="pr-fine">We inspect the paint first and confirm what it needs before we start. Final price confirmed after we inspect the car. Prices updated November 2026.</p>
+    <p class="pr-fine">Final price confirmed after we inspect the car. Prices updated November 2026.</p>
     <div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Get a quote</button></div>
   </div>
 </div>
+<details class="cer-more"><summary>Compare with wax and sealant</summary>
 <div class="pr-choices" id="cer-scope2" data-v="all">
-  <p class="pr-eye" style="margin-top:36px">YOUR CHOICES</p>
-  <h3 class="pr-sub heading-font">After correction, three ways to protect the paint</h3>
-  <p class="pr-lede" style="margin-bottom:20px">Wax and sealant cost less per visit and need repeating. Ceramic costs more once, needs less upkeep, and works out to the best value per year.</p>
+  <h3 class="pr-sub heading-font">Three ways to protect the paint</h3>
   <div class="pr-grid pr-3">
-    <div class="pr-card"><span class="pr-tag">LOWEST PER VISIT</span><p class="pr-name">Wax</p><p class="pr-note">Costs the least each visit. Needs repeating, and takes more labor each time.</p></div>
-    <div class="pr-card"><span class="pr-tag">LOWER PER VISIT</span><p class="pr-name">Sealant</p><p class="pr-note">Costs less per visit than ceramic. Needs repeating.</p></div>
+    <div class="pr-card"><span class="pr-tag">LOWEST PER VISIT</span><p class="pr-name">Wax</p><p class="pr-note">Lowest cost per visit. Needs repeating.</p></div>
+    <div class="pr-card"><span class="pr-tag">LOWER PER VISIT</span><p class="pr-name">Sealant</p><p class="pr-note">Costs less per visit. Needs repeating.</p></div>
     <div class="pr-card hi"><span class="pr-tag pop">BEST VALUE PER YEAR</span><p class="pr-name">Ceramic coating</p>
       <div class="c-coupe"><div class="pr-big">$900</div><p class="pr-note">One time. About $180 a year over 5 years.</p></div>
       <div class="c-sedan"><div class="pr-big">$1,000</div><p class="pr-note">One time. About $200 a year over 5 years.</p></div>
       <div class="c-suv"><div class="pr-big">$1,200</div><p class="pr-note">One time. About $240 a year over 5 years.</p></div>
       <p class="pr-note" style="margin-top:10px">Needs the least upkeep.</p></div>
   </div>
-  <p class="pr-cap">Enter what you pay for wax or sealant below to see the difference in dollars.</p>
-</div>
+  </div>
 <div class="pr-calc">
   <p class="pr-eye">YOUR MATH</p>
   <p class="pr-math-t" style="margin-bottom:0">Compare it to what you pay now.</p>
@@ -172,8 +162,9 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
     <div class="pr-row win"><span id="cc-dl">Difference over 5 years</span><b id="cc-d">$0</b></div>
     <p class="pr-out" id="cc-out">Enter what you pay for one visit.</p>
   </div>
-  <p class="pr-cap">Nothing you enter leaves this page. Our ceramic coating is a 5 year coating. If wax costs you less over five years, it is the cheaper choice for you, and ceramic still saves you the repeat visits.</p>
+  <p class="pr-cap">Nothing you enter leaves this page.</p>
 </div>
+</details>
 <script>
 (function(){var $=function(i){return document.getElementById(i)},v=$('cc-veh'),w=$('cc-wax'),t=$('cc-times'),o=$('cc-out'),a=$('cc-yr'),b=$('cc-5'),bl=$('cc-5l'),c=$('cc-c'),cy=$('cc-cy'),cyl=$('cc-cyl'),d=$('cc-d'),dl=$('cc-dl');
 function m(n){return '$'+Math.round(n).toLocaleString('en-US')}
@@ -192,6 +183,28 @@ for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){set(this.
 document.documentElement.classList.add('pr-js');set('sedan');})();
 </script>
 </div></section>
+<section id="lasts" class="px-6 md:px-16 py-20 bg-[#0a0a0a] border-y border-white/10">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">DURABILITY</p>
+    <h2 class="h2 heading-font mb-4">How long ceramic coating lasts</h2>
+    <p class="text-white/70 max-w-2xl mb-10">Ours is a <strong class="text-white">5 year coating</strong>. Garage-kept cars last longer, and daily freeway drivers see more wear.</p>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="rounded-3xl border border-white/10 p-8"><p class="text-[#f0c869] text-xs tracking-[2px] mb-2">YEAR 1</p><p class="text-3xl font-semibold mb-2">Sharp bead</p></div>
+      <div class="rounded-3xl border border-white/10 p-8"><p class="text-[#f0c869] text-xs tracking-[2px] mb-2">YEARS 2–3</p><p class="text-3xl font-semibold mb-2">Still working</p></div>
+      <div class="rounded-3xl border border-white/10 p-8"><p class="text-[#f0c869] text-xs tracking-[2px] mb-2">YEARS 4–5+</p><p class="text-3xl font-semibold mb-2">Reassess</p></div>
+    </div>
+    <p class="text-white/45 text-sm mt-8">Ceramic is not chip armor. That is the <a class="underline text-white/70" href="/ppf">PPF packages</a>.</p>
+  </div>
+</section>
+<section class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
+  <h2 class="h2 heading-font mb-8">Why people coat the car</h2>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <article class="card rounded-3xl p-6"><h3 class="text-lg font-semibold mb-2">Gloss that lasts</h3><p class="text-white/65 text-sm">Years of shine, not weeks.</p></article>
+    <article class="card rounded-3xl p-6"><h3 class="text-lg font-semibold mb-2">Washes take less time</h3><p class="text-white/65 text-sm">Dirt has less to grab, so it rinses off easier.</p></article>
+    <article class="card rounded-3xl p-6"><h3 class="text-lg font-semibold mb-2">Sun and sap protection</h3><p class="text-white/65 text-sm">Bird bombs and tree sap rinse off before they etch.</p></article>
+    <article class="card rounded-3xl p-6"><h3 class="text-lg font-semibold mb-2">It finishes PPF</h3><p class="text-white/65 text-sm">Film stops chips. Coating on top makes water bead.</p></article>
+  </div>
+</section>
 <section id="reviews" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
   <h2 class="h2 heading-font mb-8">What a coating customer said</h2>
   <div style="max-width:640px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
@@ -202,12 +215,12 @@ document.documentElement.classList.add('pr-js');set('sedan');})();
 <section class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
   <h2 class="h2 heading-font mb-8">Ceramic FAQ</h2>
   <div class="grid md:grid-cols-2 gap-5">
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How much does ceramic coating cost in Fremont?</h3><p class="text-white/70 text-sm">Ceramic coating starts at $900 for a coupe, $1,000 for a sedan, and $1,200 for an SUV, with paint correction included. If your paint is already corrected, coating-only is by quote. We do not coat paint that needs correction, and we confirm the final price after we inspect the car.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How long does ceramic last here?</h3><p class="text-white/65 text-sm">Our ceramic coating is a 5 year coating. On sound paint, expect about 5 years of real hydrophobic behavior. Garage-kept cars last longer, daily 880 drivers see more wear, and we reassess instead of promising forever.</p></article>
+    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How much does ceramic coating cost in Fremont?</h3><p class="text-white/70 text-sm">From $900 for a coupe, $1,000 for a sedan, and $1,200 for an SUV, with paint correction included. Coating only is by quote.</p></article>
+    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">How long does ceramic last here?</h3><p class="text-white/65 text-sm">About 5 years on sound paint. Garage-kept cars last longer, and we reassess instead of promising forever.</p></article>
     <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Do I need PPF too?</h3><p class="text-white/65 text-sm">Ceramic is not chip armor. If freeway grit is the worry, film the impact zones first, then coat. Many Fremont jobs are that stack.</p></article>
-    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Is correction included?</h3><p class="text-white/65 text-sm">Yes. Paint correction is included in our ceramic coating price, and it comes before the coating. We do not coat paint that needs correction. If your paint is already corrected, ask about coating only, which we quote separately.</p></article>
+    <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Is correction included?</h3><p class="text-white/65 text-sm">Yes. Correction comes first and is in the price. We do not coat paint that needs it.</p></article>
     <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Do you document the coating?</h3><p class="text-white/65 text-sm">Yes. BTS photo and video of prep and application is part of how we work.</p></article>
-      <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Can ceramic coating protect restored headlights?</h3><p class="text-white/65 text-sm">It is one of the options we compare for keeping a restored lens clear, next to clear film. Read our <a class="underline text-white/85" href="/how-to-restore-headlights">headlight restoration guide</a> for how restoration and protection fit together.</p></article>
+      <article class="card rounded-3xl p-8"><h3 class="text-xl font-semibold mb-2">Can ceramic coating protect restored headlights?</h3><p class="text-white/65 text-sm">It is one option for keeping a restored lens clear. Read our <a class="underline text-white/85" href="/how-to-restore-headlights">headlight restoration guide</a>.</p></article>
 </div>
 </section>
 <section class="px-6 md:px-16 py-16 bg-[#0a0a0a] border-y border-white/10 text-center">
