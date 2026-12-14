@@ -245,3 +245,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): How long wax lasts, ask for the rated life (4-slide) (`docs/marketing/carousels/2026-12-13/4-slide-ask-for-the-rated-life.html`)
 - [ ] Carousel (Instagram): Rain doesn't wash your car, it spots it (10-slide) (`docs/marketing/carousels/2026-12-13/10-slide-rain-isnt-a-rinse.html`)
 - [ ] Carousel (Instagram): Matte wrap care, a matte finish can't be polished (9-slide) (`docs/marketing/carousels/2026-12-13/9-slide-matte-cant-be-polished.html`)
+- [ ] Carousel (Instagram): A fix-it ticket doesn't mean no tint (`docs/marketing/carousels/2026-12-14/1-slide-a-tint-ticket-isnt-the-end.html`)
+- [ ] Carousel (Instagram): Price ceramic per year, not per visit (`docs/marketing/carousels/2026-12-14/5-slide-price-ceramic-per-year.html`)
+- [ ] Carousel (Instagram): Wrap it, keep the paint (`docs/marketing/carousels/2026-12-14/10-slide-wrap-it-keep-the-paint.html`)
+- [ ] Carousel (Instagram): Booking more than one, the order matters (`docs/marketing/carousels/2026-12-14/9-slide-the-order-matters.html`)
