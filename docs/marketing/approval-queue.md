@@ -249,3 +249,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Price ceramic per year, not per visit (`docs/marketing/carousels/2026-12-14/5-slide-price-ceramic-per-year.html`)
 - [ ] Carousel (Instagram): Wrap it, keep the paint (`docs/marketing/carousels/2026-12-14/10-slide-wrap-it-keep-the-paint.html`)
 - [ ] Carousel (Instagram): Booking more than one, the order matters (`docs/marketing/carousels/2026-12-14/9-slide-the-order-matters.html`)
+- [ ] Carousel (Instagram): Clear film shows what's under it (`docs/marketing/carousels/2026-12-15/1-slide-film-shows-whats-under-it.html`)
+- [ ] Carousel (Instagram): Coilover ride height, start high (`docs/marketing/carousels/2026-12-15/5-slide-start-high-on-coilovers.html`)
+- [ ] Carousel (Instagram): Headlight restoration, seal it same day (`docs/marketing/carousels/2026-12-15/9-slide-seal-the-lens-same-day.html`)
+- [ ] Carousel (Instagram): S650 lowering springs, subframe one side at a time (`docs/marketing/carousels/2026-12-15/10-slide-drop-the-subframe-one-side.html`)
