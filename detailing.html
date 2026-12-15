@@ -56,6 +56,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
             <a href="/wraps" class="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"><span class="text-white text-sm font-medium tracking-normal normal-case">Custom wraps</span><span class="text-white/40 text-xs tracking-normal normal-case">Color change without paint</span></a>
             <a href="/detailing" class="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"><span class="text-white text-sm font-medium tracking-normal normal-case">Car detailing</span><span class="text-white/40 text-xs tracking-normal normal-case">Full detail or pick individual services</span></a>
             <a href="/mechanical" class="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"><span class="text-white text-sm font-medium tracking-normal normal-case">Mechanical services</span><span class="text-white/40 text-xs tracking-normal normal-case">Maintenance, inspection, diagnostic</span></a>
+            <a href="/auto-body" class="flex flex-col gap-0.5 px-4 py-3 rounded-xl hover:bg-white/5 transition-colors"><span class="text-white text-sm font-medium tracking-normal normal-case">Auto body and painting</span><span class="text-white/40 text-xs tracking-normal normal-case">Bumper repair, dent removal, paint</span></a>
           </div>
         </div>
       </div>
@@ -82,7 +83,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
   <a href="/events" onclick="toggleMenu()" class="block py-3 border-b border-white/5 text-zinc-300">EVENTS</a>
   </div>
 </nav>
-<header class="min-h-[60dvh] flex items-center pt-20 px-6 md:px-16">
+<header class="min-h-[60dvh] flex items-center pt-20 pb-14 px-6 md:px-16">
   <div class="max-w-6xl mx-auto w-full">
   <div class="max-w-3xl">
     <p class="text-xs tracking-[2px] text-white/60 mb-5">FREMONT · CAR DETAILING</p>
@@ -111,7 +112,7 @@ body{font-family:Inter,system-ui,sans-serif;background:#050505;color:#e4e4e7}
     <tr><td>Quick full detail<small>Lighter pass, inside and out</small></td><td class="p c-coupe">$95</td><td class="p c-sedan">$105</td><td class="p c-suv">$125</td></tr>
     <tr><td>Exterior</td><td class="p c-coupe">$85</td><td class="p c-sedan">$95</td><td class="p c-suv">$100</td></tr>
     <tr><td>Interior</td><td class="p c-coupe">$80</td><td class="p c-sedan">$90</td><td class="p c-suv">$100</td></tr>
-    <tr><td>Paint correction<small>Included in ceramic coating packages</small></td><td class="p c-coupe">$600</td><td class="p c-sedan">$700</td><td class="p c-suv">$800</td></tr>
+    <tr><td><a href="#paint-correction" class="underline">Paint correction</a><small>Included in ceramic coating packages</small></td><td class="p c-coupe">$600</td><td class="p c-sedan">$700</td><td class="p c-suv">$800</td></tr>
   </table>
 </div>
 <div class="pr-math c-scope" id="det-math" data-v="all" style="margin-top:28px">
@@ -156,11 +157,35 @@ document.documentElement.classList.add('pr-js');set('sedan');})();
           <li>Engine bay detailing</li>
           <li>Wheel and tire detail</li>
         </ul>
-        <p class="text-sm mt-4" style="color:#f0c869">Paint correction and <a href="#headlights" class="underline">headlight restoration</a> are separate services.</p>
+        <p class="text-sm mt-4" style="color:#f0c869"><a href="#paint-correction" class="underline">Paint correction</a> and <a href="#headlights" class="underline">headlight restoration</a> are separate services.</p>
       </div>
     </div>
   </div>
 </section>
+<section id="paint-correction" class="pr-band pr-alt"><div class="pr-in">
+<div class="pr-grid pr-2" style="align-items:center;gap:40px">
+  <div>
+    <p class="pr-eye">PAINT CORRECTION</p>
+    <h2 class="pr-h heading-font">Bring back the gloss</h2>
+    <p class="pr-lede" style="margin-bottom:24px">We polish the paint already on your car to remove defects like swirls and light scratches. It is a separate service from a detail, and it is included in our ceramic coating packages.</p>
+    <div class="pr-card">
+      <table class="pr-table"><tr><th>Vehicle</th><th class="p">Price</th></tr>
+        <tr><td>Coupe</td><td class="p">$600</td></tr>
+        <tr><td>Sedan</td><td class="p">$700</td></tr>
+        <tr><td>SUV</td><td class="p">$800</td></tr>
+      </table>
+      <p class="pr-fine">Final price confirmed after we inspect the car. Prices updated December 2026.</p>
+      <div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Request a quote</button></div>
+    </div>
+  </div>
+  <div style="max-width:340px;width:100%;margin:0 auto">
+    <button type="button" class="ig-play rounded-3xl w-full" data-ig="Dgi97D9hgik" data-title="Paint correction on a BMW M3" style="aspect-ratio:9/16;position:relative;display:block;padding:0;border:1px solid #5c4a12;overflow:hidden;cursor:pointer;background:#0a0a0a url('/images/detailing-paint-correction-cover.webp') center/cover no-repeat" aria-label="Play: Paint correction on a BMW M3">
+      <span style="position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:999px;background:#d4af37;color:#140f00;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.5)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
+    <p class="mt-4 text-center text-sm text-white/55">Tap to play · <a href="https://www.instagram.com/p/Dgi97D9hgik/" target="_blank" rel="noopener noreferrer" class="underline text-white/70">Open on Instagram</a></p>
+  </div>
+</div>
+</div></section>
 <section id="headlights" class="pr-band"><div class="pr-in">
 <p class="pr-eye">HEADLIGHT RESTORATION</p>
 <h2 class="pr-h heading-font">Clear headlights, sealed for the road</h2>
@@ -173,6 +198,20 @@ document.documentElement.classList.add('pr-js');set('sedan');})();
 <p class="pr-fine">Prices are starting points. Heavy oxidation, deep scratches, or peeling factory coating can raise the price, and we tell you before we start. Prefer to do it yourself? Read our <a class="underline" href="/how-to-restore-headlights">headlight restoration guide</a>.</p>
 <div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Request a headlight quote</button></div>
 </div></section>
+<section id="our-work" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
+  <p class="text-xs tracking-[3px] text-[#f0c869] mb-3">FROM THE SHOP</p>
+  <h2 class="h2 heading-font mb-3">Watch a full detail</h2>
+  <p class="text-white/65 max-w-2xl mb-8">See what a full detail looks like before you book.</p>
+  <div style="max-width:340px;margin:0 auto;width:100%">
+    <button type="button" class="ig-play rounded-3xl w-full" data-ig="DgwXwL8sBxZ" data-title="Full car detail on a Jeep Wrangler Rubicon" style="aspect-ratio:9/16;position:relative;display:block;padding:0;border:1px solid #5c4a12;overflow:hidden;cursor:pointer;background:#0a0a0a url('/images/detailing-jeep-rubicon-cover.webp') center/cover no-repeat" aria-label="Play: Full car detail on a Jeep Wrangler Rubicon">
+      <span style="position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:999px;background:#d4af37;color:#140f00;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.5)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
+    <p class="mt-4 text-center text-sm text-white/55">Tap to play · <a href="https://www.instagram.com/p/DgwXwL8sBxZ/" target="_blank" rel="noopener noreferrer" class="underline text-white/70">Open on Instagram</a></p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('.ig-play').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.instagram.com/p/'+b.dataset.ig+'/embed/';f.title=b.dataset.title+' on Instagram';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;f.loading='lazy';f.style.cssText='width:100%;height:min(720px,calc(100dvh - 120px));min-height:560px;border:0;border-radius:24px;background:#111';b.replaceWith(f)})});
+</script>
 <section id="reviews" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">
   <h2 class="h2 heading-font mb-8">What detailing customers say</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
@@ -206,7 +245,7 @@ document.documentElement.classList.add('pr-js');set('sedan');})();
   <div>
     <div class="font-black text-2xl tracking-[-1px] leading-none">ENDLESS</div>
     <div class="text-[9px] tracking-[2.5px] text-zinc-400">AUTO COLLECTION</div>
-    <p class="text-white/55 mt-3 max-w-sm">PPF, ceramic coating, window tint, wraps, detailing, and mechanical services in Fremont. Hand-picked partnerships for everything else.</p>
+    <p class="text-white/55 mt-3 max-w-sm">PPF, ceramic coating, window tint, wraps, detailing, mechanical, and auto body services in Fremont. Hand-picked partnerships for everything else.</p>
   </div>
   <div class="text-white/80 md:text-right">
     <p><strong>41907 Albrae St</strong><br>Fremont, CA 94538<br>By appointment only</p>
