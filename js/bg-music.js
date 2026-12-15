@@ -5,9 +5,9 @@
 
   var audio = document.createElement('audio');
   audio.id = 'bg-music';
-  audio.src = SRC;
   audio.loop = true;
-  audio.preload = 'metadata';
+  audio.preload = 'none';
+  function ensureSrc() { if (!audio.getAttribute('src')) audio.src = SRC; }
   document.body.appendChild(audio);
 
   var savedTime = parseFloat(localStorage.getItem(TIME_KEY));
@@ -42,6 +42,7 @@
 
   btn.addEventListener('click', function () {
     if (audio.paused) {
+      ensureSrc();
       audio.play().catch(function () {});
     } else {
       audio.pause();
@@ -52,6 +53,7 @@
   render();
 
   function tryAutoPlay() {
+    ensureSrc();
     audio.play().then(function () {
       document.removeEventListener('click', tryAutoPlay);
       document.removeEventListener('keydown', tryAutoPlay);
@@ -61,7 +63,7 @@
 
   var wasPlaying = localStorage.getItem(PLAYING_KEY);
   if (wasPlaying === '1' || wasPlaying === null) {
-    tryAutoPlay();
+    if (wasPlaying === '1') tryAutoPlay();
     document.addEventListener('click', tryAutoPlay);
     document.addEventListener('keydown', tryAutoPlay);
     document.addEventListener('touchstart', tryAutoPlay);
