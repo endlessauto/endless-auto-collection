@@ -195,7 +195,22 @@ document.documentElement.classList.add('pr-js');set('sedan');})();
   <div class="pr-card"><p class="pr-name" style="margin-top:34px">Both headlights<br>Ceramic coat</p><div class="pr-big"><small style="font-size:14px;letter-spacing:2px;color:rgba(255,255,255,.5)">FROM </small>$100</div><p class="pr-note">Restored, then sealed with a ceramic coating.</p></div>
   <div class="pr-card"><p class="pr-name" style="margin-top:34px">Single headlight</p><div class="pr-big"><small style="font-size:14px;letter-spacing:2px;color:rgba(255,255,255,.5)">FROM </small>$65</div><p class="pr-note">One lens, when only one needs the work.</p></div>
 </div>
-<p class="pr-fine">Prices are starting points. Heavy oxidation, deep scratches, or peeling factory coating can raise the price, and we tell you before we start. Prefer to do it yourself? Read our <a class="underline" href="/how-to-restore-headlights">headlight restoration guide</a>.</p>
+<div class="hl-how" style="margin-top:32px;border:1px solid #222;border-radius:24px;background:#0a0a0a;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center">
+  <button type="button" id="hl-play" style="position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;cursor:pointer;background:#000 url('/images/guides/headlight-restoration-thumb.jpg') center/cover no-repeat" aria-label="Play: How to restore your yellow headlights, an easy walk-through">
+    <span style="position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:999px;background:#d4af37;color:#140f00;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.5)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+  </button>
+  <div style="padding:28px">
+    <p class="pr-eye">BEHIND THE WORK</p>
+    <p class="pr-name" style="margin-top:0">See how a headlight gets restored</p>
+    <p class="pr-note">Watch the walk-through: why lenses turn yellow, the sanding and polishing steps, and how to protect the lens afterward.</p>
+    <div class="mt-5 flex gap-3 flex-wrap"><a href="/how-to-restore-headlights" class="px-6 py-3 rounded-2xl border border-white/20" style="display:inline-block">Read the full guide →</a></div>
+  </div>
+</div>
+<script>
+(function(){var b=document.getElementById('hl-play');if(!b)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/G7QD7uAAsQY?rel=0';f.title='How To Restore Your Yellow Headlights | Easy Walk-Through';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.className='block w-full aspect-video';f.style.border='0';b.replaceWith(f)})})();
+</script>
+<style>@media(max-width:760px){.hl-how{grid-template-columns:1fr!important}#headlights .pr-name{margin-top:12px!important}}</style>
+<p class="pr-fine">Prices are starting points. Heavy oxidation, deep scratches, or peeling factory coating can raise the price, and we tell you before we start.</p>
 <div class="pr-cta"><button onclick="openQuote()" class="btn px-8 py-3 rounded-2xl">Request a headlight quote</button></div>
 </div></section>
 <section id="our-work" class="px-6 md:px-16 py-16 max-w-6xl mx-auto">

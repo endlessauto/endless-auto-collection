@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@media (min-width:768px) and (max-width:1023px){
+#navbar .max-w-6xl>.md\:flex{display:none}
+#navbar #menu-btn{display:inline-block}
+#navbar #mobile-menu:not(.hidden){display:block}
+}
+#navbar .btn{white-space:nowrap}
