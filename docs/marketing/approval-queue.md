@@ -253,3 +253,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Coilover ride height, start high (`docs/marketing/carousels/2026-12-15/5-slide-start-high-on-coilovers.html`)
 - [ ] Carousel (Instagram): Headlight restoration, seal it same day (`docs/marketing/carousels/2026-12-15/9-slide-seal-the-lens-same-day.html`)
 - [ ] Carousel (Instagram): S650 lowering springs, subframe one side at a time (`docs/marketing/carousels/2026-12-15/10-slide-drop-the-subframe-one-side.html`)
+- [ ] Carousel (Instagram): Escalade brake job, Tahoe trips and rusty rotors (`docs/marketing/carousels/2026-12-16/10-slide-tahoe-trips-rusty-rotors.html`)
+- [ ] Carousel (Instagram): Brake grinding means inspect, not guess (`docs/marketing/carousels/2026-12-16/4-slide-brake-noise-means-inspect.html`)
+- [ ] Carousel (Instagram): Before the G35 roof gets paint, the setup (`docs/marketing/carousels/2026-12-16/9-slide-the-setup-comes-first.html`)
+- [ ] Carousel (Instagram): We practice on our own car first (`docs/marketing/carousels/2026-12-16/1-slide-practice-on-our-own-car.html`)
