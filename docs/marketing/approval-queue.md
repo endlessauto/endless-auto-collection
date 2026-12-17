@@ -257,3 +257,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Brake grinding means inspect, not guess (`docs/marketing/carousels/2026-12-16/4-slide-brake-noise-means-inspect.html`)
 - [ ] Carousel (Instagram): Before the G35 roof gets paint, the setup (`docs/marketing/carousels/2026-12-16/9-slide-the-setup-comes-first.html`)
 - [ ] Carousel (Instagram): We practice on our own car first (`docs/marketing/carousels/2026-12-16/1-slide-practice-on-our-own-car.html`)
+- [ ] Carousel (Instagram): PPF stops chips, and what it doesn't do (`docs/marketing/carousels/2026-12-17/10-slide-what-ppf-wont-stop.html`)
+- [ ] Carousel (Instagram): Polish it or paint it, which job your damage needs (`docs/marketing/carousels/2026-12-17/9-slide-polish-it-or-paint-it.html`)
+- [ ] Carousel (Instagram): The menu price is the start, condition sets the rest (`docs/marketing/carousels/2026-12-17/4-slide-condition-sets-the-price.html`)
+- [ ] Carousel (Instagram): Factory privacy glass still lets the heat in (`docs/marketing/carousels/2026-12-17/1-slide-privacy-glass-lets-heat-in.html`)
