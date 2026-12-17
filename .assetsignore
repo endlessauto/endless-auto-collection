@@ -23,7 +23,7 @@ css/tailwind.src.css
 worker.js
 game.js
 raffle.js
-potluck.js
+/potluck.js
 trivia-questions.js
 panel/
 /analytics.js
