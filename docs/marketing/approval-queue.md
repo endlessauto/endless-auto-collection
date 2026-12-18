@@ -261,3 +261,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): Polish it or paint it, which job your damage needs (`docs/marketing/carousels/2026-12-17/9-slide-polish-it-or-paint-it.html`)
 - [ ] Carousel (Instagram): The menu price is the start, condition sets the rest (`docs/marketing/carousels/2026-12-17/4-slide-condition-sets-the-price.html`)
 - [ ] Carousel (Instagram): Factory privacy glass still lets the heat in (`docs/marketing/carousels/2026-12-17/1-slide-privacy-glass-lets-heat-in.html`)
+- [ ] Carousel (Instagram): a 2013 Cayenne battery is under the driver's seat (`docs/marketing/carousels/2026-12-18/1-slide-cayenne-battery-under-the-seat.html`)
+- [ ] Carousel (Instagram): a 2021 Highlander review named two people (`docs/marketing/carousels/2026-12-18/5-slide-a-review-with-two-names.html`)
+- [ ] Carousel (Instagram): three people, six hats (`docs/marketing/carousels/2026-12-18/10-slide-three-people-six-hats.html`)
+- [ ] Carousel (Instagram): how to read auto shop reviews (`docs/marketing/carousels/2026-12-18/9-slide-read-reviews-for-the-job.html`)
