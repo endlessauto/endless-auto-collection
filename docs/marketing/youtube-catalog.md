@@ -7,9 +7,9 @@ Latest upload: 2026-12-17. Refreshed by `scripts/refresh_youtube_catalog.py` (pu
 
 | Posted | Title | Views | ID |
 |--------|-------|-------|----|
-| 2026-12-16 | NorCal Racing Car Meet in the Bay Area \| No Commentary | 97 | 8GOCN3-y68I |
-| 2026-12-08 | Friendsgiving Car Meet in Fremont \| Potluck and Raffles | 56 | XOWEE6dQV3s |
-| 2026-12-06 | Eleanor Mustang + 550 Spyder at Our Friendsgiving \| Bay Area Friendsgiving | 21 | oSZz4RO1YTU |
+| 2026-12-16 | NorCal Racing Car Meet in the Bay Area \| No Commentary | 157 | 8GOCN3-y68I |
+| 2026-12-08 | Friendsgiving Car Meet in Fremont \| Potluck and Raffles | 61 | XOWEE6dQV3s |
+| 2026-12-06 | Eleanor Mustang + 550 Spyder at Our Friendsgiving \| Bay Area Friendsgiving | 24 | oSZz4RO1YTU |
 | 2026-12-05 | Indecent Porsche 911 Widebody \| Car Accident at SEMA | 296 | Xvd5uglE3V4 |
 | 2026-12-04 | We Expected Nothing From This AMG GT R Photoshoot \| Rent this car from StillPoint Auto | 94 | Pk_TPK40Gzc |
 | 2026-12-03 | Meeting Liberty Walk's Kato at SEMA 2026 \| Last Day before Indecent Collaboration | 688 | kARoigvxGJk |
@@ -39,21 +39,21 @@ Latest upload: 2026-12-17. Refreshed by `scripts/refresh_youtube_catalog.py` (pu
 
 | Posted | Title | Views | ID |
 |--------|-------|-------|----|
-| 2026-12-17 | 2013 Porsche Cayenne Battery Replacement \| Under the Driver’s Seat? #porsche #fremont #automobile | 1172 | zeH6kikelw0 |
-| 2026-12-16 | I Waited 5 Years to Buy This… My First Paint Setup 🔧 #fremontca #bayareacars #aircompressor | 1029 | dPlmXc-M9zM |
-| 2026-12-16 | This Jeep Brought the Vacation Home 😳 \| Full Detail #fremontca #bayareacars #detailing | 1223 | CS_wvbkZC3U |
-| 2026-12-16 | Day in the Life of a 3-Man Automotive Startup 🛠️ #shorts #startup #automobile #fremont | 849 | jOFTt49p9Qk |
-| 2026-12-14 | Still Using Rattle Cans? My First DIY Paint Setup 🛠️ #autoshop #fremont #painting | 1058 | AgT6Qgz906Q |
+| 2026-12-17 | 2013 Porsche Cayenne Battery Replacement \| Under the Driver’s Seat? #porsche #fremont #automobile | 1271 | zeH6kikelw0 |
+| 2026-12-16 | I Waited 5 Years to Buy This… My First Paint Setup 🔧 #fremontca #bayareacars #aircompressor | 1034 | dPlmXc-M9zM |
+| 2026-12-16 | This Jeep Brought the Vacation Home 😳 \| Full Detail #fremontca #bayareacars #detailing | 1253 | CS_wvbkZC3U |
+| 2026-12-16 | Day in the Life of a 3-Man Automotive Startup 🛠️ #shorts #startup #automobile #fremont | 967 | jOFTt49p9Qk |
+| 2026-12-14 | Still Using Rattle Cans? My First DIY Paint Setup 🛠️ #autoshop #fremont #painting | 1063 | AgT6Qgz906Q |
 | 2026-12-12 | Tahoe Trips Taking a Toll? Rusty Escalade Brake Rotors and worn out brake pads🔧 | 1601 | RArQxuOsTzc |
 | 2026-12-11 | This Bumper’s Old Bondo Was Peeling Off \| Fremont Bumper Repair | 1522 | AKVHTHi4Lzc |
 | 2026-12-10 | This Jeep Rubicon Needed a Post-Vacation Reset \| Full Car Detailing in Fremont #cardetailing | 356 | rCws-7H4zGk |
 | 2026-12-10 | This Lexus Bumper Looked Beyond Repair 👀 \| Before & After #fremontca | 1963 | hIMbmdwoJ20 |
 | 2026-12-10 | Big Tires, Hidden Grime—This Jeep Rubicon Needed a Full Detail in Fremont California | 371 | Q0UxhOMmbQQ |
 | 2026-12-08 | Severely UV-Damaged G35 Headlights Restored #fremontca #bayarea | 1949 | hNSCTAO-Qbs |
-| 2026-12-08 | Don’t Forget Your Rear Differetial flush! 🔧 Nissan 370Z Oil Change & Diff Service #shorts | 1860 | b5XS8GMRFYM |
+| 2026-12-08 | Don’t Forget Your Rear Differetial flush! 🔧 Nissan 370Z Oil Change & Diff Service #shorts | 1861 | b5XS8GMRFYM |
 | 2026-12-06 | Huge Bumper Dent Repaired & Repainted \| Fremont, CA #endlessautocollection #autobody #painting | 615 | W_2wUtwg-I4 |
 | 2026-12-05 | BMW M3 Refresh in Fremont 🔥 Paint Correction, Tint & More \| One Stop Shop #fremont #autoshop | 1182 | rq39k3EabHo |
-| 2026-12-05 | 2018 Mercedes-AMG GT R Door Won’t Open From Inside? Door Panel Removal & Fix #fremontca | 1978 | Hk7piGrbUq0 |
+| 2026-12-05 | 2018 Mercedes-AMG GT R Door Won’t Open From Inside? Door Panel Removal & Fix #fremontca | 1983 | Hk7piGrbUq0 |
 | 2026-12-04 | POV: You need a track car but you’ve been playing too much GTA 😭🎮 #carrental #trackday | 1416 | 52yz-YqvKyo |
 | 2026-12-03 | Bay Area Garage Goals 🏁 Classic Cars & Thanksgiving with Endless Auto Collection #bayarea | 1156 | nZL0nNuUD4c |
 | 2026-12-02 | Our First Endless Giving 🎉 Thank You + Raffle Winners! #fremont #ca | 965 | rIBxl6SUp7g |
