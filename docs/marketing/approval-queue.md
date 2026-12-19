@@ -265,3 +265,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): a 2021 Highlander review named two people (`docs/marketing/carousels/2026-12-18/5-slide-a-review-with-two-names.html`)
 - [ ] Carousel (Instagram): three people, six hats (`docs/marketing/carousels/2026-12-18/10-slide-three-people-six-hats.html`)
 - [ ] Carousel (Instagram): how to read auto shop reviews (`docs/marketing/carousels/2026-12-18/9-slide-read-reviews-for-the-job.html`)
+- [ ] Carousel (Instagram): 1-slide: peeling paint goes back to bare plastic first (`docs/marketing/carousels/2026-12-19/1-slide-back-to-bare-plastic.html`)
+- [ ] Carousel (Instagram): 5-slide: plan the day the wrap comes off (`docs/marketing/carousels/2026-12-19/5-slide-plan-the-day-it-comes-off.html`)
+- [ ] Carousel (Instagram): 8-slide: the gloss starts before the coating (`docs/marketing/carousels/2026-12-19/8-slide-correction-before-coating.html`)
+- [ ] Carousel (Instagram): 10-slide: tint percentage counts light, not heat (`docs/marketing/carousels/2026-12-19/10-slide-percentage-counts-light.html`)
