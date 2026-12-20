@@ -269,3 +269,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: plan the day the wrap comes off (`docs/marketing/carousels/2026-12-19/5-slide-plan-the-day-it-comes-off.html`)
 - [ ] Carousel (Instagram): 8-slide: the gloss starts before the coating (`docs/marketing/carousels/2026-12-19/8-slide-correction-before-coating.html`)
 - [ ] Carousel (Instagram): 10-slide: tint percentage counts light, not heat (`docs/marketing/carousels/2026-12-19/10-slide-percentage-counts-light.html`)
+- [ ] Carousel (Instagram): 1-slide: when water stops beading, the wax is thin (`docs/marketing/carousels/2026-12-20/1-slide-when-water-stops-beading.html`)
+- [ ] Carousel (Instagram): 5-slide: PPF aftercare, wash the film like coated paint (`docs/marketing/carousels/2026-12-20/5-slide-wash-film-like-coated-paint.html`)
+- [ ] Carousel (Instagram): 9-slide: bird droppings, bugs and sap can't wait for wash day (`docs/marketing/carousels/2026-12-20/9-slide-some-spots-cant-wait.html`)
+- [ ] Carousel (Instagram): 10-slide: ceramic aftercare, year one isn't year four (`docs/marketing/carousels/2026-12-20/10-slide-year-one-isnt-year-four.html`)
