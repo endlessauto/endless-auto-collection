@@ -1,13 +1,13 @@
 # YouTube catalog — @EndlessAutoworks
 
 Channel: https://www.youtube.com/@EndlessAutoworks
-Latest upload: 2026-12-19. Refreshed by `scripts/refresh_youtube_catalog.py` (public view counts from the channel RSS feed; older rows are kept when they leave the feed).
+Latest upload: 2026-12-20. Refreshed by `scripts/refresh_youtube_catalog.py` (public view counts from the channel RSS feed; older rows are kept when they leave the feed).
 
 ## Long-form
 
 | Posted | Title | Views | ID |
 |--------|-------|-------|----|
-| 2026-12-16 | NorCal Racing Car Meet in the Bay Area \| No Commentary | 195 | 8GOCN3-y68I |
+| 2026-12-16 | NorCal Racing Car Meet in the Bay Area \| No Commentary | 201 | 8GOCN3-y68I |
 | 2026-12-08 | Friendsgiving Car Meet in Fremont \| Potluck and Raffles | 62 | XOWEE6dQV3s |
 | 2026-12-06 | Eleanor Mustang + 550 Spyder at Our Friendsgiving \| Bay Area Friendsgiving | 25 | oSZz4RO1YTU |
 | 2026-12-05 | Indecent Porsche 911 Widebody \| Car Accident at SEMA | 296 | Xvd5uglE3V4 |
@@ -39,20 +39,21 @@ Latest upload: 2026-12-19. Refreshed by `scripts/refresh_youtube_catalog.py` (pu
 
 | Posted | Title | Views | ID |
 |--------|-------|-------|----|
-| 2026-12-19 | Dust in Your Car Paint? MIRKA denibbing Removal Trick #fremontca #automobile | 1279 | ajOy3UsnlyM |
-| 2026-12-18 | Darker Tint ≠ Better Protection? Ceramic Window Tint Explained #fremontca #windowtint #ceramictint | 1126 | SzTJTGgFx0A |
-| 2026-12-17 | 2013 Porsche Cayenne Battery Replacement \| Under the Driver’s Seat? #porsche #fremont #automobile | 1352 | zeH6kikelw0 |
-| 2026-12-16 | I Waited 5 Years to Buy This… My First Paint Setup 🔧 #fremontca #bayareacars #aircompressor | 1055 | dPlmXc-M9zM |
+| 2026-12-20 | Roof Rust at the Windshield… I’m Taking This On DIY #fremontca #bayareacars #rust #painting | 1319 | o6n4WMti-Gc |
+| 2026-12-19 | Dust in Your Car Paint? MIRKA denibbing Removal Trick #fremontca #automobile | 1442 | ajOy3UsnlyM |
+| 2026-12-18 | Darker Tint ≠ Better Protection? Ceramic Window Tint Explained #fremontca #windowtint #ceramictint | 1217 | SzTJTGgFx0A |
+| 2026-12-17 | 2013 Porsche Cayenne Battery Replacement \| Under the Driver’s Seat? #porsche #fremont #automobile | 1381 | zeH6kikelw0 |
+| 2026-12-16 | I Waited 5 Years to Buy This… My First Paint Setup 🔧 #fremontca #bayareacars #aircompressor | 1056 | dPlmXc-M9zM |
 | 2026-12-16 | This Jeep Brought the Vacation Home 😳 \| Full Detail #fremontca #bayareacars #detailing | 1256 | CS_wvbkZC3U |
-| 2026-12-16 | Day in the Life of a 3-Man Automotive Startup 🛠️ #shorts #startup #automobile #fremont | 1005 | jOFTt49p9Qk |
+| 2026-12-16 | Day in the Life of a 3-Man Automotive Startup 🛠️ #shorts #startup #automobile #fremont | 1006 | jOFTt49p9Qk |
 | 2026-12-14 | Still Using Rattle Cans? My First DIY Paint Setup 🛠️ #autoshop #fremont #painting | 1065 | AgT6Qgz906Q |
-| 2026-12-12 | Tahoe Trips Taking a Toll? Rusty Escalade Brake Rotors and worn out brake pads🔧 | 1612 | RArQxuOsTzc |
-| 2026-12-11 | This Bumper’s Old Bondo Was Peeling Off \| Fremont Bumper Repair | 1523 | AKVHTHi4Lzc |
+| 2026-12-12 | Tahoe Trips Taking a Toll? Rusty Escalade Brake Rotors and worn out brake pads🔧 | 1614 | RArQxuOsTzc |
+| 2026-12-11 | This Bumper’s Old Bondo Was Peeling Off \| Fremont Bumper Repair | 1524 | AKVHTHi4Lzc |
 | 2026-12-10 | This Jeep Rubicon Needed a Post-Vacation Reset \| Full Car Detailing in Fremont #cardetailing | 356 | rCws-7H4zGk |
 | 2026-12-10 | This Lexus Bumper Looked Beyond Repair 👀 \| Before & After #fremontca | 1968 | hIMbmdwoJ20 |
 | 2026-12-10 | Big Tires, Hidden Grime—This Jeep Rubicon Needed a Full Detail in Fremont California | 371 | Q0UxhOMmbQQ |
-| 2026-12-08 | Severely UV-Damaged G35 Headlights Restored #fremontca #bayarea | 1955 | hNSCTAO-Qbs |
-| 2026-12-08 | Don’t Forget Your Rear Differetial flush! 🔧 Nissan 370Z Oil Change & Diff Service #shorts | 1868 | b5XS8GMRFYM |
+| 2026-12-08 | Severely UV-Damaged G35 Headlights Restored #fremontca #bayarea | 1961 | hNSCTAO-Qbs |
+| 2026-12-08 | Don’t Forget Your Rear Differetial flush! 🔧 Nissan 370Z Oil Change & Diff Service #shorts | 1869 | b5XS8GMRFYM |
 | 2026-12-06 | Huge Bumper Dent Repaired & Repainted \| Fremont, CA #endlessautocollection #autobody #painting | 616 | W_2wUtwg-I4 |
 | 2026-12-05 | BMW M3 Refresh in Fremont 🔥 Paint Correction, Tint & More \| One Stop Shop #fremont #autoshop | 1182 | rq39k3EabHo |
 | 2026-12-05 | 2018 Mercedes-AMG GT R Door Won’t Open From Inside? Door Panel Removal & Fix #fremontca | 1983 | Hk7piGrbUq0 |
