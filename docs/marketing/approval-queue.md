@@ -273,3 +273,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: PPF aftercare, wash the film like coated paint (`docs/marketing/carousels/2026-12-20/5-slide-wash-film-like-coated-paint.html`)
 - [ ] Carousel (Instagram): 9-slide: bird droppings, bugs and sap can't wait for wash day (`docs/marketing/carousels/2026-12-20/9-slide-some-spots-cant-wait.html`)
 - [ ] Carousel (Instagram): 10-slide: ceramic aftercare, year one isn't year four (`docs/marketing/carousels/2026-12-20/10-slide-year-one-isnt-year-four.html`)
+- [ ] Carousel (Instagram): 1-slide: wax is enough, if you keep reapplying it (`docs/marketing/carousels/2026-12-21/1-slide-wax-is-enough-if-you-reapply.html`)
+- [ ] Carousel (Instagram): 5-slide: ceramic coating or ceramic tint, paint or glass (`docs/marketing/carousels/2026-12-21/5-slide-paint-or-glass.html`)
+- [ ] Carousel (Instagram): 9-slide: paint protection, wrap or tint, five questions in order (`docs/marketing/carousels/2026-12-21/9-slide-five-questions-in-order.html`)
+- [ ] Carousel (Instagram): 10-slide: ceramic coating vs PPF, line by line (`docs/marketing/carousels/2026-12-21/10-slide-ceramic-vs-ppf-line-by-line.html`)
