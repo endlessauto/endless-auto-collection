@@ -277,3 +277,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: ceramic coating or ceramic tint, paint or glass (`docs/marketing/carousels/2026-12-21/5-slide-paint-or-glass.html`)
 - [ ] Carousel (Instagram): 9-slide: paint protection, wrap or tint, five questions in order (`docs/marketing/carousels/2026-12-21/9-slide-five-questions-in-order.html`)
 - [ ] Carousel (Instagram): 10-slide: ceramic coating vs PPF, line by line (`docs/marketing/carousels/2026-12-21/10-slide-ceramic-vs-ppf-line-by-line.html`)
+- [ ] Carousel (Instagram): 1-slide: paint over rust and the rust keeps going (`docs/marketing/carousels/2026-12-22/1-slide-paint-over-rust.html`)
+- [ ] Carousel (Instagram): 5-slide: why we tint the whole car in one visit (`docs/marketing/carousels/2026-12-22/5-slide-tint-the-car-in-one-visit.html`)
+- [ ] Carousel (Instagram): 9-slide: F80 M3 diff bushings, small parts and a big job (`docs/marketing/carousels/2026-12-22/9-slide-small-bushings-big-job.html`)
+- [ ] Carousel (Instagram): 10-slide: dust in fresh paint, sand the speck and not the panel (`docs/marketing/carousels/2026-12-22/10-slide-sand-the-speck-not-the-panel.html`)
