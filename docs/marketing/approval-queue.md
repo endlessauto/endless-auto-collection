@@ -281,3 +281,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: why we tint the whole car in one visit (`docs/marketing/carousels/2026-12-22/5-slide-tint-the-car-in-one-visit.html`)
 - [ ] Carousel (Instagram): 9-slide: F80 M3 diff bushings, small parts and a big job (`docs/marketing/carousels/2026-12-22/9-slide-small-bushings-big-job.html`)
 - [ ] Carousel (Instagram): 10-slide: dust in fresh paint, sand the speck and not the panel (`docs/marketing/carousels/2026-12-22/10-slide-sand-the-speck-not-the-panel.html`)
+- [ ] Carousel (Instagram): 1-slide: a bad door handle doesn't mean a new door (`docs/marketing/carousels/2026-12-23/1-slide-bad-handle-not-a-new-door.html`)
+- [ ] Carousel (Instagram): 5-slide: this tint customer picked the lightest shade (`docs/marketing/carousels/2026-12-23/5-slide-they-picked-the-lightest.html`)
+- [ ] Carousel (Instagram): 9-slide: roof rust at the windshield, the glass is in the way (`docs/marketing/carousels/2026-12-23/9-slide-the-glass-is-in-the-way.html`)
+- [ ] Carousel (Instagram): 10-slide: F80 M3 coilovers, the kit isn't the whole job (`docs/marketing/carousels/2026-12-23/10-slide-the-kit-isnt-the-whole-job.html`)
