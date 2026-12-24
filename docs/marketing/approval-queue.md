@@ -285,3 +285,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: this tint customer picked the lightest shade (`docs/marketing/carousels/2026-12-23/5-slide-they-picked-the-lightest.html`)
 - [ ] Carousel (Instagram): 9-slide: roof rust at the windshield, the glass is in the way (`docs/marketing/carousels/2026-12-23/9-slide-the-glass-is-in-the-way.html`)
 - [ ] Carousel (Instagram): 10-slide: F80 M3 coilovers, the kit isn't the whole job (`docs/marketing/carousels/2026-12-23/10-slide-the-kit-isnt-the-whole-job.html`)
+- [ ] Carousel (Instagram): 1-slide: tint doesn't have to block your signal (`docs/marketing/carousels/2026-12-24/1-slide-tint-doesnt-block-signal.html`)
+- [ ] Carousel (Instagram): 5-slide: what a full detail leaves out (`docs/marketing/carousels/2026-12-24/5-slide-what-a-full-detail-leaves-out.html`)
+- [ ] Carousel (Instagram): 9-slide: five quick fixes that come back (`docs/marketing/carousels/2026-12-24/9-slide-shortcuts-that-come-back.html`)
+- [ ] Carousel (Instagram): 10-slide: what window tint won't do for your paint (`docs/marketing/carousels/2026-12-24/10-slide-tint-stops-at-the-glass.html`)
