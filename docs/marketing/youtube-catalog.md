@@ -1,13 +1,13 @@
 # YouTube catalog — @EndlessAutoworks
 
 Channel: https://www.youtube.com/@EndlessAutoworks
-Latest upload: 2026-12-23. Refreshed by `scripts/refresh_youtube_catalog.py` (public view counts from the channel RSS feed; older rows are kept when they leave the feed).
+Latest upload: 2026-12-24. Refreshed by `scripts/refresh_youtube_catalog.py` (public view counts from the channel RSS feed; older rows are kept when they leave the feed).
 
 ## Long-form
 
 | Posted | Title | Views | ID |
 |--------|-------|-------|----|
-| 2026-12-16 | NorCal Racing Car Meet in the Bay Area \| No Commentary | 208 | 8GOCN3-y68I |
+| 2026-12-16 | NorCal Racing Car Meet in the Bay Area \| No Commentary | 210 | 8GOCN3-y68I |
 | 2026-12-08 | Friendsgiving Car Meet in Fremont \| Potluck and Raffles | 68 | XOWEE6dQV3s |
 | 2026-12-06 | Eleanor Mustang + 550 Spyder at Our Friendsgiving \| Bay Area Friendsgiving | 25 | oSZz4RO1YTU |
 | 2026-12-05 | Indecent Porsche 911 Widebody \| Car Accident at SEMA | 296 | Xvd5uglE3V4 |
@@ -39,14 +39,15 @@ Latest upload: 2026-12-23. Refreshed by `scripts/refresh_youtube_catalog.py` (pu
 
 | Posted | Title | Views | ID |
 |--------|-------|-------|----|
-| 2026-12-23 | Hired for 1 Job… Unlocked 5 More 😂 #shorts | 1046 | 0DUVLFRukkQ |
-| 2026-12-22 | Window Tint Is More Than Just Privacy 👀 #fremontca #ceramic #windowtint | 1048 | eInCjQrlR14 |
-| 2026-12-20 | Roof Rust at the Windshield… I’m Taking This On DIY #fremontca #bayareacars #rust #painting | 1746 | o6n4WMti-Gc |
-| 2026-12-19 | Dust in Your Car Paint? MIRKA denibbing Removal Trick #fremontca #automobile | 1525 | ajOy3UsnlyM |
-| 2026-12-18 | Darker Tint ≠ Better Protection? Ceramic Window Tint Explained #fremontca #windowtint #ceramictint | 1253 | SzTJTGgFx0A |
-| 2026-12-17 | 2013 Porsche Cayenne Battery Replacement \| Under the Driver’s Seat? #porsche #fremont #automobile | 1416 | zeH6kikelw0 |
+| 2026-12-24 | These BMW M3 Wheels Were BLACK?! 😳  #fremontca #automobile #detailing | 638 | ZDtlEQACJgI |
+| 2026-12-23 | Hired for 1 Job… Unlocked 5 More 😂 #shorts | 1070 | 0DUVLFRukkQ |
+| 2026-12-22 | Window Tint Is More Than Just Privacy 👀 #fremontca #ceramic #windowtint | 1063 | eInCjQrlR14 |
+| 2026-12-20 | Roof Rust at the Windshield… I’m Taking This On DIY #fremontca #bayareacars #rust #painting | 1767 | o6n4WMti-Gc |
+| 2026-12-19 | Dust in Your Car Paint? MIRKA denibbing Removal Trick #fremontca #automobile | 1553 | ajOy3UsnlyM |
+| 2026-12-18 | Darker Tint ≠ Better Protection? Ceramic Window Tint Explained #fremontca #windowtint #ceramictint | 1256 | SzTJTGgFx0A |
+| 2026-12-17 | 2013 Porsche Cayenne Battery Replacement \| Under the Driver’s Seat? #porsche #fremont #automobile | 1424 | zeH6kikelw0 |
 | 2026-12-16 | I Waited 5 Years to Buy This… My First Paint Setup 🔧 #fremontca #bayareacars #aircompressor | 1058 | dPlmXc-M9zM |
-| 2026-12-16 | This Jeep Brought the Vacation Home 😳 \| Full Detail #fremontca #bayareacars #detailing | 1259 | CS_wvbkZC3U |
+| 2026-12-16 | This Jeep Brought the Vacation Home 😳 \| Full Detail #fremontca #bayareacars #detailing | 1260 | CS_wvbkZC3U |
 | 2026-12-16 | Day in the Life of a 3-Man Automotive Startup 🛠️ #shorts #startup #automobile #fremont | 1007 | jOFTt49p9Qk |
 | 2026-12-14 | Still Using Rattle Cans? My First DIY Paint Setup 🛠️ #autoshop #fremont #painting | 1066 | AgT6Qgz906Q |
 | 2026-12-12 | Tahoe Trips Taking a Toll? Rusty Escalade Brake Rotors and worn out brake pads🔧 | 1615 | RArQxuOsTzc |
