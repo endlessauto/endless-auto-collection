@@ -289,3 +289,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: what a full detail leaves out (`docs/marketing/carousels/2026-12-24/5-slide-what-a-full-detail-leaves-out.html`)
 - [ ] Carousel (Instagram): 9-slide: five quick fixes that come back (`docs/marketing/carousels/2026-12-24/9-slide-shortcuts-that-come-back.html`)
 - [ ] Carousel (Instagram): 10-slide: what window tint won't do for your paint (`docs/marketing/carousels/2026-12-24/10-slide-tint-stops-at-the-glass.html`)
+- [ ] Carousel (Instagram): 1-slide: brake dust was hiding gloss black wheels (`docs/marketing/carousels/2026-12-25/1-slide-brake-dust-hid-the-black.html`)
+- [ ] Carousel (Instagram): 5-slide: a customer learned to restore his own headlights (`docs/marketing/carousels/2026-12-25/5-slide-he-left-knowing-how.html`)
+- [ ] Carousel (Instagram): 10-slide: how to photograph car damage for a quote (`docs/marketing/carousels/2026-12-25/10-slide-one-close-up-isnt-enough.html`)
+- [ ] Carousel (Instagram): 10-slide: your first car meet, bring the car as it is (`docs/marketing/carousels/2026-12-25/10-slide-your-first-car-meet.html`)
