@@ -293,3 +293,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: a customer learned to restore his own headlights (`docs/marketing/carousels/2026-12-25/5-slide-he-left-knowing-how.html`)
 - [ ] Carousel (Instagram): 10-slide: how to photograph car damage for a quote (`docs/marketing/carousels/2026-12-25/10-slide-one-close-up-isnt-enough.html`)
 - [ ] Carousel (Instagram): 10-slide: your first car meet, bring the car as it is (`docs/marketing/carousels/2026-12-25/10-slide-your-first-car-meet.html`)
+- [ ] Carousel (Instagram): 1-slide: white paint hides swirls (`docs/marketing/carousels/2026-12-26/1-slide-white-paint-hides-swirls.html`)
+- [ ] Carousel (Instagram): 5-slide: this Sienna taillight was two bolts (`docs/marketing/carousels/2026-12-26/5-slide-this-taillight-was-two-bolts.html`)
+- [ ] Carousel (Instagram): 10-slide: a vacuum only gets what's loose (`docs/marketing/carousels/2026-12-26/10-slide-the-vacuum-only-gets-whats-loose.html`)
+- [ ] Carousel (Instagram): 10-slide: fixing up an older car, don't start with paint (`docs/marketing/carousels/2026-12-26/10-slide-dont-start-with-paint.html`)
