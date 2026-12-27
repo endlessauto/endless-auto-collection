@@ -297,3 +297,8 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: this Sienna taillight was two bolts (`docs/marketing/carousels/2026-12-26/5-slide-this-taillight-was-two-bolts.html`)
 - [ ] Carousel (Instagram): 10-slide: a vacuum only gets what's loose (`docs/marketing/carousels/2026-12-26/10-slide-the-vacuum-only-gets-whats-loose.html`)
 - [ ] Carousel (Instagram): 10-slide: fixing up an older car, don't start with paint (`docs/marketing/carousels/2026-12-26/10-slide-dont-start-with-paint.html`)
+
+- [ ] Carousel (Instagram): 1-slide: film edge lifting, don't peel it (`docs/marketing/carousels/2026-12-27/1-slide-film-edge-lifting-dont-peel-it.html`)
+- [ ] Carousel (Instagram): 5-slide: paint correction doesn't wear off (`docs/marketing/carousels/2026-12-27/5-slide-paint-correction-doesnt-wear-off.html`)
+- [ ] Carousel (Instagram): 10-slide: one car, six surfaces, six kinds of care (`docs/marketing/carousels/2026-12-27/10-slide-one-car-six-surfaces.html`)
+- [ ] Carousel (Instagram): 10-slide: new suspension, new noise, where to look first (`docs/marketing/carousels/2026-12-27/10-slide-new-springs-new-noise.html`)
