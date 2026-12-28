@@ -302,3 +302,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: paint correction doesn't wear off (`docs/marketing/carousels/2026-12-27/5-slide-paint-correction-doesnt-wear-off.html`)
 - [ ] Carousel (Instagram): 10-slide: one car, six surfaces, six kinds of care (`docs/marketing/carousels/2026-12-27/10-slide-one-car-six-surfaces.html`)
 - [ ] Carousel (Instagram): 10-slide: new suspension, new noise, where to look first (`docs/marketing/carousels/2026-12-27/10-slide-new-springs-new-noise.html`)
+- [ ] Carousel (Instagram): 1-slide: on a coupe, ceramic adds $300 to correction (`docs/marketing/carousels/2026-12-28/1-slide-ceramic-adds-300-to-correction.html`)
+- [ ] Carousel (Instagram): 5-slide: compare the tire sizes before you rotate (`docs/marketing/carousels/2026-12-28/5-slide-compare-tire-sizes-before-you-rotate.html`)
+- [ ] Carousel (Instagram): 10-slide: what $600, $900 and $2,200 buy (`docs/marketing/carousels/2026-12-28/10-slide-what-600-900-2200-buy.html`)
+- [ ] Carousel (Instagram): 10-slide: before you choose, ask how it comes off (`docs/marketing/carousels/2026-12-28/10-slide-ask-how-it-comes-off.html`)
