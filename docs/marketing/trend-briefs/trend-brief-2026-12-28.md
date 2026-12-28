@@ -18,7 +18,7 @@ Research only. No drafts, no calendar changes.
 
 ## Findings
 
-1. **The Dec 28 tire rotation Short opened at 1,184 views, the second-highest opening among the recent how-to and maintenance Shorts that were not repair-only (Dec 26 taillight opened at 1,136).**
+1. **The Dec 28 tire rotation Short opened at 1,184 views, in line with the Dec 26 taillight Short's opening of 1,136 and above the Dec 24 wheels Short's 638.**
    Source: [youtube-catalog.md](../youtube-catalog.md).
    Pillar: Education.
    What changed: this is a question-style title on routine maintenance, a topic not in the catalog before. EAC angle: it sits inside the 1,050 to 2,000 band that repair and maintenance Shorts keep landing in. Read day-four counts before calling it a new format, and check Studio retention to see whether the question hook holds past two seconds.
