@@ -306,3 +306,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: compare the tire sizes before you rotate (`docs/marketing/carousels/2026-12-28/5-slide-compare-tire-sizes-before-you-rotate.html`)
 - [ ] Carousel (Instagram): 10-slide: what $600, $900 and $2,200 buy (`docs/marketing/carousels/2026-12-28/10-slide-what-600-900-2200-buy.html`)
 - [ ] Carousel (Instagram): 10-slide: before you choose, ask how it comes off (`docs/marketing/carousels/2026-12-28/10-slide-ask-how-it-comes-off.html`)
+- [ ] Carousel (Instagram): 1-slide: a towel that hits the floor is done touching paint (`docs/marketing/carousels/2026-12-29/1-slide-towel-hits-the-floor.html`)
+- [ ] Carousel (Instagram): 5-slide: the caliper never hangs by the hose (`docs/marketing/carousels/2026-12-29/5-slide-caliper-never-hangs-by-the-hose.html`)
+- [ ] Carousel (Instagram): 9-slide: we scratch the headlight on purpose (`docs/marketing/carousels/2026-12-29/9-slide-we-scratch-it-on-purpose.html`)
+- [ ] Carousel (Instagram): 10-slide: tight isn't a spec (`docs/marketing/carousels/2026-12-29/10-slide-tight-isnt-a-spec.html`)
