@@ -169,6 +169,13 @@ export default {
     const url = new URL(request.url);
     if ((request.method === "GET" || request.method === "HEAD") && url.hostname.endsWith("endlessautocollection.com")) {
       const isInsecure = url.protocol === "http:" || url.hostname === "endlessautocollection.com";
+      if (/^\/ppf-(front|full)(\.html)?$/.test(url.pathname)) {
+        url.protocol = "https:";
+        url.hostname = "www.endlessautocollection.com";
+        url.pathname = "/ppf";
+        url.search = "";
+        return Response.redirect(url.toString(), 301);
+      }
       const htmlPage = /^\/([^/]+)\.html$/.exec(url.pathname);
       if (isInsecure || htmlPage) {
         url.protocol = "https:";
