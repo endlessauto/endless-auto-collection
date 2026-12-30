@@ -157,8 +157,8 @@ def main():
     longs = {v: r for v, r in rows.items() if r["kind"] == "long"}
     shorts = {v: r for v, r in rows.items() if r["kind"] == "short"}
     CATALOG.write_text(
-        "# YouTube catalog — @EndlessAutoworks\n\n"
-        "Channel: https://www.youtube.com/@EndlessAutoworks\n"
+        "# YouTube catalog — @EndlessAutoCollection\n\n"
+        "Channel: https://www.youtube.com/@EndlessAutoCollection\n"
         f"Latest upload: {last}. Refreshed by `scripts/refresh_youtube_catalog.py` (public view counts from the channel RSS feed; older rows are kept when they leave the feed).\n\n"
         f"## Long-form\n\n{table(longs)}\n\n## Shorts\n\n{table(shorts)}\n"
     )
