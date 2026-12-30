@@ -310,3 +310,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: the caliper never hangs by the hose (`docs/marketing/carousels/2026-12-29/5-slide-caliper-never-hangs-by-the-hose.html`)
 - [ ] Carousel (Instagram): 9-slide: we scratch the headlight on purpose (`docs/marketing/carousels/2026-12-29/9-slide-we-scratch-it-on-purpose.html`)
 - [ ] Carousel (Instagram): 10-slide: tight isn't a spec (`docs/marketing/carousels/2026-12-29/10-slide-tight-isnt-a-spec.html`)
+- [ ] Carousel (Instagram): 1-slide: he bought a flight the day the Murciélago was listed (`docs/marketing/carousels/2026-12-30/1-slide-he-bought-a-flight-that-day.html`)
+- [ ] Carousel (Instagram): 5-slide: this rental Audi Q7 got a reset (`docs/marketing/carousels/2026-12-30/5-slide-this-q7-got-a-reset.html`)
+- [ ] Carousel (Instagram): 10-slide: three damaged bumpers, paint came last (`docs/marketing/carousels/2026-12-30/10-slide-three-bumpers-paint-came-last.html`)
+- [ ] Carousel (Instagram): 10-slide: a Mustang GT, lowered less than an inch (`docs/marketing/carousels/2026-12-30/10-slide-lowered-less-than-an-inch.html`)
