@@ -314,3 +314,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: this rental Audi Q7 got a reset (`docs/marketing/carousels/2026-12-30/5-slide-this-q7-got-a-reset.html`)
 - [ ] Carousel (Instagram): 10-slide: three damaged bumpers, paint came last (`docs/marketing/carousels/2026-12-30/10-slide-three-bumpers-paint-came-last.html`)
 - [ ] Carousel (Instagram): 10-slide: a Mustang GT, lowered less than an inch (`docs/marketing/carousels/2026-12-30/10-slide-lowered-less-than-an-inch.html`)
+- [ ] Carousel (Instagram): 1-slide: polishing won't fix water inside a headlight (`docs/marketing/carousels/2026-12-31/1-slide-water-inside-the-headlight.html`)
+- [ ] Carousel (Instagram): 5-slide: you can bring your own parts, and we might say no (`docs/marketing/carousels/2026-12-31/5-slide-we-might-not-install-your-part.html`)
+- [ ] Carousel (Instagram): 10-slide: a wrap changes the color, it won't fix the paint (`docs/marketing/carousels/2026-12-31/10-slide-what-a-wrap-wont-fix.html`)
+- [ ] Carousel (Instagram): 10-slide: a $3,000 maintenance package, do the math first (`docs/marketing/carousels/2026-12-31/10-slide-do-the-math-on-a-flat-price.html`)
