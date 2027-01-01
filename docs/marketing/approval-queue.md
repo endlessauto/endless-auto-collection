@@ -318,3 +318,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: you can bring your own parts, and we might say no (`docs/marketing/carousels/2026-12-31/5-slide-we-might-not-install-your-part.html`)
 - [ ] Carousel (Instagram): 10-slide: a wrap changes the color, it won't fix the paint (`docs/marketing/carousels/2026-12-31/10-slide-what-a-wrap-wont-fix.html`)
 - [ ] Carousel (Instagram): 10-slide: a $3,000 maintenance package, do the math first (`docs/marketing/carousels/2026-12-31/10-slide-do-the-math-on-a-flat-price.html`)
+- [ ] Carousel (Instagram): 1-slide: your car doesn't have to be rare to have a story (`docs/marketing/carousels/2027-01-01/1-slide-any-car-has-a-story.html`)
+- [ ] Carousel (Instagram): 5-slide: start one folder for your car this year (`docs/marketing/carousels/2027-01-01/5-slide-start-one-folder.html`)
+- [ ] Carousel (Instagram): 10-slide: you booked one job, we found more, you still decide (`docs/marketing/carousels/2027-01-01/10-slide-you-still-decide.html`)
+- [ ] Carousel (Instagram): 10-slide: six details to send a shop with your first message (`docs/marketing/carousels/2027-01-01/10-slide-add-six-details.html`)
