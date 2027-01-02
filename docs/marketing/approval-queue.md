@@ -322,3 +322,7 @@ Drafts land here unchecked. Check a box (`- [x]`) to approve. Only a checked box
 - [ ] Carousel (Instagram): 5-slide: start one folder for your car this year (`docs/marketing/carousels/2027-01-01/5-slide-start-one-folder.html`)
 - [ ] Carousel (Instagram): 10-slide: you booked one job, we found more, you still decide (`docs/marketing/carousels/2027-01-01/10-slide-you-still-decide.html`)
 - [ ] Carousel (Instagram): 10-slide: six details to send a shop with your first message (`docs/marketing/carousels/2027-01-01/10-slide-add-six-details.html`)
+- [ ] Carousel (Instagram): 1-slide: gloss is what's left when the swirls are gone (`docs/marketing/carousels/2027-01-02/1-slide-gloss-is-whats-left.html`)
+- [ ] Carousel (Instagram): 5-slide: fresh paint on a Lexus spoiler, still rough (`docs/marketing/carousels/2027-01-02/5-slide-fresh-paint-still-rough.html`)
+- [ ] Carousel (Instagram): 10-slide: a visible change, starting under $200 (`docs/marketing/carousels/2027-01-02/10-slide-start-under-200.html`)
+- [ ] Carousel (Instagram): 10-slide: before you list the car, clean it, don't redo it (`docs/marketing/carousels/2027-01-02/10-slide-before-you-list-the-car.html`)
